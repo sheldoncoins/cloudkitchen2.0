@@ -1,0 +1,158 @@
+part,step_name,minutes,hand_minutes,when(before/after),passive(yes/no),why
+beef shawarma meat,marinate,720,6,before,yes,Overnight for tenderness and seasoning through sliced meat
+chicken shawarma meat,marinate,720,6,before,yes,Overnight for tenderness and seasoning through sliced meat
+doner meat,marinate,720,6,before,yes,Overnight for tenderness and seasoning through sliced meat
+charcoal chicken,marinate,480,5,before,yes,8 h or it is bland at the bone
+joojeh,marinate,480,5,before,yes,8 h or it is bland at the bone
+peri chicken,marinate,480,5,before,yes,8 h or it is bland at the bone
+fried chicken,marinate,480,5,before,yes,8 h or it is bland at the bone
+shish tawook,marinate,240,5,before,yes,4 h minimum for the defining flavour
+inasal chicken,marinate,240,5,before,yes,4 h minimum for the defining flavour
+lamb tikka,marinate,240,5,before,yes,4 h minimum for the defining flavour
+crispy chicken fillet,marinate,240,5,before,yes,4 h minimum for the defining flavour
+roast lamb,marinate,240,5,before,yes,4 h minimum for the defining flavour
+mandi chicken,marinate,120,5,before,yes,Dry spice rub needs 2 h
+stone grilled chicken,marinate,120,5,before,yes,Dry spice rub needs 2 h
+grilled chicken,marinate,60,4,before,yes,1 h salt and spice
+fried wings,marinate,60,4,before,yes,1 h salt and spice
+grilled fish,marinate,30,3,before,yes,Short marinade or starch velveting; longer spoils texture
+teriyaki chicken,marinate,30,3,before,yes,Short marinade or starch velveting; longer spoils texture
+starch fried chicken,marinate,30,3,before,yes,Short marinade or starch velveting; longer spoils texture
+beef stir-fry,marinate,30,3,before,yes,Short marinade or starch velveting; longer spoils texture
+kung pao chicken,marinate,30,3,before,yes,Short marinade or starch velveting; longer spoils texture
+beef tapa,cure,720,5,before,yes,Sweet-salty Filipino cure needs overnight; check nitrite dose and halal casing
+chicken tocino,cure,720,5,before,yes,Sweet-salty Filipino cure needs overnight; check nitrite dose and halal casing
+chicken longganisa,cure,720,5,before,yes,Sweet-salty Filipino cure needs overnight; check nitrite dose and halal casing
+foul,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+falafel,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+hummus dip,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+boiled chickpeas,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+baked beans,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+fasolia stew,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+spiced beans,soak,720,4,before,yes,Dry pulses need an overnight soak; discard soak water
+machboos rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+kabsa rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+mandi rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+ouzi rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+saffron rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+lime rice,soak,30,2,before,yes,Aged basmati needs a wash and soak for long unbroken grains
+sushi roll,wash and soak,30,2,before,yes,Short-grain rice must be washed and soaked
+japanese rice,wash and soak,30,2,before,yes,Short-grain rice must be washed and soaked
+koshari rice and lentils,wash and soak,30,2,before,yes,Short-grain rice must be washed and soaked
+vermicelli rice,wash and soak,30,2,before,yes,Short-grain rice must be washed and soaked
+tabbouleh mix,soak bulgur,30,2,before,yes,Bulgur must hydrate first
+kibbeh pieces,soak bulgur,30,2,before,yes,Bulgur must hydrate first
+vine leaf rolls,soak vine leaves,30,8,before,yes,Brined leaves are too salty without rinsing
+pad thai noodles,soak noodles,30,2,before,yes,Noodles must be pliable but uncooked before the wok
+kunafa tray,desalt cheese,240,6,before,yes,Akkawi is brined; needs several water changes
+hummus dip,boil chickpeas,90,4,before,yes,Cold kitchen template never cooks the chickpeas; needs kettle then chill
+moutabal dip,char and drain aubergine,50,12,before,yes,Defining smoke; template has no cooking; needs grill then peel
+sushi roll,cook and season rice,45,6,before,yes,Cold kitchen template never cooks the rice; fan and cool to about 30 C
+mac and cheese,boil pasta,12,3,before,yes,Needs kettle before the bake
+lasagne bake,boil pasta,12,3,before,yes,Needs kettle before the bake
+mac and cheese,cook cheese sauce,15,4,before,yes,Needs a kettle roux before baking
+lasagne bake,cook meat sauce and white sauce,75,8,before,yes,Raw mince cannot be layered
+ouzi rice,cook spiced mince,20,3,before,yes,Mince is cooked before it joins the rice
+chicken pizza,grill chicken topping,14,2,before,yes,8 minute bake is not reliable for raw chicken pieces
+fatayer,salt and squeeze spinach,30,8,before,yes,Wet spinach bursts the pastry
+umm ali bake,bake pastry dry,15,3,before,yes,Unbaked phyllo goes to paste in the milk
+tom yum pot,make shell stock,30,4,before,yes,Defining prawn-shell broth; longer turns bitter
+spiced boiled chicken,brown under high heat,12,3,after,yes,Machboos and kabsa chicken is browned after boiling; use grill or oven
+sisig,chop and sear again on hot plate,15,15,after,no,Defining chopped crisp texture; for one 6 kg batch
+boiled pasta,drain and oil,3,2,after,yes,Stops clumping before portioning and travel
+baklava pieces,soak in syrup and cool,240,5,after,yes,Hot pastry and cool syrup; needs 4 h
+kunafa tray,flip and rest,10,5,after,yes,Sets cheese before cutting
+mandi rice,smoke with charcoal,15,2,after,yes,Defining mandi flavour; lit charcoal and ghee in a sealed pan; needs extraction and fire control
+mandi chicken,smoke with charcoal,15,2,after,yes,Defining pit flavour; sealed pan
+stone grilled chicken,smoke with charcoal,15,2,after,yes,Defining pit flavour; sealed pan
+charcoal chicken,finish over charcoal,8,2,after,yes,A gas or electric grill does not give charcoal flavour
+croissant,laminate with three folds and chills,240,24,before,yes,Without folded butter layers it is bread; hand min is per 10 kg
+croissant,final proof,150,3,before,yes,At 26 C; hotter melts the butter
+bun,bulk and final proof,120,4,before,yes,Yeast dough needs two rises
+pandesal,bulk and final proof,120,4,before,yes,Yeast dough needs two rises
+english muffin,bulk and final proof,120,4,before,yes,Yeast dough needs two rises
+margherita pizza,proof,1440,4,before,yes,Cold ferment 24 h; minimum 120 min warm
+chicken pizza,proof,1440,4,before,yes,Cold ferment 24 h; minimum 120 min warm
+pepperoni pizza,proof,1440,4,before,yes,Cold ferment 24 h; minimum 120 min warm
+vegetable pizza,proof,1440,4,before,yes,Cold ferment 24 h; minimum 120 min warm
+manakish,proof,90,3,before,yes,Yeast dough
+fatayer,proof,90,3,before,yes,Yeast dough
+lahmacun,proof,90,3,before,yes,Yeast dough
+khameer,proof,90,3,before,yes,Yeast dough
+khubz,proof,60,3,before,yes,Pocket needs a rested yeast dough
+chebab,ferment batter,60,2,before,yes,Yeast batter
+luqaimat balls,ferment batter,60,2,before,yes,Yeast batter
+tortilla,rest or soak,20,2,before,yes,Relaxes dough or hydrates batter
+corn tortilla,rest or soak,20,2,before,yes,Relaxes dough or hydrates batter
+regag,rest or soak,20,2,before,yes,Relaxes dough or hydrates batter
+pancake,rest or soak,20,2,before,yes,Relaxes dough or hydrates batter
+french toast slices,rest or soak,20,2,before,yes,Relaxes dough or hydrates batter
+steamed dumplings,rest dough,30,2,before,yes,Wrappers tear if not rested
+spring roll pieces,rest dough,30,2,before,yes,Wrappers tear if not rested
+lumpia pieces,rest dough,30,2,before,yes,Wrappers tear if not rested
+croissant,cut roll and egg wash,36,36,before,no,Hand shaped; 70 g piece at 15 s; 3.6 hand min per kg at a 10 kg batch; scale with kg
+pandesal,cut roll and crumb,33,33,before,no,Hand shaped; 40 g piece at 8 s; 3.3 hand min per kg at a 10 kg batch; scale with kg
+english muffin,shape and flour,21,21,before,no,Hand shaped; 80 g piece at 10 s; 2.1 hand min per kg at a 10 kg batch; scale with kg
+bun,round and pan,24,24,before,no,Hand rounded; 70 g piece at 10 s; 2.4 hand min per kg at a 10 kg batch; scale with kg
+margherita pizza,stretch and top,31,31,before,no,Hand stretched; adds to the template step which is far too short; 320 g piece at 60 s; 3.1 hand min per kg at a 10 kg batch; scale with kg
+chicken pizza,stretch and top,31,31,before,no,Hand stretched; adds to the template step which is far too short; 320 g piece at 60 s; 3.1 hand min per kg at a 10 kg batch; scale with kg
+pepperoni pizza,stretch and top,31,31,before,no,Hand stretched; adds to the template step which is far too short; 320 g piece at 60 s; 3.1 hand min per kg at a 10 kg batch; scale with kg
+vegetable pizza,stretch and top,31,31,before,no,Hand stretched; adds to the template step which is far too short; 320 g piece at 60 s; 3.1 hand min per kg at a 10 kg batch; scale with kg
+manakish,stretch dimple and top,23,23,before,no,Hand pressed; 220 g piece at 30 s; 2.3 hand min per kg at a 10 kg batch; scale with kg
+lahmacun,roll thin and spread meat,36,36,before,no,Hand spread to the edge; 115 g piece at 25 s; 3.6 hand min per kg at a 10 kg batch; scale with kg
+khameer,shape and seed,28,28,before,no,Hand shaped; 60 g piece at 10 s; 2.8 hand min per kg at a 10 kg batch; scale with kg
+regag,spread thin on the hot plate,71,71,before,no,Dough is smeared by hand on the plate; 70 g piece at 30 s; 7.1 hand min per kg at a 10 kg batch; scale with kg
+sushi roll,roll by hand and cut,45,45,after,no,Bamboo mat roll then wet knife; 260 g piece at 70 s; 4.5 hand min per kg at a 10 kg batch; scale with kg
+vine leaf rolls,roll by hand,125,125,before,no,Fill fold and roll then pack the pot tight; 20 g piece at 15 s; 12.5 hand min per kg at a 10 kg batch; scale with kg
+steamed dumplings,roll wrapper fill and pleat,100,100,before,no,Hand pleated; 25 g piece at 15 s; 10 hand min per kg at a 10 kg batch; scale with kg
+spring roll pieces,roll by hand,63,63,before,no,Tight roll or it drinks oil; 40 g piece at 15 s; 6.3 hand min per kg at a 10 kg batch; scale with kg
+lumpia pieces,roll by hand,83,83,before,no,Thin tight rolls; 20 g piece at 10 s; 8.3 hand min per kg at a 10 kg batch; scale with kg
+kibbeh pieces,shape shell fill and close,119,119,before,no,Hand formed torpedo; 35 g piece at 25 s; 11.9 hand min per kg at a 10 kg batch; scale with kg
+fatayer,fill and pinch,44,44,before,no,Sealed triangle; 45 g piece at 12 s; 4.4 hand min per kg at a 10 kg batch; scale with kg
+falafel,portion and shape,25,25,before,no,Hand scoop; 20 g piece at 3 s; 2.5 hand min per kg at a 10 kg batch; scale with kg
+beef patty,form,9,9,before,no,Loose hand-formed patty; 110 g piece at 10 s; 1.5 hand min per kg at a 6 kg batch; scale with kg
+kofta,press on skewers,38,38,before,no,Even flat press by hand; 80 g piece at 18 s; 3.8 hand min per kg at a 10 kg batch; scale with kg
+koobideh,press on skewers,38,38,before,no,Even flat press by hand; 80 g piece at 18 s; 3.8 hand min per kg at a 10 kg batch; scale with kg
+shish tawook,thread skewers,52,52,before,no,Cubes threaded by hand; 80 g piece at 25 s; 5.2 hand min per kg at a 10 kg batch; scale with kg
+joojeh,thread skewers,52,52,before,no,Cubes threaded by hand; 80 g piece at 25 s; 5.2 hand min per kg at a 10 kg batch; scale with kg
+lamb tikka,thread skewers,52,52,before,no,Cubes threaded by hand; 80 g piece at 25 s; 5.2 hand min per kg at a 10 kg batch; scale with kg
+kofta,chill mince,60,2,before,yes,Warm fat drops off the skewer
+koobideh,chill mince,60,2,before,yes,Warm fat drops off the skewer
+beef shawarma meat,stack cone,15,15,before,no,Layered sliced meat on the spit; 1.5 hand min per kg at a 10 kg batch; scale with kg
+chicken shawarma meat,stack cone,15,15,before,no,Layered sliced meat on the spit; 1.5 hand min per kg at a 10 kg batch; scale with kg
+doner meat,stack cone,15,15,before,no,Layered sliced meat on the spit; 1.5 hand min per kg at a 10 kg batch; scale with kg
+beef shawarma meat,shave from cone,20,20,after,no,Thin shaving then crisp; hold above 63 C; 2 hand min per kg at a 10 kg batch; scale with kg
+chicken shawarma meat,shave from cone,20,20,after,no,Thin shaving then crisp; hold above 63 C; 2 hand min per kg at a 10 kg batch; scale with kg
+doner meat,shave from cone,20,20,after,no,Thin shaving then crisp; hold above 63 C; 2 hand min per kg at a 10 kg batch; scale with kg
+beef shawarma meat,extra spit roasting,40,2,after,yes,25 min does not cook a 10 kg cone; outer layers are shaved as they cook over 60-90 min
+chicken shawarma meat,extra spit roasting,40,2,after,yes,25 min does not cook a 10 kg cone; outer layers are shaved as they cook over 60-90 min
+doner meat,extra spit roasting,40,2,after,yes,25 min does not cook a 10 kg cone; outer layers are shaved as they cook over 60-90 min
+breaded tenders,flour egg and crumb,25,25,before,no,Three-stage breading; 40 g piece at 6 s; 2.5 hand min per kg at a 10 kg batch; scale with kg
+battered fish,bone check and batter,19,19,before,no,Bone and batter each fillet; 180 g piece at 20 s; 1.9 hand min per kg at a 10 kg batch; scale with kg
+luqaimat balls,drop into oil,21,21,before,no,Squeezed by hand from the fist; 12 g piece at 1.5 s; 2.1 hand min per kg at a 10 kg batch; scale with kg
+baklava pieces,layer brush and cut,40,40,before,no,Each sheet brushed with ghee; 4 hand min per kg at a 10 kg batch; scale with kg
+lasagne bake,layer trays,12,12,before,no,Pasta sauce and cheese layers; 1.2 hand min per kg at a 10 kg batch; scale with kg
+tiramisu tub,dip and layer,22,22,after,no,Dip in coffee then layer; 2.2 hand min per kg at a 10 kg batch; scale with kg
+cheesecake slice,cool and chill,480,4,after,yes,At least 8 h below 5 C before slicing
+tiramisu tub,chill,360,2,after,yes,Sets the cream; pasteurised egg only
+leche flan mould,chill,240,3,after,yes,Unmoulds only when cold
+brownie,cool and cut,90,6,after,yes,Crumbles if cut hot
+muffin,cool,40,2,after,yes,Steam softens packed bakery
+croissant,cool,40,2,after,yes,Steam softens packed bakery
+bun,cool,40,2,after,yes,Steam softens packed bakery
+english muffin,cool,40,2,after,yes,Steam softens packed bakery
+pandesal,cool,40,2,after,yes,Steam softens packed bakery
+acai base,freeze to scoopable,120,2,after,yes,Leaves as frozen puree in cold pack
+hummus dip,chill,60,2,after,yes,Below 5 C before cold holding
+moutabal dip,chill,60,2,after,yes,Below 5 C before cold holding
+garlic yoghurt,chill,60,1,after,yes,Cold sauce food safety; pasteurised egg only
+toum,chill,60,1,after,yes,Cold sauce food safety; pasteurised egg only
+caesar dressing,chill,60,1,after,yes,Cold sauce food safety; pasteurised egg only
+sushi roll,hold salmon frozen for parasites,1440,1,before,yes,Minus 20 C for 24 h or supplier certificate
+grilled steak,rest,6,1,after,yes,Keeps juices before sealing
+joojeh,rest,6,1,after,yes,Keeps juices before sealing
+shish tawook,rest,6,1,after,yes,Keeps juices before sealing
+charcoal chicken,rest,6,1,after,yes,Keeps juices before sealing
+roast lamb,rest,20,2,after,yes,Keeps juices before portioning
+kare-kare,skim fat,10,4,after,yes,Rich beef pots need fat removed
+caldereta,skim fat,10,4,after,yes,Rich beef pots need fat removed

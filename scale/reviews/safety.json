@@ -1,0 +1,755 @@
+{
+ "meta": {
+  "reviewer": "AI reviewer, not a licensed food-safety consultant or engineer",
+  "premise": "Robot arms and carts are assumed able to do any handling, cleaning, checking and tool change reliably",
+  "source_limits": "Dubai Municipality and staging sites refused automated access, so the Food Code itself was NOT read. Limits come from a Dubai Healthcare City policy (2018, revision due 2020), press reporting of municipality guidance, and a third-party study guide marked secondary.",
+  "total_area_m2": 4595,
+  "area_basis": "Judgement from about 6.6 t of ingredients and 8 t of finished food a day; needs an engineer's equipment layout",
+  "over_2h_note": "Over 2 h from cooking is not itself a breach if food stays at 60 C or more; it is a quality target here",
+  "needs_municipality": [
+   "Current Food Code edition and any limit differing from this file",
+   "Plan approval, licence activity and hazard plan for this scale",
+   "Unattended pickup cabinets and finishing or reheating there",
+   "Raw fish and rare meat",
+   "Vehicle and bike permits and box specification",
+   "Produce sanitiser, sample retention time and allergen label format",
+   "Hand-wash basin and toilet numbers",
+   "Charcoal: Civil Defence and municipality emissions approval",
+   "Grease separator size"
+  ]
+ },
+ "limits": {
+  "K": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 60,
+   "max_quality_min_to_door": 120,
+   "hold_equipment": "Lidded, heated gastronorm wells at 70-75 C set point; stirred for thick gravies; core probe in every well",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C."
+  },
+  "R": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 50,
+   "max_quality_min_to_door": 110,
+   "hold_equipment": "Humid rice wells or sealed insulated bins at 70 C; never cooled slowly for reuse",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C. Rice spores survive cooking, so rice must not dwell between 5 and 60 C."
+  },
+  "V": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 60,
+   "max_quality_min_to_door": 110,
+   "hold_equipment": "Sealed pot kept in a 70 C humid cabinet; opened only at portioning",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C."
+  },
+  "F": {
+   "core_temp_c": null,
+   "max_hot_hold_min": 10,
+   "max_quality_min_to_door": 40,
+   "hold_equipment": "Cloth-lined, vented bread drawer at 65-70 C, 40-50% humidity",
+   "basis": "Judgement. No core limit for plain bread; if stuffed with meat, egg or cheese use 75 C.",
+   "stuffed_core_temp_c": 75
+  },
+  "G": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 8,
+   "max_quality_min_to_door": 45,
+   "hold_equipment": "Dry heated drawer, single layer, 70 C",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C. Applies to mince, egg and poultry on the griddle; plain dosa and pancakes only need holding above 60 C."
+  },
+  "D": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 5,
+   "max_quality_min_to_door": 20,
+   "hold_equipment": "Vented wire rack in dry moving air at 75-80 C; never lidded or stacked",
+   "basis": "75 C core: https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Patent filings put usual fried-food hold at about 5-7 min: https://patents.google.com/patent/US4499818 (seen as a search extract, industry claim, not research). 20 min to door is judgement and is only reachable by finishing at the pickup point; from this kitchen the model gives about 65 min."
+  },
+  "C": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 15,
+   "max_quality_min_to_door": 60,
+   "hold_equipment": "Humid drawer at 65-70 C, juices kept with the meat",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C. Rare or medium steak is a menu exception that needs municipality agreement and a customer advisory."
+  },
+  "W": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 8,
+   "max_quality_min_to_door": 50,
+   "hold_equipment": "Shallow lidded pan at 70 C, straight to portioning",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C."
+  },
+  "S": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 15,
+   "max_quality_min_to_door": 50,
+   "hold_equipment": "Steam-humid cabinet at 70 C",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C."
+  },
+  "Z": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 5,
+   "max_quality_min_to_door": 25,
+   "hold_equipment": "Vented box on a hot plate or dry shelf at 75 C",
+   "basis": "Judgement; 75 C if topped with raw or cooked meat. Finish at the pickup point where possible."
+  },
+  "O": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": 40,
+   "max_quality_min_to_door": 100,
+   "hold_equipment": "Combi oven in hold mode or humid cabinet at 68-70 C",
+   "basis": "Temperatures: 75 C cook and above 60 C hold, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. Minutes: judgement (quality), not a legal limit while food stays at or above 60 C."
+  },
+  "M": {
+   "core_temp_c": null,
+   "max_hot_hold_min": 15,
+   "max_quality_min_to_door": 60,
+   "hold_equipment": "Tossed with a little oil or sauce, lidded pan at 70 C",
+   "basis": "Judgement. Plain pasta and noodles have no core limit; hold above 60 C or cool to 5 C at once."
+  },
+  "B": {
+   "core_temp_c": null,
+   "max_hot_hold_min": null,
+   "max_quality_min_to_door": 480,
+   "hold_equipment": "Ambient covered racks for dry goods; 5 C chiller for anything with cream, cheese or custard (cheesecake, filled items)",
+   "basis": "Judgement; 5 C cold limit from https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "high_risk_bakery_max_c": 5
+  },
+  "X": {
+   "core_temp_c": null,
+   "max_hot_hold_min": null,
+   "max_quality_min_to_door": 120,
+   "hold_equipment": "5 C drawers under the assembly line; made from ingredients already at 5 C; 24 h shelf life in store, then discard",
+   "basis": "5 C: https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf. 24 h store life and 120 min to door are judgement. If ever out of the cold, secondary study guide gives a 4 h running total then discard: https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/temperature-control-requirements/cooling-time-control",
+   "max_cold_c": 5,
+   "max_store_h": 24
+  },
+  "N": {
+   "core_temp_c": 75,
+   "max_hot_hold_min": null,
+   "max_quality_min_to_door": 120,
+   "hold_equipment": "Blast chilled, then 5 C store; kulfi at -18 C",
+   "basis": "60 to 20 C within 2 h, then to 5 C within 4 h more: https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/temperature-control-requirements/cooling-time-control (secondary). -18 C and 3-day life of cooked-chilled food: https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "max_cold_c": 5,
+   "frozen_c": -18,
+   "max_store_h": 72
+  },
+  "Q": {
+   "core_temp_c": null,
+   "max_hot_hold_min": null,
+   "max_quality_min_to_door": 480,
+   "hold_equipment": "Supplier pack until opened; dairy at 5 C, frozen at -18 C, jars ambient, all dated on opening",
+   "basis": "Storage temperatures: https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf; minutes are judgement",
+   "max_cold_c": 5,
+   "frozen_c": -18
+  }
+ },
+ "flow": [
+  {
+   "name": "Goods-in dock and receiving",
+   "purpose": "Weigh, probe, scan lot codes, reject, strip outer cartons. Raw animal goods and other goods use separate doors or time slots.",
+   "hygiene_class": "Dirty/low care",
+   "temp_c": 22,
+   "area_m2": 120,
+   "adjacent_to": [
+    "Dry store",
+    "Chilled raw animal store",
+    "Chilled produce and dairy store",
+    "Frozen store and thaw room",
+    "Waste and used oil",
+    "Packaging and clean consumables store"
+   ],
+   "order": 1
+  },
+  {
+   "name": "Dry store",
+   "purpose": "Flour, rice, spices, oil; allergens (nuts, sesame, peanut) in closed bins on the lowest level",
+   "hygiene_class": "Low care",
+   "temp_c": 22,
+   "area_m2": 110,
+   "adjacent_to": [
+    "Goods-in dock and receiving",
+    "Bakery and dough room",
+    "Vegetable wash and cut"
+   ],
+   "order": 2
+  },
+  {
+   "name": "Packaging and clean consumables store",
+   "purpose": "Boxes, lids, labels; about three days of stock, kept away from raw food",
+   "hygiene_class": "Clean, dry",
+   "temp_c": 24,
+   "area_m2": 110,
+   "adjacent_to": [
+    "Packing and labelling",
+    "Goods-in dock and receiving"
+   ],
+   "order": 3
+  },
+  {
+   "name": "Chilled raw animal store",
+   "purpose": "Separate bays for poultry, red meat, fish and shell egg; about 1.5 days of stock",
+   "hygiene_class": "Raw",
+   "temp_c": 2,
+   "area_m2": 60,
+   "adjacent_to": [
+    "Goods-in dock and receiving",
+    "Raw meat and poultry prep",
+    "Raw fish prep"
+   ],
+   "order": 4
+  },
+  {
+   "name": "Chilled produce and dairy store",
+   "purpose": "Vegetables, dairy, vegetarian proteins; never shares air or shelves with raw animal food",
+   "hygiene_class": "Low care",
+   "temp_c": 4,
+   "area_m2": 75,
+   "adjacent_to": [
+    "Goods-in dock and receiving",
+    "Vegetable wash and cut",
+    "Vegetarian and Jain kitchen",
+    "Bakery and dough room"
+   ],
+   "order": 5
+  },
+  {
+   "name": "Frozen store and thaw room",
+   "purpose": "-18 C store plus a separate 5 C controlled thaw bay",
+   "hygiene_class": "Raw/low care, split",
+   "temp_c": -18,
+   "area_m2": 65,
+   "adjacent_to": [
+    "Goods-in dock and receiving",
+    "Raw meat and poultry prep"
+   ],
+   "order": 6
+  },
+  {
+   "name": "Raw meat and poultry prep",
+   "purpose": "Cut, mince, marinate, coat. Separate poultry and red-meat lines; closed-lid transfer to cooking.",
+   "hygiene_class": "Raw, lower air pressure",
+   "temp_c": 12,
+   "area_m2": 150,
+   "adjacent_to": [
+    "Chilled raw animal store",
+    "Frozen store and thaw room",
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Fire line: fry, grill, griddle, wok, breads, pizza",
+    "Charcoal room",
+    "Raw-side wash room",
+    "Staff change, toilets and hand-wash"
+   ],
+   "order": 7
+  },
+  {
+   "name": "Raw fish prep",
+   "purpose": "Closed room with own arm, blades, crates, drain and extract",
+   "hygiene_class": "Raw, lower air pressure",
+   "temp_c": 10,
+   "area_m2": 40,
+   "adjacent_to": [
+    "Chilled raw animal store",
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Raw-side wash room"
+   ],
+   "order": 8
+  },
+  {
+   "name": "Vegetable wash and cut",
+   "purpose": "Wash, sanitise, rinse, cut. Product for salads leaves by a different hatch from product to be cooked.",
+   "hygiene_class": "Low care, then high care after the rinse",
+   "temp_c": 15,
+   "area_m2": 150,
+   "adjacent_to": [
+    "Dry store",
+    "Chilled produce and dairy store",
+    "Cold assembly",
+    "Cooking hall: kettles, rice, ovens, steam"
+   ],
+   "order": 9
+  },
+  {
+   "name": "Bakery and dough room",
+   "purpose": "Dough, proving, buns, sweets; flour dust and gluten contained; pasteurised liquid egg only",
+   "hygiene_class": "Low care",
+   "temp_c": 20,
+   "area_m2": 190,
+   "adjacent_to": [
+    "Dry store",
+    "Chilled produce and dairy store",
+    "Fire line: fry, grill, griddle, wok, breads, pizza",
+    "Blast chill and cooked-chilled store"
+   ],
+   "order": 10
+  },
+  {
+   "name": "Vegetarian and Jain kitchen",
+   "purpose": "Own cutter, mixer, kettles, fryer, griddle and tools. Runs Jain first, then other vegetarian. No meat, fish or egg enters.",
+   "hygiene_class": "Vegetarian only",
+   "temp_c": 20,
+   "area_m2": 200,
+   "adjacent_to": [
+    "Chilled produce and dairy store",
+    "Hot holding"
+   ],
+   "order": 11
+  },
+  {
+   "name": "Cooking hall: kettles, rice, ovens, steam",
+   "purpose": "Pass-through machines: raw loaded on one side, cooked lifted out on the other",
+   "hygiene_class": "Raw side/cooked side barrier",
+   "temp_c": 26,
+   "area_m2": 850,
+   "adjacent_to": [
+    "Raw meat and poultry prep",
+    "Raw fish prep",
+    "Vegetable wash and cut",
+    "Fire line: fry, grill, griddle, wok, breads, pizza",
+    "Hot holding",
+    "Blast chill and cooked-chilled store",
+    "Raw-side wash room"
+   ],
+   "order": 12
+  },
+  {
+   "name": "Fire line: fry, grill, griddle, wok, breads, pizza",
+   "purpose": "Fast order-led cooking, placed nearest assembly so the walk is shortest",
+   "hygiene_class": "Raw side/cooked side barrier",
+   "temp_c": 27,
+   "area_m2": 420,
+   "adjacent_to": [
+    "Raw meat and poultry prep",
+    "Bakery and dough room",
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Hot assembly",
+    "Charcoal room"
+   ],
+   "order": 13
+  },
+  {
+   "name": "Charcoal room",
+   "purpose": "Charcoal chicken and grills only; fire-rated room on an outside wall, closed ash bins, own exhaust",
+   "hygiene_class": "Raw side/cooked side barrier; fire-rated",
+   "temp_c": 30,
+   "area_m2": 80,
+   "adjacent_to": [
+    "Raw meat and poultry prep",
+    "Fire line: fry, grill, griddle, wok, breads, pizza",
+    "Hot holding",
+    "Plant room"
+   ],
+   "order": 14
+  },
+  {
+   "name": "Blast chill and cooked-chilled store",
+   "purpose": "Batch from 60 to 5 C, then dated shelves",
+   "hygiene_class": "High care",
+   "temp_c": 3,
+   "area_m2": 80,
+   "adjacent_to": [
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Bakery and dough room",
+    "Cold assembly"
+   ],
+   "order": 15
+  },
+  {
+   "name": "Hot holding",
+   "purpose": "Robot-served heated wells and drawers; room for about 330 batches or 1,000 kg at once; timer and probe on each",
+   "hygiene_class": "High care",
+   "temp_c": 27,
+   "area_m2": 130,
+   "adjacent_to": [
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Vegetarian and Jain kitchen",
+    "Charcoal room",
+    "Hot assembly"
+   ],
+   "order": 16
+  },
+  {
+   "name": "Cold assembly",
+   "purpose": "Salads, sauces, sushi, desserts. Raw sushi fish has its own sealed cell.",
+   "hygiene_class": "High care, highest air pressure",
+   "temp_c": 12,
+   "area_m2": 160,
+   "adjacent_to": [
+    "Vegetable wash and cut",
+    "Blast chill and cooked-chilled store",
+    "Packing and labelling",
+    "Clean-side wash and tool store"
+   ],
+   "order": 17
+  },
+  {
+   "name": "Hot assembly",
+   "purpose": "Portioning cells; one lane only for vegetarian and one for declared-allergen orders",
+   "hygiene_class": "High care",
+   "temp_c": 22,
+   "area_m2": 320,
+   "adjacent_to": [
+    "Hot holding",
+    "Fire line: fry, grill, griddle, wok, breads, pizza",
+    "Packing and labelling",
+    "Clean-side wash and tool store",
+    "Staff change, toilets and hand-wash"
+   ],
+   "order": 18
+  },
+  {
+   "name": "Packing and labelling",
+   "purpose": "Seal, print lot, time and allergen label, check weight and picture. Hot and cold go in separate boxes.",
+   "hygiene_class": "High care until sealed, then clean",
+   "temp_c": 20,
+   "area_m2": 170,
+   "adjacent_to": [
+    "Hot assembly",
+    "Cold assembly",
+    "Packaging and clean consumables store",
+    "Dispatch: hot, crisp and cold bays"
+   ],
+   "order": 19
+  },
+  {
+   "name": "Dispatch: hot, crisp and cold bays",
+   "purpose": "Heated racks above 65 C for about 3,300 portions, 5 C racks for cold, sealed air-lock doors for vans and bikes",
+   "hygiene_class": "Sealed food only",
+   "temp_c": 22,
+   "area_m2": 300,
+   "adjacent_to": [
+    "Packing and labelling",
+    "Dirty return"
+   ],
+   "order": 20
+  },
+  {
+   "name": "Dirty return",
+   "purpose": "Empty crates and boxes from vans and bikes; separate door from dispatch",
+   "hygiene_class": "Dirty",
+   "temp_c": 24,
+   "area_m2": 80,
+   "adjacent_to": [
+    "Dispatch: hot, crisp and cold bays",
+    "Clean-side wash and tool store",
+    "Waste and used oil"
+   ],
+   "order": 21
+  },
+  {
+   "name": "Raw-side wash room",
+   "purpose": "Raw crates, blades, grippers and vessels; never mixed with the clean side",
+   "hygiene_class": "Raw/dirty",
+   "temp_c": 26,
+   "area_m2": 70,
+   "adjacent_to": [
+    "Raw meat and poultry prep",
+    "Raw fish prep",
+    "Cooking hall: kettles, rice, ovens, steam",
+    "Waste and used oil"
+   ],
+   "order": 22
+  },
+  {
+   "name": "Clean-side wash and tool store",
+   "purpose": "Pass-through tunnel, dirty in one side, sanitised out the other; tool and gripper magazines",
+   "hygiene_class": "Dirty side/clean side barrier",
+   "temp_c": 26,
+   "area_m2": 170,
+   "adjacent_to": [
+    "Dirty return",
+    "Hot assembly",
+    "Cold assembly"
+   ],
+   "order": 23
+  },
+  {
+   "name": "Waste and used oil",
+   "purpose": "Food waste cold room, used oil tank, cartons; removed without crossing a food zone",
+   "hygiene_class": "Dirty",
+   "temp_c": 10,
+   "area_m2": 60,
+   "adjacent_to": [
+    "Goods-in dock and receiving",
+    "Dirty return",
+    "Raw-side wash room"
+   ],
+   "order": 24
+  },
+  {
+   "name": "Staff change, toilets and hand-wash",
+   "purpose": "One-way change room, separate raw-side and clean-side exits, two-door lobby to toilets, touch-free basins; more basins at every zone entrance",
+   "hygiene_class": "Personal hygiene barrier",
+   "temp_c": 24,
+   "area_m2": 150,
+   "adjacent_to": [
+    "Raw meat and poultry prep",
+    "Hot assembly",
+    "Laboratory, probe checks and control room"
+   ],
+   "order": 25
+  },
+  {
+   "name": "Laboratory, probe checks and control room",
+   "purpose": "Probe calibration, retained samples, records, release decisions",
+   "hygiene_class": "Clean, separate",
+   "temp_c": 22,
+   "area_m2": 45,
+   "adjacent_to": [
+    "Staff change, toilets and hand-wash"
+   ],
+   "order": 26
+  },
+  {
+   "name": "Plant room",
+   "purpose": "Air handling, boilers, refrigeration, power, water; grease separator outside food zones. Service access from outside.",
+   "hygiene_class": "Non-food",
+   "temp_c": 30,
+   "area_m2": 240,
+   "adjacent_to": [
+    "Charcoal room"
+   ],
+   "order": 27
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Food moves one way, raw to cooked to sealed",
+   "why": "Stops raw germs reaching finished food; one-way flow: https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/pest-control-premises/premises-layout-utilities (secondary study guide)",
+   "how_design_enforces_it": "Zones follow the flow order; cart maps have no return path; empty carts go back through washing"
+  },
+  {
+   "rule": "Raw and ready-to-eat food never share an arm, tool, cart, cutter, mixer or crate",
+   "why": "Raw chicken and salads both use the 'cutter' and 'mixer' stations in the present model",
+   "how_design_enforces_it": "Colour-coded fleets (red meat, yellow poultry, blue fish, green vegetable, white ready-to-eat, purple vegetarian); tool chips refuse the wrong zone"
+  },
+  {
+   "rule": "Cooking machines are pass-through",
+   "why": "The machine becomes the barrier between raw and cooked",
+   "how_design_enforces_it": "Raw arm on one side, clean arm on the other; clean door stays locked until the core probe passes"
+  },
+  {
+   "rule": "Tools and grippers are sanitised between every batch and changed at every allergen change",
+   "why": "Residue carries germs and allergens; staff guidance uses 82 C water for 30 s, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "how_design_enforces_it": "Automatic wash and 82 C rinse at each cell; swab or light test each shift; arm cannot restart without a clean code"
+  },
+  {
+   "rule": "No cooked batch moves without a core reading of 75 C",
+   "why": "https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "how_design_enforces_it": "Probe result is stored against batch code; failed batch cooks on, or is binned"
+  },
+  {
+   "rule": "Hot food stays at 60 C or more until handed over",
+   "why": "https://gulfnews.com/amp/uae/health/food-delivery-order-alert-by-dubai-municipality-1.101829786",
+   "how_design_enforces_it": "Heated holding, heated hand-off shelves, hot boxes at 65 C or more, sensor in each crate"
+  },
+  {
+   "rule": "Any hot food below 60 C is stopped at once; any that has been below for up to 2 h total is discarded, not sold",
+   "why": "2 h limit: https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/temperature-control-requirements/cooling-time-control (secondary study guide); https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "how_design_enforces_it": "A running timer follows each batch code; dispatch gate will not open for it"
+  },
+  {
+   "rule": "Cold food stays at 5 C or less and is made from chilled ingredients",
+   "why": "https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "how_design_enforces_it": "Cold parts are routed through a 5 C store between every step"
+  },
+  {
+   "rule": "Hot and cold food travel apart",
+   "why": "https://gulfnews.com/amp/uae/health/food-delivery-order-alert-by-dubai-municipality-1.101829786",
+   "how_design_enforces_it": "Two sealed boxes per meal where needed; separate heated and cooled compartments in vans and bikes"
+  },
+  {
+   "rule": "Cooked food is reheated once only, to 75 C, in under 1 h",
+   "why": "https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "how_design_enforces_it": "Batch code carries a reheated flag that blocks a second heating"
+  },
+  {
+   "rule": "Vegetarian food has its own room, tools and fryer; Jain food runs first",
+   "why": "Customer trust and religious practice; no Dubai rule found, judgement",
+   "how_design_enforces_it": "Separate room and oil; recipe rule blocks onion, garlic and root vegetables for Jain runs"
+  },
+  {
+   "rule": "Nut, peanut, sesame, shellfish and egg parts run last and in closed tools",
+   "why": "Allergens survive cooking. A report says Food Code 2.0 names 14 allergens; whether it is in force was not confirmed",
+   "how_design_enforces_it": "Scheduler orders batches; label is built from the lots actually used, not from the recipe"
+  },
+  {
+   "rule": "Raw fish for sushi is a separate, licensed activity",
+   "why": "No cooking step kills parasites or germs",
+   "how_design_enforces_it": "Approved previously frozen fish, own cell at 5 C; left off the menu until approved"
+  },
+  {
+   "rule": "Air moves from clean to dirty",
+   "why": "Air must not flow from contaminated to clean zones: https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/pest-control-premises/premises-layout-utilities (secondary study guide)",
+   "how_design_enforces_it": "Highest pressure in cold assembly, lowest in raw prep, washing and waste"
+  },
+  {
+   "rule": "People change and wash before each zone, and cannot cross raw to clean",
+   "why": "People remain the largest uncontrolled source once arms are dedicated",
+   "how_design_enforces_it": "Separate exits from change room; doors open after hand-wash; toilets behind two doors, https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf"
+  },
+  {
+   "rule": "Hand-wash basins are used for nothing else and never blocked",
+   "why": "https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/pest-control-premises/premises-layout-utilities (secondary study guide)",
+   "how_design_enforces_it": "Touch-free basin at each zone door, outside cart lanes; no arm or cart uses it"
+  },
+  {
+   "rule": "Charcoal and frying are in fire-rated, extracted zones",
+   "why": "Fire, carbon monoxide and smoke; detailed Civil Defence rule not found, judgement",
+   "how_design_enforces_it": "Outside wall, separate exhaust, gas alarm, automatic suppression, closed ash bins"
+  },
+  {
+   "rule": "Every portion can be traced to lot, batch, machine, tool and trip within minutes",
+   "why": "Fast recall limits harm; small batches make recalls small",
+   "how_design_enforces_it": "Codes scanned at each hand-off; mock recall monthly"
+  },
+  {
+   "rule": "Waste and dirty crates never pass open food",
+   "why": "Prevents recontamination and pests",
+   "how_design_enforces_it": "Own doors, own carts, and timed routes outside clean zones"
+  }
+ ],
+ "ccps": [
+  {
+   "step": "Receiving chilled, frozen and raw animal goods",
+   "hazard": "Growth before arrival",
+   "limit": "Chilled 5 C or less, frozen -18 C or less. https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "monitor": "Probe and scan each delivery; logger download",
+   "action": "Reject; block the lot"
+  },
+  {
+   "step": "Cold and frozen storage",
+   "hazard": "Growth",
+   "limit": "Food 5 C or less; frozen -18 C; thawed raw food cooked within 72 h of starting to thaw. https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "monitor": "Air sensor each minute, food probe every 4 h, thaw timer",
+   "action": "Move stock; probe; discard if the safe time cannot be proved"
+  },
+  {
+   "step": "Washing salads, herbs and fruit eaten raw",
+   "hazard": "Germs and residues on produce",
+   "limit": "Approved sanitiser at its label dose and contact time, then drinking-water rinse (dose needs municipality-approved product)",
+   "monitor": "Dose sensor and contact timer per load",
+   "action": "Rewash; replace solution"
+  },
+  {
+   "step": "Cooking",
+   "hazard": "Survival of Salmonella, Campylobacter, E. coli and others",
+   "limit": "Core 75 C or more at the coldest point. https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "monitor": "Two probes or one probe plus thermal image per batch; every piece size class validated",
+   "action": "Cook on and probe again; bin after two failures"
+  },
+  {
+   "step": "Hot holding",
+   "hazard": "Clostridium perfringens and Bacillus cereus growth",
+   "limit": "Food 60 C or more at all times; alarm at 65 C. https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "monitor": "Probe in every well, each minute; batch age timer",
+   "action": "Below 65 C: raise heat. Below 60 C: stop and bin unless cause and under-2-h total are proved and food is served at once"
+  },
+  {
+   "step": "Cooling cooked food",
+   "hazard": "Spore growth",
+   "limit": "60 to 20 C within 2 h, then to 5 C within a further 4 h. https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/temperature-control-requirements/cooling-time-control (secondary study guide)",
+   "monitor": "Core probe trace per tray, layers 5 cm or less",
+   "action": "Over limit: discard"
+  },
+  {
+   "step": "Reheating",
+   "hazard": "Survival after slow or partial reheating",
+   "limit": "75 C core within 1 h, once only. https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf",
+   "monitor": "Probe and timer",
+   "action": "Not reached in 1 h: discard"
+  },
+  {
+   "step": "Assembly, allergen and vegetarian control",
+   "hazard": "Wrong or undeclared ingredient; recontamination",
+   "limit": "Zero mismatch between recipe, scanned lots, lane and label",
+   "monitor": "Camera, weight and code check on every portion",
+   "action": "Bin portion; stop lane; clean and verify"
+  },
+  {
+   "step": "Dispatch and delivery, including shared pickup points",
+   "hazard": "Growth while cooling in the box",
+   "limit": "Hot above 60 C to handover, cold 5 C or less, in separate boxes. https://gulfnews.com/amp/uae/health/food-delivery-order-alert-by-dubai-municipality-1.101829786",
+   "monitor": "Sensor per crate, location and time log; pickup cabinet locks if hot food drops below 60 C",
+   "action": "Do not hand over; refund; inspect box"
+  },
+  {
+   "step": "Raw fish for sushi, if approved",
+   "hazard": "Parasites, Listeria, no kill step",
+   "limit": "Supplier-certified freezing for parasites; 5 C or less; same-day sale (judgement; municipality to set)",
+   "monitor": "Certificate scan and probe per lot",
+   "action": "Reject or discard"
+  }
+ ],
+ "model_changes": [
+  {
+   "priority": 1,
+   "change": "Tighten timing between cooking, assembly and leaving",
+   "exact_change": "Four edits in plan(), keep WAVE = 15: (o.leave - 8) to (o.leave - 5); plate start v.w * WAVE - 18 to - 12; batch due g[0] * WAVE - 20 - early to - 13 - early. Later make the wave gap depend on the leaving time instead of a fixed 15 min clock.",
+   "expected_effect": "Quick test on a copy, precise sizing at a 98.5% goal, seed 2: median time for fried food, bread and pizza 73 to 67 min; hot items over 2 h 37.1% to 32.4%; cost AED 12.90 to 12.99 a meal"
+  },
+  {
+   "priority": 2,
+   "change": "Shorter hold caps for slow-cooked food",
+   "exact_change": "METHODS hold: K 160 to 60, R 90 to 50, V 115 to 60, O 60 to 40. In plan(), early: K 40 to 5, V 25 to 5.",
+   "expected_effect": "Quick test on a copy, precise sizing at a 98.5% goal, seed 2: with change 1, hot items over 2 h fall to 1.4% and 90th percentile 191 to 98 min. Kettles rise 41 to 156 and cost to AED 14.36 (+1.37). Failed kettles lose their recovery time, so change 9 is needed"
+  },
+  {
+   "priority": 3,
+   "change": "Finish crisp food where it is collected",
+   "exact_change": "Add part flag crisp for D, Z and thin F. For van orders, set the kitchen steps to par-cook to 75 C, blast chill and ship at 5 C; add a 'finish' station at the pickup point (3-4 min hot-air oven, back to 75 C once) starting when the customer is near. Price it in money(). For bikes, send crisp orders alone: at most 2 homes and own vented box.",
+   "expected_effect": "Not simulated. Estimate: about 5 min from finishing to handover instead of about 65 for the 70% of meals sent to shared points; bikes still about 55-60 min. Each food must be trialled"
+  },
+  {
+   "priority": 4,
+   "change": "Separate raw, fish, vegetable and ready-to-eat stations",
+   "exact_change": "In STATIONS replace cutter with cutter (vegetable), cutmeat, cutfish, cutrte; replace mixer with mixer (dough), mixraw, mixrte. In PARTS choose the station from ingredients: X goes to -rte; meat, fish or egg goes to raw. Clean time: raw 3 min, others 1.5. Split hands.prep into raw, vegetable and ready-to-eat pools (split pools not tested).",
+   "expected_effect": "Quick test on a copy, precise sizing at a 98.5% goal, seed 2: about +AED 0.08 a meal with 13 vegetable, 13 meat, 2 fish and 1 ready-to-eat cutter. Today 58 parts with raw meat or fish and 27 ready-to-eat parts can meet on one cutter"
+  },
+  {
+   "priority": 5,
+   "change": "Track temperature and age for each portion",
+   "exact_change": "At each plate job store cookedAt = the oldest hot prev.end; add door age and time by leg to run() output. Cool with T = air + (T0 - air) * exp(-t/tau), with tau measured by box and load. Count breaches of 60 C and 5 C and age over the limits file. A portion in breach is not sold: remake and refund it in money().",
+   "expected_effect": "Separates two issues now mixed: over 2 h is a quality failure if food stayed above 60 C; below 60 C is a safety failure"
+  },
+  {
+   "priority": 6,
+   "change": "Add hot holding and heated dispatch as real equipment",
+   "exact_change": "New stations hold (heated wells) and hotrack; a part occupies hold from end until its last plate starts; a plate occupies hotrack until trip.out. Size from peak use and include price, power and floor.",
+   "expected_effect": "Model has no holding equipment. It implies about 310-340 hot batches (0.9-1.3 t) and 3,200-5,300 packed portions waiting at the peak"
+  },
+  {
+   "priority": 7,
+   "change": "Keep cold food cold",
+   "exact_change": "X: add a chill step or require chilled inputs, then a 'cold' station (5 C) until assembly; hold 300 stays only if at 5 C. B: split high-risk items (cheesecake slice) to cold. Keep N chill at 90 min.",
+   "expected_effect": "Cold parts now wait a median 293 min with no fridge in the model; gives a true chiller count"
+  },
+  {
+   "priority": 8,
+   "change": "Add vegetarian, Jain and allergen classes",
+   "exact_change": "Tag parts veg, egg, jain, beef and allergens from ing; add veg copies of cutter, mixer, kettle, fryer and griddle; on a class change on a machine add 6 min full clean (assumed); sort jobs of equal due time by jain, veg, no allergen, allergen.",
+   "expected_effect": "135 of 255 dishes have no meat or fish, 110 of those no egg or mayonnaise; about 158 contain gluten and 122 milk (ingredient-name screen, check by hand)"
+  },
+  {
+   "priority": 9,
+   "change": "Model probe checks and failed batches",
+   "exact_change": "Add 0.5 min probe before done() for every 75 C part; set failure separately for undercook (cook on 5 min) and discard; run size() with p.fail and at least 3 seeds instead of fail: 0, seed 1; trigger a spare batch at the probe, not at the end.",
+   "expected_effect": "With lean sizing at zero failures, on-time was 86-92% on the test day, so tighter holds need this protection"
+  },
+  {
+   "priority": 10,
+   "change": "Use many small kettles",
+   "exact_change": "Average kettle batch is 3.9 kg against cap 150. Split K into small (15 kg), medium (50 kg), large (150 kg) with own price, power, clean time and area.",
+   "expected_effect": "Reduces cost and floor of change 2; current price of AED 75,000 each is applied to all 156"
+  },
+  {
+   "priority": 11,
+   "change": "Limit the delivery leg",
+   "exact_change": "In rides(): set route limit by food, last o.at 45 min or less for hot food; far areas with ride over 22 min get a local pickup hub or restricted crisp menu. A blanket cap of 3 van stops and 2 bike homes is not advised.",
+   "expected_effect": "Blanket cap in quick sizing cut 90th percentile crisp time 80 to 71 min but added about AED 1.1 a meal, 12 vans and 84 riders"
+  },
+  {
+   "priority": 12,
+   "change": "Lay out by hygiene zone, not by station type",
+   "exact_change": "layout(): use the 27 zones in flow, with one-way lanes and separate raw and clean cart fleets; size stores, dispatch, change, washing and plant by load rather than area = floor * 1.35 + 250 + .035 * meals.",
+   "expected_effect": "About 4595 m2 inside, against 2,573-3,567 m2 from the model formula"
+  }
+ ]
+}

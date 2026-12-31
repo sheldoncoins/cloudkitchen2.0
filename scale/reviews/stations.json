@@ -1,0 +1,3990 @@
+{
+ "store": {
+  "title": "Ingredient store and weigh bay",
+  "purpose": "Keeps ingredients cold or dry and weighs out each small batch.",
+  "footprint_mm": [
+   2600,
+   1700,
+   2700
+  ],
+  "clearance_mm": {
+   "front": 1100,
+   "sides": 0,
+   "rear": 50,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 1.6,
+   "max_kg": 40
+  },
+  "rate": "2 weigh stands; about 60 batches an hour in total",
+  "services": {
+   "power_kw": 1.8,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": "floor gully 100 mm",
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Chilled rack",
+    "what": "Insulated cabinet, 1300 x 850 x 2100 mm, holding 40 GN 1/1 pans at 1-4 °C",
+    "where": "left half"
+   },
+   {
+    "name": "Dry silo wall",
+    "what": "Twenty-four 25 L hoppers, each 180 x 260 x 600 mm, for rice, flour, pulses and salt",
+    "where": "right half, upper"
+   },
+   {
+    "name": "Screw feeders",
+    "what": "Food-grade screws under the hoppers that drop dry goods to within 2%",
+    "where": "below each hopper"
+   },
+   {
+    "name": "Spice wheel",
+    "what": "Turning ring of 40 one-litre jars with small dosing screws",
+    "where": "right side, 1500 mm high"
+   },
+   {
+    "name": "Liquid taps",
+    "what": "Eight metered nozzles for oil, milk, soy sauce and vinegar",
+    "where": "above right weigh stand"
+   },
+   {
+    "name": "Weigh stands",
+    "what": "Two scales, 400 x 600 mm top, 30 kg limit, reading to 1 g",
+    "where": "front, 900 mm high"
+   },
+   {
+    "name": "Self-closing doors",
+    "what": "Clear insulated flaps opened by the arm, 700 x 400 mm openings",
+    "where": "chilled rack front"
+   },
+   {
+    "name": "Tag reader",
+    "what": "Reads pan tags and use-by dates",
+    "where": "beside each scale"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Place empty tub on scale",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "Reads tag, sets scale to zero",
+    "sensor": "scale and tag reader"
+   },
+   {
+    "step": "Drop dry goods",
+    "seconds": 20,
+    "by": "machine",
+    "detail": "Coarse feed, then slow trickle to target",
+    "sensor": "scale"
+   },
+   {
+    "step": "Add spices",
+    "seconds": 14,
+    "by": "machine",
+    "detail": "Small screws dose each jar in turn",
+    "sensor": "scale"
+   },
+   {
+    "step": "Add liquids",
+    "seconds": 8,
+    "by": "machine",
+    "detail": "Metered taps fill by weight",
+    "sensor": "scale"
+   },
+   {
+    "step": "Pick chilled items",
+    "seconds": 35,
+    "by": "arm",
+    "detail": "Opens flap, takes portioned tub, shuts within eight seconds",
+    "sensor": "door switch"
+   },
+   {
+    "step": "Check final weight",
+    "seconds": 4,
+    "by": "machine",
+    "detail": "Compares total with recipe, flags allergens",
+    "sensor": "scale and camera"
+   },
+   {
+    "step": "Move tub to cart",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Lid on, tag written with batch number",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "chilled_c": "1-4",
+   "raw_meat": "separate rack column, lowest shelves",
+   "weigh_accuracy": "1 g or 2%, whichever is larger; saffron on 0.1 g scale",
+   "door_open_max_s": 8
+  },
+  "cleaning": {
+   "between": "Wipe scales; swap tubs",
+   "deep": "Daily empty and wash of feeders, weekly rack wash",
+   "minutes_between": 0.3
+  },
+  "goes_wrong": [
+   {
+    "problem": "Hopper bridges and powder stops",
+    "response": "Vibrate, then use the twin hopper; person clears it"
+   },
+   {
+    "problem": "Chilled rack rises above 5 °C",
+    "response": "Shut flaps, move stock to spare bay within 30 minutes"
+   },
+   {
+    "problem": "Wrong or expired ingredient",
+    "response": "Tag and camera block the pick before weighing"
+   }
+  ],
+  "price_aed": 160000,
+  "basis": [
+   "judgement: all sizes, rates, power and price; based on automated ingredient dosing cells"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 2,
+   "cap_kg": null,
+   "minutes": "0.7 + 0.15 per ingredient",
+   "price_k_aed": 80,
+   "kw": 0.9,
+   "clean_minutes": 0.3,
+   "was": {
+    "cap_kg": null,
+    "minutes": "1 + 0.25 per ingredient",
+    "price_k_aed": 90,
+    "kw": 0.5
+   },
+   "reason": "Two weigh stands share one store. Small batches make this one of the busiest units, about 4,850 weighings a day. Refrigeration and 32 dosing points justify the higher price."
+  }
+ },
+ "cutter": {
+  "title": "Washer and cutter",
+  "purpose": "Washes, spins dry and cuts vegetables, herbs and meat.",
+  "footprint_mm": [
+   1900,
+   850,
+   1650
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 100,
+   "rear": 100,
+   "above": 900
+  },
+  "batch": {
+   "min_kg": 0.3,
+   "usual_kg": 2.9,
+   "max_kg": 40
+  },
+  "rate": "Cutting head up to 1,800 kg/h in theory; real rate is set by washing and blade changes, 12-15 batches an hour",
+  "services": {
+   "power_kw": 2.6,
+   "gas_kw": null,
+   "water_l_per_batch": 12,
+   "drain": "100 mm gully with peel basket",
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Bubble wash tub",
+    "what": "60 L tub, 700 x 550 mm, chilled water moved by air jets",
+    "where": "left"
+   },
+   {
+    "name": "Lift basket",
+    "what": "Perforated basket, 450 x 400 x 250 mm, that tips by itself",
+    "where": "in wash tub"
+   },
+   {
+    "name": "Spin dryer",
+    "what": "Basket 400 mm across; removes surface water in 30 seconds",
+    "where": "centre"
+   },
+   {
+    "name": "Cutting head",
+    "what": "Upright disc cutter, 465 x 780 mm, with 238 cm² feed mouth",
+    "where": "right"
+   },
+   {
+    "name": "Blade magazine",
+    "what": "Twelve washable discs and grids, 205 mm across",
+    "where": "right end, 1200 mm high"
+   },
+   {
+    "name": "Pusher",
+    "what": "Motor-driven plate that feeds produce evenly",
+    "where": "above cutting head"
+   },
+   {
+    "name": "Outfeed scale",
+    "what": "Holds one GN 1/1-150 pan and weighs cut product",
+    "where": "below head, 450 mm high"
+   },
+   {
+    "name": "Safety guard",
+    "what": "Interlocked cover stops the disc in under one second",
+    "where": "around cutting head"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Tip produce into wash",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Batch from store, leafy items chilled at 5 °C",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Wash and sanitise",
+    "seconds": 75,
+    "by": "machine",
+    "detail": "Air jets move produce in dosed water",
+    "sensor": "dosing and water temperature"
+   },
+   {
+    "step": "Lift and spin",
+    "seconds": 35,
+    "by": "machine",
+    "detail": "Basket tips into dryer; soft tomatoes skip spin",
+    "sensor": "motor load"
+   },
+   {
+    "step": "Fit clean blade",
+    "seconds": 15,
+    "by": "arm",
+    "detail": "Takes disc from magazine, clicks into place",
+    "sensor": "camera and lock switch"
+   },
+   {
+    "step": "Cut into pan",
+    "seconds": 30,
+    "by": "machine",
+    "detail": "Pusher feeds at recipe speed",
+    "sensor": "outfeed scale"
+   },
+   {
+    "step": "Check size and metal",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "Camera checks cut; disc checked for chips",
+    "sensor": "camera"
+   },
+   {
+    "step": "Rinse head",
+    "seconds": 25,
+    "by": "machine",
+    "detail": "Hot spray, disc sent to washer",
+    "sensor": "flow meter"
+   }
+  ],
+  "controls": {
+   "sanitiser": "dose per local approved product label, then potable rinse",
+   "wash_water_c": "5-10",
+   "raw_meat": "dedicated machine, never shared with salad",
+   "room_c": "15-18"
+  },
+  "cleaning": {
+   "between": "25 s rinse and fresh disc",
+   "deep": "Strip head and tub every 4 hours; sanitise nightly",
+   "minutes_between": 1
+  },
+  "goes_wrong": [
+   {
+    "problem": "Blade chips",
+    "response": "Compare disc photo after each run; hold and bin the batch"
+   },
+   {
+    "problem": "Peel blocks the drain",
+    "response": "Level sensor stops filling; person lifts out basket"
+   }
+  ],
+  "price_aed": 120000,
+  "basis": [
+   "https://assets.catering-appliance.com/content/product-docs/ca/3c/cl-60-specsheet.pdf",
+   "judgement: washer, dryer, blade magazine, footprint, cycle and price"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 1,
+   "cap_kg": 40,
+   "minutes": "3 + 0.05 per kg",
+   "price_k_aed": 120,
+   "kw": 2.6,
+   "clean_minutes": 1,
+   "was": {
+    "cap_kg": 40,
+    "minutes": "5-8",
+    "price_k_aed": 65,
+    "kw": 2
+   },
+   "reason": "The head is 20 times faster than needed. Changeover is the real limit. Combine shared onion, tomato and carrot into 30-40 kg cuts every 3-4 hours, held at 5 °C. That removes most of about 1,235 daily runs. Keep at least 2 machines for raw meat only."
+  }
+ },
+ "mixer": {
+  "title": "Three-head mixer",
+  "purpose": "Mixes doughs, batters, coatings, fillings, dressings and salads.",
+  "footprint_mm": [
+   1650,
+   800,
+   1500
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 50,
+   "rear": 100,
+   "above": 900
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 1.3,
+   "max_kg": 10
+  },
+  "rate": "About 5 batches an hour per head",
+  "services": {
+   "power_kw": 3.3,
+   "gas_kw": null,
+   "water_l_per_batch": 1.5,
+   "drain": "100 mm gully",
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Small heads",
+    "what": "Two lift-off 7 L bowls, 240 mm across, for up to 3 kg",
+    "where": "left and centre"
+   },
+   {
+    "name": "Medium head",
+    "what": "One lift-off 20 L bowl, 340 mm across, for up to 10 kg",
+    "where": "right"
+   },
+   {
+    "name": "Tool sockets",
+    "what": "Quick-lock fitting for hook, paddle, whisk, blade or folding arm",
+    "where": "under each head"
+   },
+   {
+    "name": "Bowl clamps",
+    "what": "Motor clamps lift the bowl to the tool",
+    "where": "front column of each head"
+   },
+   {
+    "name": "Tool rack",
+    "what": "Eighteen washed tools hang without touching",
+    "where": "back wall, 1200 mm high"
+   },
+   {
+    "name": "Load cells",
+    "what": "Weigh each bowl to 2 g while liquids go in",
+    "where": "under each clamp"
+   },
+   {
+    "name": "Cooling jacket",
+    "what": "Chilled plate keeps dough below 26 °C",
+    "where": "around medium bowl"
+   },
+   {
+    "name": "Dough drawers",
+    "what": "Twelve covered drawers, 530 x 325 x 80 mm, at 28 °C for resting",
+    "where": "below bench"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Load bowl",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Tips weighed tub in and locks bowl",
+    "sensor": "load cell"
+   },
+   {
+    "step": "Fit tool",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Picks hook, paddle or whisk from rack",
+    "sensor": "lock switch"
+   },
+   {
+    "step": "Mix slowly",
+    "seconds": 45,
+    "by": "machine",
+    "detail": "Wets flour or folds salad without crushing",
+    "sensor": "motor load"
+   },
+   {
+    "step": "Mix fast",
+    "seconds": 120,
+    "by": "machine",
+    "detail": "Stops when load curve shows smooth dough",
+    "sensor": "motor load"
+   },
+   {
+    "step": "Check temperature",
+    "seconds": 3,
+    "by": "machine",
+    "detail": "Dough 24-26 °C; meat mix below 8 °C",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Empty bowl",
+    "seconds": 12,
+    "by": "arm",
+    "detail": "Silicone scraper leaves under 1% behind",
+    "sensor": "load cell"
+   },
+   {
+    "step": "Swap bowl and tool",
+    "seconds": 10,
+    "by": "arm",
+    "detail": "Dirty set goes to washer",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "dough_c": "24-26",
+   "raw_meat_max_c": 8,
+   "batter_max_c": 5,
+   "dough_rest_min": "20 for paratha and roti; 45-60 for yeast breads",
+   "allergen": "bowl and tool swapped after nuts, egg, fish or sesame"
+  },
+  "cleaning": {
+   "between": "Swap bowl and tool; wipe head",
+   "deep": "Nightly foam and rinse",
+   "minutes_between": 0.8
+  },
+  "goes_wrong": [
+   {
+    "problem": "Dough sticks and motor overloads",
+    "response": "Reverse, slow down and add 1% water within recipe limits"
+   },
+   {
+    "problem": "Tool not locked",
+    "response": "Lock switch prevents start"
+   }
+  ],
+  "price_aed": 75000,
+  "basis": [
+   "judgement: all values; based on 7 L and 20 L planetary mixers"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 3,
+   "cap_kg": 10,
+   "minutes": "5-8 (dressings 3)",
+   "price_k_aed": 25,
+   "kw": 1.1,
+   "clean_minutes": 0.8,
+   "was": {
+    "cap_kg": "10-60",
+    "minutes": "5-12",
+    "price_k_aed": 45,
+    "kw": 2
+   },
+   "reason": "73% of mixes are 1 kg or less and 99% are 10 kg or less. The model leaves out 20 minutes of dough rest. Mix flatbread dough in 8-10 kg runs every 2 hours and hold rested balls in the drawers."
+  },
+  "large_variant": {
+   "when": "Bakery dough and salads above 10 kg",
+   "spec": "60 L lift-off bowl mixer, 750 x 1100 x 1500 mm, 25 kg finished dough, 2.5 kW",
+   "price_aed": 55000,
+   "count_hint": 2,
+   "basis": "judgement"
+  }
+ },
+ "kettle": {
+  "title": "Six-pot stirring bank",
+  "purpose": "Cooks curries, sauces, soups, lentils and pasta in six separate small pots.",
+  "footprint_mm": [
+   1650,
+   1050,
+   1250
+  ],
+  "clearance_mm": {
+   "front": 1100,
+   "sides": 50,
+   "rear": 150,
+   "above": 1150
+  },
+  "batch": {
+   "min_kg": 1,
+   "usual_kg": 4,
+   "max_kg": 10
+  },
+  "rate": "6 separate batches at once; about 6 batches or 25 kg an hour; up to 60 kg an hour when pots are full",
+  "services": {
+   "power_kw": 18,
+   "gas_kw": null,
+   "water_l_per_batch": 3,
+   "drain": "150 mm gully, drains above 80 °C",
+   "extract_m3h": 1400
+  },
+  "components": [
+   {
+    "name": "Lift-out pots",
+    "what": "Six 16 L pots, 300 mm across, 230 mm deep; 10 L usable",
+    "where": "two rows of three, 500 mm apart"
+   },
+   {
+    "name": "Heating coils",
+    "what": "One 5 kW coil under each pot; the bank limits total to 18 kW",
+    "where": "under each pot"
+   },
+   {
+    "name": "Stirring heads",
+    "what": "Folding arm with scraper blades, 6-60 turns a minute",
+    "where": "hinged behind each pot"
+   },
+   {
+    "name": "Tilt cradles",
+    "what": "Motor tips a pot 110 degrees into a waiting pan",
+    "where": "around each pot"
+   },
+   {
+    "name": "Dosing bar",
+    "what": "Water, oil and salt nozzles, metered to 10 g",
+    "where": "above centre line"
+   },
+   {
+    "name": "Core probes",
+    "what": "Two-point probe reads food at two depths",
+    "where": "inside each stirring shaft"
+   },
+   {
+    "name": "Load cells",
+    "what": "Weigh each pot to 10 g to track evaporation",
+    "where": "under each cradle"
+   },
+   {
+    "name": "Lids with vents",
+    "what": "Hinged lids, 310 mm across, open for browning",
+    "where": "above each pot"
+   },
+   {
+    "name": "Pan ledge",
+    "what": "Heated shelf for six GN 1/2 pans, 65 °C",
+    "where": "front, 750 mm high"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Fit clean pot",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Sets pot on coil, lowers stirrer",
+    "sensor": "seat switch"
+   },
+   {
+    "step": "Brown onion and spice",
+    "seconds": 480,
+    "by": "machine",
+    "detail": "150-170 °C surface, slow scraping",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Add main ingredients",
+    "seconds": 20,
+    "by": "arm",
+    "detail": "Tips weighed tubs in recipe order",
+    "sensor": "load cell"
+   },
+   {
+    "step": "Heat to boil",
+    "seconds": 300,
+    "by": "machine",
+    "detail": "About five minutes for 4 kg at 4.5 kW",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Simmer and stir",
+    "seconds": 2100,
+    "by": "machine",
+    "detail": "Low heat; stirs harder if food sticks",
+    "sensor": "motor load and core probe"
+   },
+   {
+    "step": "Check doneness",
+    "seconds": 15,
+    "by": "machine",
+    "detail": "At least 75 °C, target weight and thickness",
+    "sensor": "core probe and load cell"
+   },
+   {
+    "step": "Tip into hot pans",
+    "seconds": 25,
+    "by": "machine",
+    "detail": "Tilts while scraper clears wall",
+    "sensor": "pan scale"
+   },
+   {
+    "step": "Swap pot",
+    "seconds": 25,
+    "by": "arm",
+    "detail": "Dirty pot and stirrer go to washer",
+    "sensor": "seat switch"
+   }
+  ],
+  "controls": {
+   "core_min_c": 75,
+   "hold_min_c": 60,
+   "oil_surface_max_c": 190,
+   "evaporation": "track to within 3% of target weight",
+   "arm_lift_limit": "never lift a full pot; tilt it"
+  },
+  "cleaning": {
+   "between": "Swap pot and stirrer",
+   "deep": "Nightly wash of cradles, coils and hood filters",
+   "minutes_between": 0.8
+  },
+  "goes_wrong": [
+   {
+    "problem": "Food sticks and burns",
+    "response": "Motor load rises 25%: cut heat, stir, move batch if scorched"
+   },
+   {
+    "problem": "Boil-over",
+    "response": "Lid opens and power drops when foam camera sees rise"
+   },
+   {
+    "problem": "One coil fails",
+    "response": "Lock out that pot; other five continue"
+   }
+  ],
+  "price_aed": 96000,
+  "basis": [
+   "https://www.euro-catering.co.uk/storage/documents/Dugbon55jLT6qHVO0wDQhFzpTqf4FfJ626jF8zID.pdf",
+   "https://caterlink-web.s3.ap-southeast-2.amazonaws.com/public/partdocs/OMNI+Fact+Sheet.pdf",
+   "judgement: bank layout, coil power, cycle and price; heat need calculated from food weight"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 6,
+   "cap_kg": 10,
+   "minutes": 50,
+   "price_k_aed": 16,
+   "kw": 1.5,
+   "clean_minutes": 0.8,
+   "was": {
+    "cap_kg": 150,
+    "minutes": 50,
+    "price_k_aed": 75,
+    "kw": 18
+   },
+   "reason": "Mean batch is 3.8 kg; 93% are 10 kg or less but the rest hold 35% of the weight. Heating 4 kg needs about 0.4 kWh and the whole cook about 0.8 kWh. The model charges about 10 kWh. Its simmer time is sound. Its power is about ten times too high."
+  },
+  "large_variant": {
+   "when": "The 7% of batches above 10 kg, such as dal, sambar and potato bhaji",
+   "spec": "70 L tilting pan with stirrer (Firex CBTE070 class): 1080 x 715 x 925 mm, 600 mm pan, 7-22 turns a minute, 9.6 kW, 12-50 kg",
+   "price_aed": 75000,
+   "count_hint": 6,
+   "basis": "https://www.euro-catering.co.uk/storage/documents/Dugbon55jLT6qHVO0wDQhFzpTqf4FfJ626jF8zID.pdf (size and power); price and count judgement"
+  }
+ },
+ "rice": {
+  "title": "Four-drawer rice bank",
+  "purpose": "Soaks, cooks and rests rice in four separate drawers.",
+  "footprint_mm": [
+   950,
+   900,
+   1950
+  ],
+  "clearance_mm": {
+   "front": 1100,
+   "sides": 50,
+   "rear": 100,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 1,
+   "usual_kg": 8,
+   "max_kg": 12
+  },
+  "rate": "4 separate batches; up to 80 kg cooked rice an hour",
+  "services": {
+   "power_kw": 16,
+   "gas_kw": null,
+   "water_l_per_batch": 14,
+   "drain": "100 mm gully with starch trap",
+   "extract_m3h": 500
+  },
+  "components": [
+   {
+    "name": "Cooking drawers",
+    "what": "Four insulated drawers, 850 x 750 x 380 mm, stacked",
+    "where": "full height"
+   },
+   {
+    "name": "Lift-out pots",
+    "what": "One 20 L pot per drawer, 380 mm across, 200 mm deep, non-stick",
+    "where": "inside each drawer"
+   },
+   {
+    "name": "Heaters",
+    "what": "4.5 kW base and wall heating per drawer; bank limited to 16 kW",
+    "where": "under each pot"
+   },
+   {
+    "name": "Steam lids",
+    "what": "Sealed lid with vent and starch catcher",
+    "where": "falls onto pot as drawer shuts"
+   },
+   {
+    "name": "Rinse and drain port",
+    "what": "Fills, swirls and drains rice through a 1 mm screen",
+    "where": "rear of each drawer"
+   },
+   {
+    "name": "Water meter",
+    "what": "Adds water to within 20 g",
+    "where": "rear manifold"
+   },
+   {
+    "name": "Core probe",
+    "what": "Reads centre temperature through the lid",
+    "where": "centre of each lid"
+   },
+   {
+    "name": "Turning paddle",
+    "what": "Lifts and loosens rice without breaking grains",
+    "where": "parked at left side"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Load rice",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Tips weighed raw rice in pot",
+    "sensor": "load cell"
+   },
+   {
+    "step": "Rinse three times",
+    "seconds": 90,
+    "by": "machine",
+    "detail": "Swirls and drains until water clears",
+    "sensor": "cloudiness sensor"
+   },
+   {
+    "step": "Soak",
+    "seconds": 1200,
+    "by": "machine",
+    "detail": "Basmati 20 minutes; jasmine skips this step",
+    "sensor": "timer"
+   },
+   {
+    "step": "Boil",
+    "seconds": 720,
+    "by": "machine",
+    "detail": "Full heat until water is taken up",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Simmer",
+    "seconds": 480,
+    "by": "machine",
+    "detail": "Lid closed, low heat",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Rest",
+    "seconds": 600,
+    "by": "machine",
+    "detail": "Heat off, lid closed",
+    "sensor": "timer"
+   },
+   {
+    "step": "Loosen and empty",
+    "seconds": 40,
+    "by": "arm",
+    "detail": "Paddle lifts rice into hot pans",
+    "sensor": "pan scale"
+   }
+  ],
+  "controls": {
+   "core_min_c": 95,
+   "hold_min_c": 60,
+   "water_ratio": "1.3-1.7 kg per kg raw rice by type",
+   "cooked_rice": "hold above 60 °C or cool fast; never leave warm"
+  },
+  "cleaning": {
+   "between": "Swap pot; wipe lid",
+   "deep": "Nightly starch trap and vent wash",
+   "minutes_between": 0.8
+  },
+  "goes_wrong": [
+   {
+    "problem": "Starch foams over",
+    "response": "Lower heat for 20 seconds; catcher drains"
+   },
+   {
+    "problem": "Rice too wet",
+    "response": "Open vent and dry 3 minutes; remake if still wet"
+   }
+  ],
+  "price_aed": 64000,
+  "basis": [
+   "https://caterboss.ie/product/bartscher-gas-rice-cooker-10l",
+   "judgement: drawer design, power, soak times and price; the cooker listing used only as a size check",
+   "note: read only as a search-result extract, page not opened: https://caterboss.ie/product/bartscher-gas-rice-cooker-10l"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 12,
+   "minutes": 35,
+   "price_k_aed": 16,
+   "kw": 2.5,
+   "clean_minutes": 0.8,
+   "was": {
+    "cap_kg": 40,
+    "minutes": 35,
+    "price_k_aed": 40,
+    "kw": 12
+   },
+   "reason": "A 40 kg pot cooks unevenly and crushes grains. 78% of batches fit in one 12 kg drawer; larger ones use several. Basmati needs a 20-minute soak the model leaves out; soak in tubs first so drawers stay at 35 minutes."
+  }
+ },
+ "oven": {
+  "title": "Twin combi oven",
+  "purpose": "Roasts, bakes and slow-heats food with hot air, steam or both.",
+  "footprint_mm": [
+   900,
+   900,
+   1900
+  ],
+  "clearance_mm": {
+   "front": 1200,
+   "sides": 50,
+   "rear": 50,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 0.5,
+   "usual_kg": 4,
+   "max_kg": 20
+  },
+  "rate": "2 separate chambers; about 3 batches an hour in total",
+  "services": {
+   "power_kw": 21.6,
+   "gas_kw": null,
+   "water_l_per_batch": 6,
+   "drain": "50 mm heat-proof drain with air gap",
+   "extract_m3h": 1000
+  },
+  "components": [
+   {
+    "name": "Upper chamber",
+    "what": "Six GN 1/1 shelves; oven body 850 x 842 x 754 mm",
+    "where": "upper half"
+   },
+   {
+    "name": "Lower chamber",
+    "what": "Same oven, run at its own temperature and steam",
+    "where": "lower half"
+   },
+   {
+    "name": "Shelf racks",
+    "what": "Lift-out rails, 65 mm apart",
+    "where": "inside each chamber"
+   },
+   {
+    "name": "Steam maker",
+    "what": "Fresh steam on demand for each chamber",
+    "where": "rear"
+   },
+   {
+    "name": "Fans",
+    "what": "Two-direction fan for even browning",
+    "where": "rear wall of each chamber"
+   },
+   {
+    "name": "Power doors",
+    "what": "Glass door opens sideways by motor for the arm",
+    "where": "front"
+   },
+   {
+    "name": "Core probes",
+    "what": "Six-point probe per chamber",
+    "where": "right wall"
+   },
+   {
+    "name": "Wash system",
+    "what": "Built-in detergent and rinse jets",
+    "where": "chamber top"
+   },
+   {
+    "name": "Steam-catching hood",
+    "what": "Condenses steam before room extract",
+    "where": "top, 250 mm high"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Preheat",
+    "seconds": 180,
+    "by": "machine",
+    "detail": "Runs while food is being prepared",
+    "sensor": "air probe"
+   },
+   {
+    "step": "Load trays",
+    "seconds": 25,
+    "by": "arm",
+    "detail": "Up to six trays, 65 mm deep at most",
+    "sensor": "camera"
+   },
+   {
+    "step": "Fit core probe",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "Probe goes in thickest piece",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Steam-roast",
+    "seconds": 900,
+    "by": "machine",
+    "detail": "160-180 °C with 40-60% steam",
+    "sensor": "air and humidity sensors"
+   },
+   {
+    "step": "Brown",
+    "seconds": 600,
+    "by": "machine",
+    "detail": "200-230 °C, dry air",
+    "sensor": "camera"
+   },
+   {
+    "step": "Confirm core",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "75 °C or more, held 30 seconds",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Unload",
+    "seconds": 25,
+    "by": "arm",
+    "detail": "Hot trays go to heated cart",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "core_min_c": 75,
+   "air_max_c": 300,
+   "biryani": "130-150 °C sealed, layer up to 90 mm",
+   "tray_load_max_kg": 4.5
+  },
+  "cleaning": {
+   "between": "Quick steam rinse if fat or fish",
+   "deep": "Automatic 45-90 minute wash nightly",
+   "minutes_between": 1
+  },
+  "goes_wrong": [
+   {
+    "problem": "Door left open",
+    "response": "Alarm at 20 seconds; heat pauses"
+   },
+   {
+    "problem": "Core lags behind",
+    "response": "Add time up to 10 minutes, then split load"
+   },
+   {
+    "problem": "Drain blocks",
+    "response": "Chamber stops steaming; other chamber carries on"
+   }
+  ],
+  "price_aed": 90000,
+  "basis": [
+   "https://www.rational-online.com/en_au/icombi-pro/models/result/?products=6",
+   "https://hosteleria10.com/recursos/pdfs/rational-icombi-pro-20-1-1.pdf",
+   "judgement: stacked arrangement, motor doors and price; 4.5 kg tray limit is from the 20-shelf sheet",
+   "note: read only as a search-result extract, page not opened: https://www.rational-online.com/en_au/icombi-pro/models/result/?products=6"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 2,
+   "cap_kg": 20,
+   "minutes": "30-35",
+   "price_k_aed": 45,
+   "kw": 6,
+   "clean_minutes": 1,
+   "was": {
+    "cap_kg": "40-60",
+    "minutes": "30-35",
+    "price_k_aed": 95,
+    "kw": 22
+   },
+   "reason": "A real 20-shelf oven draws 37 kW and takes 90 kg, but mean batch here is 3.7 kg. Six-shelf chambers draw 10.8 kW each and hold 27 kg at most. Biryani above 20 kg uses both chambers."
+  }
+ },
+ "steamer": {
+  "title": "Four-drawer steamer",
+  "purpose": "Steams idli, dumplings, fish and vegetables in small loads.",
+  "footprint_mm": [
+   700,
+   800,
+   1450
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 50,
+   "rear": 50,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 0.2,
+   "usual_kg": 0.7,
+   "max_kg": 3
+  },
+  "rate": "4 separate drawers; about 14 batches an hour",
+  "services": {
+   "power_kw": 10,
+   "gas_kw": null,
+   "water_l_per_batch": 2,
+   "drain": "50 mm heat-proof drain",
+   "extract_m3h": 600
+  },
+  "components": [
+   {
+    "name": "Steam drawers",
+    "what": "Four drawers, each one GN 1/1 tray, 100 mm deep",
+    "where": "stacked, 250 mm apart"
+   },
+   {
+    "name": "Steam maker",
+    "what": "9 L boiler, 10 kW, with scale filter",
+    "where": "base"
+   },
+   {
+    "name": "Drawer valves",
+    "what": "Send steam only to drawers in use",
+    "where": "rear"
+   },
+   {
+    "name": "Idli and dumpling trays",
+    "what": "Shaped trays, 530 x 325 mm, 18-24 pieces",
+    "where": "inside drawers"
+   },
+   {
+    "name": "Steam extractor",
+    "what": "Clears drawer before it opens",
+    "where": "rear top"
+   },
+   {
+    "name": "Core probe",
+    "what": "Thin probe for fish and filled dumplings",
+    "where": "drawer front"
+   },
+   {
+    "name": "Drip tray",
+    "what": "Collects condensate and sends it to drain",
+    "where": "below lowest drawer"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Fill shaped tray",
+    "seconds": 40,
+    "by": "arm",
+    "detail": "Batter or shaped dumplings, lightly oiled",
+    "sensor": "tray scale"
+   },
+   {
+    "step": "Load drawer",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Slides tray in, drawer shuts",
+    "sensor": "drawer switch"
+   },
+   {
+    "step": "Steam",
+    "seconds": 780,
+    "by": "machine",
+    "detail": "99-100 °C, time set by recipe",
+    "sensor": "steam and drawer probes"
+   },
+   {
+    "step": "Clear steam",
+    "seconds": 8,
+    "by": "machine",
+    "detail": "Extract before opening protects the arm sensors",
+    "sensor": "pressure switch"
+   },
+   {
+    "step": "Check core",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "75 °C or more; idli springs back",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Unload",
+    "seconds": 12,
+    "by": "arm",
+    "detail": "Releases pieces to lined hot pan",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "steam_c": "99-100",
+   "core_min_c": 75,
+   "water": "softened, below 5 °dH"
+  },
+  "cleaning": {
+   "between": "10 s hot rinse; swap tray",
+   "deep": "Weekly descale; nightly wipe",
+   "minutes_between": 0.5
+  },
+  "goes_wrong": [
+   {
+    "problem": "Scale slows steam",
+    "response": "Warm-up time trend triggers descale"
+   },
+   {
+    "problem": "Pieces stick",
+    "response": "Re-steam 60 seconds, oil next tray"
+   }
+  ],
+  "price_aed": 48000,
+  "basis": [
+   "judgement: all values; based on compact boiler steamers"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 3,
+   "minutes": 15,
+   "price_k_aed": 12,
+   "kw": 1.5,
+   "clean_minutes": 0.5,
+   "was": {
+    "cap_kg": 18,
+    "minutes": 15,
+    "price_k_aed": 45,
+    "kw": 12
+   },
+   "reason": "No simulated steam batch is above 3.3 kg and the mean is 0.7 kg. One 12 kW cabinet for each tiny batch is wasteful. Four drawers share one boiler."
+  }
+ },
+ "chill": {
+  "title": "Twin blast chiller",
+  "purpose": "Cools cooked food quickly so it is safe to keep.",
+  "footprint_mm": [
+   1050,
+   850,
+   1800
+  ],
+  "clearance_mm": {
+   "front": 1200,
+   "sides": 50,
+   "rear": 100,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 3,
+   "usual_kg": 14,
+   "max_kg": 50
+  },
+  "rate": "2 chambers, up to 50 kg each in 90 minutes",
+  "services": {
+   "power_kw": 4.5,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": "32 mm condensate drain",
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Chambers",
+    "what": "Two insulated chambers, ten GN 1/1 shelves each",
+    "where": "upper and lower"
+   },
+   {
+    "name": "Shelf rails",
+    "what": "63 mm spacing for 40-65 mm deep pans",
+    "where": "inside"
+   },
+   {
+    "name": "Cold-air fans",
+    "what": "Blow air across pans, not down on them",
+    "where": "right wall"
+   },
+   {
+    "name": "Cooling coil",
+    "what": "Coated coil with automatic defrost",
+    "where": "behind fans"
+   },
+   {
+    "name": "Core probes",
+    "what": "One three-point probe per chamber",
+    "where": "door frame"
+   },
+   {
+    "name": "Remote cooling unit",
+    "what": "Rejects about 9.5 kW outdoors, not into kitchen",
+    "where": "roof"
+   },
+   {
+    "name": "Motor doors",
+    "what": "Open for arm or cart lift",
+    "where": "front"
+   },
+   {
+    "name": "Ultraviolet lamp",
+    "what": "Reduces surface germs between loads; doors must be shut",
+    "where": "ceiling"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Split into shallow pans",
+    "seconds": 60,
+    "by": "arm",
+    "detail": "Food depth 50 mm or less",
+    "sensor": "depth camera"
+   },
+   {
+    "step": "Load",
+    "seconds": 25,
+    "by": "arm",
+    "detail": "Hottest pans near fan; lids ajar",
+    "sensor": "door switch"
+   },
+   {
+    "step": "Hard chill",
+    "seconds": 2400,
+    "by": "machine",
+    "detail": "Air near -15 °C until surface reaches 3 °C",
+    "sensor": "surface probe"
+   },
+   {
+    "step": "Gentle chill",
+    "seconds": 3000,
+    "by": "machine",
+    "detail": "Air 0-2 °C prevents ice at edges",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Confirm core",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "5 °C or below; time saved to batch tag",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Move to cold store",
+    "seconds": 30,
+    "by": "arm",
+    "detail": "Lid sealed, use-by date added",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "target_c": "60 to 20 within 2 h, then to 5 within 4 h",
+   "design_target": "70 to 3 in 90 min",
+   "layer_max_mm": 50,
+   "hold_c": 3
+  },
+  "cleaning": {
+   "between": "Wipe spills; short ultraviolet cycle",
+   "deep": "Weekly coil and fan clean",
+   "minutes_between": 0.5
+  },
+  "goes_wrong": [
+   {
+    "problem": "Core still above 20 °C at 2 hours",
+    "response": "Discard or safety officer decides; never extend silently"
+   },
+   {
+    "problem": "Iced-up coil",
+    "response": "Defrost now and move load to second chamber"
+   }
+  ],
+  "price_aed": 90000,
+  "basis": [
+   "https://www.electroluxprofessional.com/en-my/commercial-kitchen-equipment/commercial-ovens/cook-and-chill/skyline-chills-blast-chiller-20gn1-1-100-kg-remote-727822/",
+   "https://open-exam-prep.com/study-guides/ae-dm-pic-food-safety/temperature-control-requirements/cooling-time-control",
+   "judgement: two-chamber split, electricity, rate and price; cooling limits come from a secondary study guide, so check them in the current Dubai food code"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 2,
+   "cap_kg": 50,
+   "minutes": 90,
+   "price_k_aed": 45,
+   "kw": 3,
+   "clean_minutes": 0.5,
+   "was": {
+    "cap_kg": 80,
+    "minutes": 90,
+    "price_k_aed": 80,
+    "kw": 7
+   },
+   "reason": "100 kg chillers need about 9.5 kW of cooling, near 4.5 kW of electricity including outdoor unit. Two chambers stop one failure halting all chilling. Base plan needs just one unit; cooking ahead needs more."
+  }
+ },
+ "flat": {
+  "title": "Twin-lane flatbread line",
+  "purpose": "Portions, presses and bakes roti, paratha and other flat breads.",
+  "footprint_mm": [
+   2800,
+   1000,
+   1650
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 300,
+   "rear": 150,
+   "above": 900
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 1.4,
+   "max_kg": 4
+  },
+  "rate": "2 lanes, 300 breads each an hour; about 48 kg an hour total at 80 g",
+  "services": {
+   "power_kw": 18,
+   "gas_kw": null,
+   "water_l_per_batch": 0.5,
+   "drain": "100 mm gully nearby",
+   "extract_m3h": 1500
+  },
+  "components": [
+   {
+    "name": "Dough ball feeder",
+    "what": "Two chilled magazines of 60 rested balls each",
+    "where": "left end"
+   },
+   {
+    "name": "Hot presses",
+    "what": "Two 300 mm round non-stick plates, 1-5 mm gap",
+    "where": "after feeder"
+   },
+   {
+    "name": "Folding fingers",
+    "what": "Fold and coil dough for layered paratha",
+    "where": "between presses"
+   },
+   {
+    "name": "Oil and flour nozzles",
+    "what": "Mist 1-3 g per bread",
+    "where": "above belt"
+   },
+   {
+    "name": "Baking belts",
+    "what": "Two steel belts, 350 x 1500 mm, separately driven",
+    "where": "centre"
+   },
+   {
+    "name": "Heaters",
+    "what": "Infrared above and hot plates below, 9 kW per lane",
+    "where": "around belts"
+   },
+   {
+    "name": "Flip roller",
+    "what": "Turns each bread half way",
+    "where": "middle of belt"
+   },
+   {
+    "name": "Puff station",
+    "what": "Very hot final 200 mm that inflates roti",
+    "where": "belt end"
+   },
+   {
+    "name": "Stack and wrap",
+    "what": "Counts 5-20 breads into insulated pouch",
+    "where": "right end"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Load rested balls",
+    "seconds": 15,
+    "by": "arm",
+    "detail": "60-90 g balls, rested 20 minutes",
+    "sensor": "magazine counter"
+   },
+   {
+    "step": "Press",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "150 °C plate; 1.5-3 mm thick",
+    "sensor": "gap sensor"
+   },
+   {
+    "step": "First side",
+    "seconds": 60,
+    "by": "machine",
+    "detail": "Surface 230-260 °C",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Flip and oil",
+    "seconds": 3,
+    "by": "machine",
+    "detail": "Oil only for paratha",
+    "sensor": "camera"
+   },
+   {
+    "step": "Second side",
+    "seconds": 60,
+    "by": "machine",
+    "detail": "Brown spots reach recipe level",
+    "sensor": "camera"
+   },
+   {
+    "step": "Puff",
+    "seconds": 15,
+    "by": "machine",
+    "detail": "300 °C infrared burst",
+    "sensor": "height camera"
+   },
+   {
+    "step": "Stack",
+    "seconds": 20,
+    "by": "arm",
+    "detail": "Stack stays covered above 60 °C",
+    "sensor": "infrared thermometer"
+   }
+  ],
+  "controls": {
+   "bake_surface_c": "230-300",
+   "hold_minutes_max": 20,
+   "centre_min_c": 93,
+   "weight_tolerance": "3 g per bread"
+  },
+  "cleaning": {
+   "between": "Brush belt; wipe press between doughs",
+   "deep": "Nightly scrape, crumb tray and folding fingers",
+   "minutes_between": 0.4
+  },
+  "goes_wrong": [
+   {
+    "problem": "Bread sticks to press",
+    "response": "Air puff, mist oil, remove by arm"
+   },
+   {
+    "problem": "Dough springs back",
+    "response": "Rest magazine 10 minutes, use next one"
+   },
+   {
+    "problem": "Belt stops",
+    "response": "Lift heaters automatically to prevent fire"
+   }
+  ],
+  "price_aed": 130000,
+  "basis": [
+   "https://www.slideshare.net/slideshow/automatic-chapati-machine-catalog/113656855",
+   "judgement: twin-lane layout, electric heat, cycle and price; vendor lines quote about 1,000 roti an hour with 1.75-2.25 kg LPG and 3 kW",
+   "note: read only as a search-result extract, page not opened: https://www.slideshare.net/slideshow/automatic-chapati-machine-catalog/113656855"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 2,
+   "cap_kg": 4,
+   "minutes": "2.5 + 2.5 per kg",
+   "price_k_aed": 65,
+   "kw": 7,
+   "clean_minutes": 0.3,
+   "was": {
+    "cap_kg": 14,
+    "minutes": 8,
+    "price_k_aed": 140,
+    "kw": 15
+   },
+   "reason": "14 kg is 175 breads; no compact lane bakes that in 8 minutes. Mean run is 1.4 kg or 18 breads, about 6 minutes. 90% are 4 kg or less. Two lanes run different breads at once."
+  }
+ },
+ "griddle": {
+  "title": "Four-zone griddle",
+  "purpose": "Cooks eggs, patties, pancakes and dosa on separate hot plates.",
+  "footprint_mm": [
+   1350,
+   950,
+   1500
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 150,
+   "rear": 150,
+   "above": 900
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 0.8,
+   "max_kg": 1.2
+  },
+  "rate": "4 separate zones; about 8 patties per load, 30 loads an hour in total",
+  "services": {
+   "power_kw": 20,
+   "gas_kw": null,
+   "water_l_per_batch": 0.3,
+   "drain": "grease to 20 L sealed bin",
+   "extract_m3h": 1800
+  },
+  "components": [
+   {
+    "name": "Hot plates",
+    "what": "Four chrome steel plates, 300 x 600 x 19 mm, 15 mm gaps",
+    "where": "centre, 900 mm high"
+   },
+   {
+    "name": "Upper plates",
+    "what": "Three hinged 280 x 280 mm plates for two-sided cooking",
+    "where": "zones 1-3"
+   },
+   {
+    "name": "Open zone",
+    "what": "400 mm round spread plate for dosa and crepes",
+    "where": "zone 4 insert"
+   },
+   {
+    "name": "Batter nozzles",
+    "what": "Two metered nozzles, 5-150 g",
+    "where": "sliding bar above"
+   },
+   {
+    "name": "Spreader",
+    "what": "Turning blade spreads dosa to 1.5 mm",
+    "where": "above zone 4"
+   },
+   {
+    "name": "Egg cracker",
+    "what": "Cracks, checks shell and drops 1-6 eggs",
+    "where": "left end"
+   },
+   {
+    "name": "Scrape blade",
+    "what": "Arm-held 120 mm blade with spring pressure",
+    "where": "tool rack, right"
+   },
+   {
+    "name": "Grease channel",
+    "what": "Heated slot drains fat to sealed bin",
+    "where": "front edge"
+   },
+   {
+    "name": "Thermal camera",
+    "what": "Watches surface temperature of all zones",
+    "where": "hood edge"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Oil plate",
+    "seconds": 4,
+    "by": "machine",
+    "detail": "2-4 g fine spray",
+    "sensor": "flow meter"
+   },
+   {
+    "step": "Place food",
+    "seconds": 15,
+    "by": "arm",
+    "detail": "Up to eight 120 mm patties",
+    "sensor": "camera"
+   },
+   {
+    "step": "Cook first side",
+    "seconds": 120,
+    "by": "machine",
+    "detail": "Patties 180 °C, eggs 150 °C",
+    "sensor": "thermal camera"
+   },
+   {
+    "step": "Flip or lower plate",
+    "seconds": 10,
+    "by": "arm",
+    "detail": "Contact plate halves cooking time",
+    "sensor": "gap sensor"
+   },
+   {
+    "step": "Finish",
+    "seconds": 90,
+    "by": "machine",
+    "detail": "Patty core 75 °C",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Lift to hot pan",
+    "seconds": 12,
+    "by": "arm",
+    "detail": "Drains fat for two seconds",
+    "sensor": "camera"
+   },
+   {
+    "step": "Scrape zone",
+    "seconds": 15,
+    "by": "arm",
+    "detail": "Scrape, wipe and re-oil",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "patty_core_min_c": 75,
+   "egg_plate_c": "140-155",
+   "dosa_plate_c": "190-210",
+   "allergen": "egg zone and beef zone kept separate"
+  },
+  "cleaning": {
+   "between": "15 s scrape and wipe",
+   "deep": "Nightly degrease and plate polish",
+   "minutes_between": 0.4
+  },
+  "goes_wrong": [
+   {
+    "problem": "Egg shell found",
+    "response": "Bin that egg, rinse cup, repeat"
+   },
+   {
+    "problem": "Cold spot",
+    "response": "Move batch to next zone; service element"
+   },
+   {
+    "problem": "Grease flare",
+    "response": "Cut power, lower cover, hood system releases"
+   }
+  ],
+  "price_aed": 128000,
+  "basis": [
+   "https://www.webstaurantstore.com/garland-xpress-xpe12-12-electric-clamshell-griddle-with-easytouch-controls-208-240v-3-phase-7-9-kw/372XPE12I.html",
+   "judgement: four-zone layout, zone power, tools and price; one 300 mm branded two-sided unit alone lists at USD 20,989 and 7.9 kW"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 1.2,
+   "minutes": 5,
+   "price_k_aed": 32,
+   "kw": 3.5,
+   "clean_minutes": 0.4,
+   "was": {
+    "cap_kg": 6,
+    "minutes": 5,
+    "price_k_aed": 60,
+    "kw": 12
+   },
+   "reason": "A 300 x 600 mm zone holds eight 120 mm patties, about 1.1 kg. The model puts 6 kg on one griddle in one go. Mean batch is 0.8 kg. Dosa is slower: only about 0.1 kg per 3 minutes per zone, so prefer a two-plate insert at breakfast."
+  }
+ },
+ "fryer": {
+  "title": "Four-pot fryer",
+  "purpose": "Fries small batches in four separate oil pots.",
+  "footprint_mm": [
+   1250,
+   900,
+   1450
+  ],
+  "clearance_mm": {
+   "front": 1100,
+   "sides": 150,
+   "rear": 150,
+   "above": 1000
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 0.6,
+   "max_kg": 1
+  },
+  "rate": "4 separate pots; about 30 kg an hour in total",
+  "services": {
+   "power_kw": 28,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": "no drain; oil to sealed tank",
+   "extract_m3h": 2400
+  },
+  "components": [
+   {
+    "name": "Oil pots",
+    "what": "Four pots, 7.3 L oil each, cooking area 160 x 376 mm",
+    "where": "centre, 850 mm high"
+   },
+   {
+    "name": "Heaters",
+    "what": "7 kW per pot, lifts out for cleaning",
+    "where": "inside each pot"
+   },
+   {
+    "name": "Basket lifts",
+    "what": "Motor raises each basket at the set second",
+    "where": "rear"
+   },
+   {
+    "name": "Baskets",
+    "what": "One per pot, 145 x 340 x 130 mm, 1 kg",
+    "where": "in pots"
+   },
+   {
+    "name": "Drain and shake deck",
+    "what": "Heated tray, 300 x 700 mm, sheds oil",
+    "where": "right"
+   },
+   {
+    "name": "Salt and spice shaker",
+    "what": "Doses 1-10 g per batch",
+    "where": "above deck"
+   },
+   {
+    "name": "Oil filter",
+    "what": "Pump filters one pot in about four minutes",
+    "where": "base"
+   },
+   {
+    "name": "Oil quality sensor",
+    "what": "Measures worn-out oil every hour",
+    "where": "filter pipe"
+   },
+   {
+    "name": "Fire system",
+    "what": "Nozzles, heat sensors and automatic power cut-off",
+    "where": "hood"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Load basket",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Shake off crumbs; up to 1 kg",
+    "sensor": "scale"
+   },
+   {
+    "step": "Lower slowly",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "Slow entry avoids surge of bubbles",
+    "sensor": "foam camera"
+   },
+   {
+    "step": "Fry",
+    "seconds": 330,
+    "by": "machine",
+    "detail": "170-180 °C; extend if oil dips",
+    "sensor": "oil probe"
+   },
+   {
+    "step": "Raise and drain",
+    "seconds": 20,
+    "by": "machine",
+    "detail": "Hang over oil, shake twice",
+    "sensor": null
+   },
+   {
+    "step": "Check core",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "75 °C or more in thickest piece",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Season and tip",
+    "seconds": 10,
+    "by": "arm",
+    "detail": "Toss on heated deck",
+    "sensor": "scale"
+   },
+   {
+    "step": "Recover heat",
+    "seconds": 40,
+    "by": "machine",
+    "detail": "Back to set point before next basket",
+    "sensor": "oil probe"
+   }
+  ],
+  "controls": {
+   "oil_c": "165-180",
+   "high_limit_c": 230,
+   "oil_change": "polar compounds at 24%",
+   "core_min_c": 75,
+   "allergen_pots": "1 fish, 1 meat-free, 2 chicken and general"
+  },
+  "cleaning": {
+   "between": "Skim crumbs 10 s",
+   "deep": "Filter each pot every 4 hours; boil-out weekly",
+   "minutes_between": 0.3
+  },
+  "goes_wrong": [
+   {
+    "problem": "Oil temperature runs away",
+    "response": "Independent cut-off at 230 °C, lids down, hood system armed"
+   },
+   {
+    "problem": "Oil surge from wet food",
+    "response": "Lift stops at once; basket rises"
+   },
+   {
+    "problem": "Oil worn out",
+    "response": "Lock pot, drain to tank and refill"
+   }
+  ],
+  "price_aed": 112000,
+  "basis": [
+   "https://argo.webstaurantstore.com/documents/specsheets/pitco_selv14_spec.pdf",
+   "https://www.webstaurantstore.com/frymaster-re14-2-sd-50-lb-split-pot-high-efficiency-electric-floor-fryer-240v-3-phase-14-kw/369RE142SDE.html",
+   "judgement: lids, robot deck, footprint, extract and price",
+   "note: read only as a search-result extract, page not opened: https://www.webstaurantstore.com/frymaster-re14-2-sd-50-lb-split-pot-high-efficiency-electric-floor-fryer-240v-3-phase-14-kw/369RE142SDE.html"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 1,
+   "minutes": 6,
+   "price_k_aed": 28,
+   "kw": 5,
+   "clean_minutes": 0.3,
+   "was": {
+    "cap_kg": 10,
+    "minutes": 7,
+    "price_k_aed": 55,
+    "kw": 18
+   },
+   "reason": "A 14 kW fryer yields about 31 kg of fries an hour, so 10 kg in 7 minutes is roughly three times too much. A 7.3 L pot takes about 1 kg. Mean batch is 0.6 kg and 84% fit one pot; others split."
+  }
+ },
+ "wok": {
+  "title": "Twin tumbling wok",
+  "purpose": "Stir-fries noodles, rice and vegetables in two hot turning drums.",
+  "footprint_mm": [
+   1700,
+   950,
+   1770
+  ],
+  "clearance_mm": {
+   "front": 1100,
+   "sides": 100,
+   "rear": 150,
+   "above": 500
+  },
+  "batch": {
+   "min_kg": 0.2,
+   "usual_kg": 1.1,
+   "max_kg": 3
+  },
+  "rate": "2 separate drums; about 14 batches an hour in total",
+  "services": {
+   "power_kw": 24,
+   "gas_kw": null,
+   "water_l_per_batch": 3,
+   "drain": "100 mm gully with food trap",
+   "extract_m3h": 2200
+  },
+  "components": [
+   {
+    "name": "Drums",
+    "what": "Two iron pots, 356 mm across, 30 L, tilt and turn",
+    "where": "centre left and right"
+   },
+   {
+    "name": "Heating coils",
+    "what": "12 kW each, heat pot directly",
+    "where": "around each drum"
+   },
+   {
+    "name": "Tilt and turn drives",
+    "what": "5-40 turns a minute; empty, cook and wash angles",
+    "where": "behind drums"
+   },
+   {
+    "name": "Sauce dosers",
+    "what": "Eight liquid and eight paste boxes, 0.65-1.5 L",
+    "where": "upper shelf, 1500 mm high"
+   },
+   {
+    "name": "Dry dosers",
+    "what": "Six screws, 1-100 g",
+    "where": "upper shelf"
+   },
+   {
+    "name": "Feed chute",
+    "what": "Drops weighed tub straight into drum",
+    "where": "front top"
+   },
+   {
+    "name": "Water jet",
+    "what": "Hot rinse with brush head",
+    "where": "drum mouth"
+   },
+   {
+    "name": "Smoke catcher",
+    "what": "Slot hood 150 mm from drum mouth",
+    "where": "above drums"
+   },
+   {
+    "name": "Surface thermometer",
+    "what": "Reads pot surface without touching",
+    "where": "drum mouth"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Heat drum",
+    "seconds": 35,
+    "by": "machine",
+    "detail": "Surface reaches 230-260 °C",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Oil and aromatics",
+    "seconds": 20,
+    "by": "machine",
+    "detail": "Garlic, ginger; five seconds only for garlic",
+    "sensor": "camera"
+   },
+   {
+    "step": "Add protein",
+    "seconds": 75,
+    "by": "arm",
+    "detail": "Seared first, core reaches 75 °C",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Add vegetables",
+    "seconds": 60,
+    "by": "arm",
+    "detail": "High turn speed keeps them crisp",
+    "sensor": "weight loss"
+   },
+   {
+    "step": "Add rice or noodles",
+    "seconds": 70,
+    "by": "arm",
+    "detail": "Loosened first, no clumps",
+    "sensor": "motor load"
+   },
+   {
+    "step": "Dose sauce",
+    "seconds": 15,
+    "by": "machine",
+    "detail": "Sauce hits hot wall",
+    "sensor": "flow meter"
+   },
+   {
+    "step": "Empty",
+    "seconds": 12,
+    "by": "machine",
+    "detail": "Drum tilts into hot pan",
+    "sensor": "pan scale"
+   },
+   {
+    "step": "Rinse and dry",
+    "seconds": 40,
+    "by": "machine",
+    "detail": "Hot jet, dry at 150 °C, oil film",
+    "sensor": "infrared thermometer"
+   }
+  ],
+  "controls": {
+   "surface_c": "230-260",
+   "core_min_c": 75,
+   "max_stir_fry_kg": 2,
+   "max_fried_rice_kg": 3,
+   "dose_accuracy": "about 5% above 100 g"
+  },
+  "cleaning": {
+   "between": "40 s hot jet and dry",
+   "deep": "Twice-daily pot seasoning; nightly doser wash",
+   "minutes_between": 0.7
+  },
+  "goes_wrong": [
+   {
+    "problem": "Food sticks",
+    "response": "Lower load next time, scrape, re-season drum"
+   },
+   {
+    "problem": "Doser clogs",
+    "response": "Use spare box; flush line"
+   },
+   {
+    "problem": "Oil flash",
+    "response": "Tilt shut, cut power, hood system"
+   }
+  ],
+  "price_aed": 120000,
+  "basis": [
+   "https://caterlink-web.s3.ap-southeast-2.amazonaws.com/public/partdocs/OMNI+Fact+Sheet.pdf",
+   "judgement: pairing two units, extract, cycle and price. One unit is 827 x 920 x 1769 mm, up to 15 kW"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 2,
+   "cap_kg": 3,
+   "minutes": "5-6",
+   "price_k_aed": 60,
+   "kw": 10,
+   "clean_minutes": 0.7,
+   "was": {
+    "cap_kg": 15,
+    "minutes": 8,
+    "price_k_aed": 70,
+    "kw": 20
+   },
+   "reason": "Maker of a comparable robot limits true stir-fry to 2 kg and frying to 3 kg. More weight stews instead of searing. Mean batch is 1.1 kg; 92% are 3 kg or less. Eight minutes is slightly long."
+  }
+ },
+ "grill": {
+  "title": "Four-lane moving grill",
+  "purpose": "Grills chicken, kebabs and fish on four separate moving belts.",
+  "footprint_mm": [
+   1300,
+   1150,
+   1700
+  ],
+  "clearance_mm": {
+   "front": 900,
+   "sides": 700,
+   "rear": 200,
+   "above": 500
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 0.75,
+   "max_kg": 2
+  },
+  "rate": "4 separate lanes; about 35 kg an hour in total",
+  "services": {
+   "power_kw": 20,
+   "gas_kw": null,
+   "water_l_per_batch": 0.5,
+   "drain": "fat to 20 L sealed bin",
+   "extract_m3h": 3000
+  },
+  "components": [
+   {
+    "name": "Belts",
+    "what": "Four steel mesh belts, 160 x 1200 mm, each with own speed",
+    "where": "centre, 1050 mm high"
+   },
+   {
+    "name": "Upper heaters",
+    "what": "Infrared elements, 2.5 kW per lane",
+    "where": "60 mm above belts"
+   },
+   {
+    "name": "Lower heaters",
+    "what": "Radiant elements with drip shields, 2.5 kW per lane",
+    "where": "below belts"
+   },
+   {
+    "name": "Skewer clips",
+    "what": "Hold up to eight 300 mm skewers and turn them",
+    "where": "lane sides"
+   },
+   {
+    "name": "Load table",
+    "what": "Chilled 1200 x 300 mm shelf",
+    "where": "left"
+   },
+   {
+    "name": "Core station",
+    "what": "Needle probe checks two pieces per batch",
+    "where": "belt exit"
+   },
+   {
+    "name": "Smoke cleaner",
+    "what": "Catalyst breaks down grease and smoke",
+    "where": "under hood"
+   },
+   {
+    "name": "Fat trays",
+    "what": "Water-cooled trays limit flare-ups",
+    "where": "below lower heaters"
+   },
+   {
+    "name": "Belt brushes",
+    "what": "Turning steel-free brushes clean the return belt",
+    "where": "underneath"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Lay food on belt",
+    "seconds": 20,
+    "by": "arm",
+    "detail": "Even gaps, one layer",
+    "sensor": "camera"
+   },
+   {
+    "step": "Sear",
+    "seconds": 90,
+    "by": "machine",
+    "detail": "Heaters at full power",
+    "sensor": "surface thermometer"
+   },
+   {
+    "step": "Cook through",
+    "seconds": 420,
+    "by": "machine",
+    "detail": "Belt creeps; boneless pieces 20 mm thick",
+    "sensor": "thermal camera"
+   },
+   {
+    "step": "Glaze",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Spray or brush of marinade that was never raw",
+    "sensor": "flow meter"
+   },
+   {
+    "step": "Check core",
+    "seconds": 6,
+    "by": "machine",
+    "detail": "75 °C; belt reverses if low",
+    "sensor": "core probe"
+   },
+   {
+    "step": "Slice or release",
+    "seconds": 25,
+    "by": "arm",
+    "detail": "Rest two minutes for sliced meat",
+    "sensor": "scale"
+   },
+   {
+    "step": "Brush belt",
+    "seconds": 24,
+    "by": "machine",
+    "detail": "Hot brush and scrape",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "core_min_c": 75,
+   "thickness_max_mm": 25,
+   "bone_in": "steam-roast to 70 °C in oven first, finish here in 5 min to 75 °C"
+  },
+  "cleaning": {
+   "between": "24 s hot brush",
+   "deep": "Nightly soak of belts and fat trays",
+   "minutes_between": 0.4
+  },
+  "goes_wrong": [
+   {
+    "problem": "Flare-up",
+    "response": "Cut lower heat, shield closes, hood system armed"
+   },
+   {
+    "problem": "Core too low",
+    "response": "Run back 90 seconds, probe every piece"
+   },
+   {
+    "problem": "Lane jams",
+    "response": "Stop that lane; three stay in use"
+   }
+  ],
+  "price_aed": 136000,
+  "basis": [
+   "https://cdn.shopify.com/s/files/1/0246/4979/3602/files/Nieco_MV74E.pdf",
+   "https://www.restaurantsupply.com/nieco-llc-mv74-2-e-conveyor-broiler-electric-2-13-broiling-belts",
+   "judgement: four-lane split, lane rate, extract and price. Similar machine: 20 kW, 1116 x 1072 x 1671 mm, two 330 mm belts, USD 31,856",
+   "note: read only as a search-result extract, page not opened: https://www.restaurantsupply.com/nieco-llc-mv74-2-e-conveyor-broiler-electric-2-13-broiling-belts"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 2,
+   "minutes": "10; bone-in 8 after 20 in oven",
+   "price_k_aed": 34,
+   "kw": 5,
+   "clean_minutes": 0.4,
+   "was": {
+    "cap_kg": 14,
+    "minutes": "14-32",
+    "price_k_aed": 85,
+    "kw": 12
+   },
+   "reason": "Each lane holds about 2 kg in one layer; 93% of batches fit. Similar machines draw 20 kW, not 12. Bone-in chicken for 20-32 minutes blocks belts, so roast first. The grill is the best station to relieve."
+  }
+ },
+ "deck": {
+  "title": "Four-deck pizza oven",
+  "purpose": "Bakes pizza and manakish on hot stone.",
+  "footprint_mm": [
+   1150,
+   1000,
+   1950
+  ],
+  "clearance_mm": {
+   "front": 1200,
+   "sides": 50,
+   "rear": 50,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 0.2,
+   "usual_kg": 1,
+   "max_kg": 1.8
+  },
+  "rate": "4 separate decks; up to 16 pizzas per load, about 60 kg an hour full",
+  "services": {
+   "power_kw": 16,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": "none",
+   "extract_m3h": 900
+  },
+  "components": [
+   {
+    "name": "Decks",
+    "what": "Four chambers, stone 720 x 720 x 20 mm, 150 mm high",
+    "where": "stacked, 700-1700 mm high"
+   },
+   {
+    "name": "Heaters",
+    "what": "Separate top and bottom heat, 4 kW per deck",
+    "where": "above and below stone"
+   },
+   {
+    "name": "Doors",
+    "what": "Drop doors opened by motor",
+    "where": "front"
+   },
+   {
+    "name": "Dough press",
+    "what": "Heated 330 mm press, 6 seconds",
+    "where": "bench below decks"
+   },
+   {
+    "name": "Topping wheel",
+    "what": "Eight chilled hoppers, doses 5-150 g",
+    "where": "above press"
+   },
+   {
+    "name": "Peel tool",
+    "what": "340 mm flat blade for the arm",
+    "where": "tool rack, left"
+   },
+   {
+    "name": "Deck cameras",
+    "what": "Check browning through heat-proof window",
+    "where": "each door"
+   },
+   {
+    "name": "Cutter",
+    "what": "Rolling blade, 4-8 slices",
+    "where": "right shelf"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Press dough",
+    "seconds": 8,
+    "by": "machine",
+    "detail": "330 mm, 3 mm centre, thicker rim",
+    "sensor": "gap sensor"
+   },
+   {
+    "step": "Add sauce and toppings",
+    "seconds": 30,
+    "by": "machine",
+    "detail": "Weighed ring by ring",
+    "sensor": "scale"
+   },
+   {
+    "step": "Load deck",
+    "seconds": 8,
+    "by": "arm",
+    "detail": "Peel slides four pizzas in turn",
+    "sensor": "camera"
+   },
+   {
+    "step": "Bake",
+    "seconds": 330,
+    "by": "machine",
+    "detail": "Stone 300 °C, top 320 °C",
+    "sensor": "stone and air probes"
+   },
+   {
+    "step": "Check colour",
+    "seconds": 3,
+    "by": "machine",
+    "detail": "Cheese bubbling, base browned",
+    "sensor": "camera"
+   },
+   {
+    "step": "Remove and cut",
+    "seconds": 20,
+    "by": "arm",
+    "detail": "Slice, slide to box",
+    "sensor": "camera"
+   },
+   {
+    "step": "Brush stone",
+    "seconds": 10,
+    "by": "arm",
+    "detail": "Clear flour before it burns",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "stone_c": "290-320",
+   "cheese_core_min_c": 75,
+   "meat_topping": "pre-cooked only",
+   "serve_within_min": 14
+  },
+  "cleaning": {
+   "between": "10 s stone brush",
+   "deep": "Weekly burn-off at 400 °C where rated",
+   "minutes_between": 0.2
+  },
+  "goes_wrong": [
+   {
+    "problem": "Pizza sticks",
+    "response": "Slide wire tool under; flour next one"
+   },
+   {
+    "problem": "Stone cracks",
+    "response": "Lock deck, use other three"
+   },
+   {
+    "problem": "Burnt flour smoke",
+    "response": "Brush and pause deck 60 seconds"
+   }
+  ],
+  "price_aed": 88000,
+  "basis": [
+   "https://cdn.shopify.com/s/files/1/1643/3881/files/PS640E.pdf",
+   "judgement: deck design, all sizes, power, cycle and price. A one-belt pizza oven draws 27 kW and is 1943 mm wide"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 4,
+   "cap_kg": 1.8,
+   "minutes": "6-7",
+   "price_k_aed": 22,
+   "kw": 3,
+   "clean_minutes": 0.2,
+   "was": {
+    "cap_kg": 12,
+    "minutes": 8,
+    "price_k_aed": 95,
+    "kw": 18
+   },
+   "reason": "Each deck takes four 330 mm pizzas, about 1.8 kg. 12 kg would be 27 pizzas and does not fit. Mean run is 1 kg. A 27 kW belt oven would idle hot; separate decks hold different temperatures."
+  }
+ },
+ "plate": {
+  "title": "Portioning cell",
+  "purpose": "Puts measured food into trays to complete each dish.",
+  "footprint_mm": [
+   2400,
+   1500,
+   2300
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 300,
+   "rear": 900,
+   "above": 600
+  },
+  "batch": {
+   "min_kg": 0.1,
+   "usual_kg": 1.2,
+   "max_kg": 7
+  },
+  "rate": "About 330 portions an hour for typical short runs; model runs average 3.8 portions",
+  "services": {
+   "power_kw": 4.5,
+   "gas_kw": null,
+   "water_l_per_batch": 0.5,
+   "drain": "100 mm gully nearby",
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Hot wells",
+    "what": "Sixteen GN 1/3-150 wells at 65 °C, 176 x 325 mm each",
+    "where": "left and centre, two rows"
+   },
+   {
+    "name": "Cold wells",
+    "what": "Eight GN 1/3 wells at 3 °C",
+    "where": "right"
+   },
+   {
+    "name": "Well scales",
+    "what": "Load cell under every well shows weight taken to 1 g",
+    "where": "under wells"
+   },
+   {
+    "name": "Tray feeder",
+    "what": "Three magazines of 80 trays, 190 x 140 x 50 mm up",
+    "where": "rear left"
+   },
+   {
+    "name": "Tray belt",
+    "what": "250 mm wide indexed belt, 2000 mm long, eight tray spots",
+    "where": "front, 900 mm high"
+   },
+   {
+    "name": "Checking scale",
+    "what": "Weighs tray after every fill to 1 g",
+    "where": "belt centre"
+   },
+   {
+    "name": "Tool rack",
+    "what": "Scoops, tongs, ladle and sauce nozzles, 24 tools",
+    "where": "rear, 1500 mm high"
+   },
+   {
+    "name": "Cameras",
+    "what": "Two views check contents, position and spills",
+    "where": "overhead at 2000 mm"
+   },
+   {
+    "name": "Swap shelf",
+    "what": "Next pans wait here at 65 °C or 3 °C",
+    "where": "rear, cart side"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Bring pans",
+    "seconds": 15,
+    "by": "arm",
+    "detail": "Swaps wells from cart-side shelf",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Drop trays",
+    "seconds": 3,
+    "by": "machine",
+    "detail": "Air cup separates one tray",
+    "sensor": "tray sensor"
+   },
+   {
+    "step": "Fill rice or bread",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "150-220 g by scoop",
+    "sensor": "checking scale"
+   },
+   {
+    "step": "Fill main",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "Sauce by nozzle, solids by scoop",
+    "sensor": "checking scale"
+   },
+   {
+    "step": "Fill side or garnish",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "Tongs or light grip",
+    "sensor": "checking scale"
+   },
+   {
+    "step": "Check tray",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Weight, picture and temperature",
+    "sensor": "scale, camera, infrared"
+   },
+   {
+    "step": "Send to sealer",
+    "seconds": 2,
+    "by": "machine",
+    "detail": "Belt moves whole run",
+    "sensor": "tray sensor"
+   },
+   {
+    "step": "Change tool",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Clean tool for allergen change",
+    "sensor": "tool switch"
+   }
+  ],
+  "controls": {
+   "hot_min_c": 60,
+   "cold_max_c": 5,
+   "portion_tolerance": "5% or 5 g",
+   "time_out_of_well_max_s": 60,
+   "allergen": "fresh tool and wiped spot for each allergen group"
+  },
+  "cleaning": {
+   "between": "Swap tools; wipe tray spots 15 s",
+   "deep": "Wells emptied and washed after each meal rush",
+   "minutes_between": 0.3
+  },
+  "goes_wrong": [
+   {
+    "problem": "Portion too light or heavy",
+    "response": "Correct once; otherwise divert tray"
+   },
+   {
+    "problem": "Tray jam",
+    "response": "Use second magazine, arm clears it"
+   },
+   {
+    "problem": "Well runs low",
+    "response": "Scale calls next pan 5 minutes early"
+   }
+  ],
+  "price_aed": 150000,
+  "basis": [
+   "https://www.chefrobotics.ai/solutions/chef-ai-enabled-system",
+   "judgement: layout, rate, wells, temperatures and price; the Chef site claims 10-20 units a minute for a simpler factory line",
+   "note: read only as a search-result extract, page not opened: https://www.chefrobotics.ai/solutions/chef-ai-enabled-system"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 1,
+   "cap_kg": null,
+   "minutes": "0.35 + (4 s + 3 s per part) each",
+   "price_k_aed": 150,
+   "kw": 2.5,
+   "clean_minutes": 0.3,
+   "was": {
+    "cap_kg": null,
+    "minutes": "0.35 + (4 s + 3 s per part) each",
+    "price_k_aed": 60,
+    "kw": 0.5
+   },
+   "reason": "Timing is ambitious but fits this capability. Twenty-four heated and chilled wells draw about 2.5 kW on average, not 0.5. Scales, cameras, tray feeder and wells cost far more than a bench. If well costs stay separate in the model, use 95 k."
+  }
+ },
+ "pack": {
+  "title": "Seal, label and sort cell",
+  "purpose": "Seals trays, labels them and sorts them into crates.",
+  "footprint_mm": [
+   3400,
+   1300,
+   2200
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 500,
+   "rear": 600,
+   "above": 300
+  },
+  "batch": {
+   "min_kg": 0.3,
+   "usual_kg": 1.3,
+   "max_kg": 8
+  },
+  "rate": "Up to 20 trays a minute; about 8 a minute for four-tray runs",
+  "services": {
+   "power_kw": 6.5,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": "none; dry area",
+   "extract_m3h": 300
+  },
+  "components": [
+   {
+    "name": "Tray sealer",
+    "what": "Three trays per press; similar machine 3200 x 1100 x 1700 mm",
+    "where": "left and centre"
+   },
+   {
+    "name": "Film roll",
+    "what": "Clear peel film, 420 mm wide, with automatic joiner",
+    "where": "above sealer"
+   },
+   {
+    "name": "Seal tool",
+    "what": "Heated plate, 420 x 300 mm working area",
+    "where": "inside sealer"
+   },
+   {
+    "name": "Leak camera",
+    "what": "Heat camera finds gaps in warm seals",
+    "where": "sealer exit"
+   },
+   {
+    "name": "Label printer",
+    "what": "Prints name, allergens, time, order and scan code",
+    "where": "after camera"
+   },
+   {
+    "name": "Checkweigher",
+    "what": "Final weight to 2 g",
+    "where": "belt section, 400 mm"
+   },
+   {
+    "name": "Sorting wall",
+    "what": "Forty heated slots, 220 x 170 mm, five high by eight wide",
+    "where": "rear right"
+   },
+   {
+    "name": "Crate station",
+    "what": "Two open crates, each 600 x 400 mm",
+    "where": "right front"
+   },
+   {
+    "name": "Air supply",
+    "what": "Dry compressed air, 6 bar",
+    "where": "base"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Gather trays",
+    "seconds": 5,
+    "by": "machine",
+    "detail": "Three trays enter together",
+    "sensor": "tray sensor"
+   },
+   {
+    "step": "Seal",
+    "seconds": 4,
+    "by": "machine",
+    "detail": "170-190 °C, about one second hold",
+    "sensor": "pressure and temperature"
+   },
+   {
+    "step": "Check seal",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Rejects food caught in seal",
+    "sensor": "heat camera"
+   },
+   {
+    "step": "Label",
+    "seconds": 2,
+    "by": "machine",
+    "detail": "Label matched to tray tag",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Weigh and scan",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Final match with order",
+    "sensor": "checkweigher"
+   },
+   {
+    "step": "Store in slot",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "Hot and cold kept apart",
+    "sensor": "slot sensor"
+   },
+   {
+    "step": "Fill crate",
+    "seconds": 40,
+    "by": "arm",
+    "detail": "Pulls whole order in drop sequence",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Close crate",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Lid on, seal tag set, temperature logged",
+    "sensor": "infrared thermometer"
+   }
+  ],
+  "controls": {
+   "seal_c": "170-190",
+   "food_min_c": 60,
+   "cold_max_c": 5,
+   "slot_wait_max_min": 10,
+   "labels": "allergens must match recipe version"
+  },
+  "cleaning": {
+   "between": "Wipe seal plate if food touches it",
+   "deep": "Nightly belt wash and seal plate check",
+   "minutes_between": 0.2
+  },
+  "goes_wrong": [
+   {
+    "problem": "Seal leaks",
+    "response": "Reseal once, then repack"
+   },
+   {
+    "problem": "Label does not match",
+    "response": "Stop lane and check last five trays"
+   },
+   {
+    "problem": "Film runs out",
+    "response": "Joiner links spare roll; sealer pauses 20 s"
+   }
+  ],
+  "price_aed": 220000,
+  "basis": [
+   "https://www.machineseeker.ie/multivac-t300/i-18534311",
+   "https://sigmaequipment.com/equipment/used/multivac-t300--309049",
+   "note: listings disagree on power and are used-machine adverts, not maker data",
+   "judgement: sorting wall, labels, rate for short runs, seal temperatures and price. The used sealer listings give 10 cycles a minute, up to 30 trays, 5.5-6.3 kW",
+   "note: read only as a search-result extract, page not opened: https://www.machineseeker.ie/multivac-t300/i-18534311, https://sigmaequipment.com/equipment/used/multivac-t300--309049"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 1,
+   "cap_kg": null,
+   "minutes": "0.3 + 0.05 per tray",
+   "price_k_aed": 220,
+   "kw": 4,
+   "clean_minutes": 0.2,
+   "was": {
+    "cap_kg": null,
+    "minutes": "0.3 + 0.05 per tray",
+    "price_k_aed": 80,
+    "kw": 1
+   },
+   "reason": "Seal timing is realistic. Price and power are for a small bench unit, not a sealer and sorting wall. Better: split sealing and sorting into two stations, since long sorts now block sealers."
+  }
+ },
+ "sink": {
+  "title": "Tunnel washer",
+  "purpose": "Washes pans, lids, pots, tools and crates.",
+  "footprint_mm": [
+   5200,
+   1150,
+   2100
+  ],
+  "clearance_mm": {
+   "front": 1000,
+   "sides": 1200,
+   "rear": 300,
+   "above": 400
+  },
+  "batch": null,
+  "rate": "About 450 GN pans or similar items an hour",
+  "services": {
+   "power_kw": 42,
+   "gas_kw": null,
+   "water_l_per_batch": 7,
+   "drain": "150 mm hot drain through grease trap",
+   "extract_m3h": 900
+  },
+  "components": [
+   {
+    "name": "Loading rack",
+    "what": "Scrapes and tilts pans open side down",
+    "where": "first 700 mm"
+   },
+   {
+    "name": "Pre-rinse",
+    "what": "45 °C jets knock off food; solids basket below",
+    "where": "next 800 mm"
+   },
+   {
+    "name": "Main wash",
+    "what": "100 L tank, 60-65 °C, high-pressure jets",
+    "where": "centre 1300 mm"
+   },
+   {
+    "name": "Rinse zone",
+    "what": "Clean 85 °C rinse, 3 L per minute",
+    "where": "next 600 mm"
+   },
+   {
+    "name": "Air knives",
+    "what": "60 °C dry air strips water",
+    "where": "next 900 mm"
+   },
+   {
+    "name": "Belt",
+    "what": "700 mm wide pegged belt, 0.6-1.5 m per minute",
+    "where": "full length"
+   },
+   {
+    "name": "Heat recovery",
+    "what": "Uses steam to warm incoming water",
+    "where": "top"
+   },
+   {
+    "name": "Unloading rack",
+    "what": "Camera checks pans and stacks them",
+    "where": "final 900 mm"
+   },
+   {
+    "name": "Pot side cabin",
+    "what": "Separate high-pressure cabinet for burnt pots, 1000 x 900 mm",
+    "where": "beside loading end"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Scrape and scan",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Food waste weighed; tag read",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Load belt",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "Pans face down, tools in basket",
+    "sensor": "camera"
+   },
+   {
+    "step": "Pre-rinse",
+    "seconds": 35,
+    "by": "machine",
+    "detail": "45 °C, loosens starch without setting it",
+    "sensor": "water probe"
+   },
+   {
+    "step": "Wash",
+    "seconds": 60,
+    "by": "machine",
+    "detail": "60-65 °C with detergent",
+    "sensor": "water probe and dosing sensor"
+   },
+   {
+    "step": "Hot rinse",
+    "seconds": 25,
+    "by": "machine",
+    "detail": "82 °C or more at item surface zone",
+    "sensor": "rinse probe"
+   },
+   {
+    "step": "Dry",
+    "seconds": 45,
+    "by": "machine",
+    "detail": "Air knives; plastic needs longer",
+    "sensor": "camera"
+   },
+   {
+    "step": "Inspect and stack",
+    "seconds": 7,
+    "by": "arm",
+    "detail": "Dirty items return; clean ones cool on rack",
+    "sensor": "camera"
+   }
+  ],
+  "controls": {
+   "wash_c": "60-65",
+   "rinse_c": "82-85",
+   "item_surface_min_c": 71,
+   "clean_dirty_split": "dirty and clean ends in separate air zones",
+   "spares": "pans for 90 minutes of production"
+  },
+  "cleaning": {
+   "between": "None; runs all day",
+   "deep": "Drain, foam and filter clean every shift change",
+   "minutes_between": 0
+  },
+  "goes_wrong": [
+   {
+    "problem": "Burnt food remains",
+    "response": "Send once to pot cabin, then hand scrub"
+   },
+   {
+    "problem": "Rinse below 82 °C",
+    "response": "Belt stops; last 2 minutes washed again"
+   },
+   {
+    "problem": "One line stops",
+    "response": "Other lines take over; paper tray liners reduce load"
+   }
+  ],
+  "price_aed": 260000,
+  "basis": [
+   "https://www.frigicoll.es/en/wp-content/uploads/sites/2/2018/08/granule-smart.pdf",
+   "judgement: tunnel size, rate, power, temperatures and price; scaled from a compact pot washer doing 132-180 pans an hour with 11.5-16.5 kW and 4-6 L per cycle"
+  ],
+  "model_changes": {
+   "per": "lane (one job at a time)",
+   "lanes_per_unit": 1,
+   "cap_kg": null,
+   "minutes": 0.8,
+   "price_k_aed": 260,
+   "kw": 40,
+   "clean_minutes": 0,
+   "was": {
+    "cap_kg": null,
+    "minutes": 0.8,
+    "price_k_aed": 120,
+    "kw": 15
+   },
+   "reason": "At 0.8 minutes a batch creates about six dirty items, so one lane needs about 450 items an hour. A maker lists 16.5 kW for 132-180 pans an hour, so 15 kW is too low. This becomes the largest power user; heat recovery is essential."
+  }
+ },
+ "cart": {
+  "title": "Autonomous kitchen cart",
+  "purpose": "Carries pans and tubs between stations without a driver.",
+  "footprint_mm": [
+   900,
+   650,
+   1250
+  ],
+  "clearance_mm": {
+   "front": 300,
+   "sides": 100,
+   "rear": 100,
+   "aisle_one_way": 1100,
+   "aisle_two_way": 1900
+  },
+  "batch": {
+   "min_kg": 0.5,
+   "usual_kg": 12,
+   "max_kg": 80
+  },
+  "rate": "About 25 stops an hour, carrying 4-8 batches per trip",
+  "services": {
+   "power_kw": 0.35,
+   "gas_kw": null,
+   "water_l_per_batch": null,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Drive base",
+    "what": "Low chassis, 800 x 580 mm, about 300 mm high; two driven wheels",
+    "where": "bottom"
+   },
+   {
+    "name": "Hot cabinet",
+    "what": "Four GN 1/1 shelves above 65 °C, 65 mm apart",
+    "where": "upper left"
+   },
+   {
+    "name": "Cold cabinet",
+    "what": "Four GN 1/1 shelves with 0 °C cold plates",
+    "where": "upper right"
+   },
+   {
+    "name": "Shutters",
+    "what": "Roll-up doors open only at docks",
+    "where": "both long sides"
+   },
+   {
+    "name": "Roller shelves",
+    "what": "Powered rollers push pans across to docks",
+    "where": "inside cabinets"
+   },
+   {
+    "name": "Laser scanners",
+    "what": "See people and objects all round at 200 mm",
+    "where": "two corners"
+   },
+   {
+    "name": "Dock pins",
+    "what": "Align cart to within 3 mm and charge battery",
+    "where": "front and rear"
+   },
+   {
+    "name": "Battery",
+    "what": "1.2 kWh, swaps or tops up at docks",
+    "where": "base"
+   },
+   {
+    "name": "Spill lip",
+    "what": "25 mm raised edge and wheel guards",
+    "where": "base top"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Dock",
+    "seconds": 6,
+    "by": "cart",
+    "detail": "Pins align shelf with station",
+    "sensor": "dock switch"
+   },
+   {
+    "step": "Load pan",
+    "seconds": 6,
+    "by": "arm",
+    "detail": "Tag, weight and temperature recorded",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Travel",
+    "seconds": 35,
+    "by": "cart",
+    "detail": "0.8-1.0 m/s loaded; slower near people",
+    "sensor": "laser scanners"
+   },
+   {
+    "step": "Dock again",
+    "seconds": 6,
+    "by": "cart",
+    "detail": "Station opens matching shutter",
+    "sensor": "dock switch"
+   },
+   {
+    "step": "Hand over pan",
+    "seconds": 5,
+    "by": "cart",
+    "detail": "Rollers push pan until stop",
+    "sensor": "shelf sensor"
+   },
+   {
+    "step": "Top up charge",
+    "seconds": 20,
+    "by": "cart",
+    "detail": "Every dock stop adds charge",
+    "sensor": "battery meter"
+   }
+  ],
+  "controls": {
+   "speed_max_m_s": 1.2,
+   "stop_distance_mm": 600,
+   "hot_min_c": 60,
+   "cold_max_c": 5,
+   "floor": "flat to 5 mm, slope up to 2%",
+   "raw_food": "marked carts only, never ready food"
+  },
+  "cleaning": {
+   "between": "Wipe shelves at charging dock",
+   "deep": "Nightly wash bay; scanner lenses each shift",
+   "minutes_between": 0.5
+  },
+  "goes_wrong": [
+   {
+    "problem": "Aisle blocked",
+    "response": "Wait 10 s, choose loop route, call person"
+   },
+   {
+    "problem": "Spill",
+    "response": "Stop, mark area on map, floor team cleans"
+   },
+   {
+    "problem": "Battery low",
+    "response": "Finish trip, dock; spare cart joins"
+   }
+  ],
+  "price_aed": 75000,
+  "basis": [
+   "https://mobile-industrial-robots.com/products/robots/mir250",
+   "judgement: cabinets, power, rate and price. Reference robot: 800 x 580 mm, 300 mm high, 250 kg, 2 m/s, passes 800 mm gaps"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 80,
+   "minutes": 1.2,
+   "price_k_aed": 75,
+   "kw": 0.35,
+   "clean_minutes": 0.5,
+   "was": {
+    "price_k_aed": 35,
+    "minutes": 1.2
+   },
+   "reason": "About 20,000 moves a day average only 1.6 kg, so carry 4-8 pans per loop. 35 k AED is too low for a safety-rated robot with hot and cold cabinets. One-way 1,100 mm lanes save floor space."
+  }
+ },
+ "pan": {
+  "title": "GN pan with lid and tag",
+  "purpose": "Holds one batch through cooking, moving and washing.",
+  "footprint_mm": [
+   530,
+   325,
+   100
+  ],
+  "clearance_mm": null,
+  "batch": {
+   "min_kg": 0.2,
+   "usual_kg": 1.6,
+   "max_kg": 10
+  },
+  "rate": "About 90 minutes per round trip, including washing",
+  "services": {
+   "power_kw": null,
+   "gas_kw": null,
+   "water_l_per_batch": 1.2,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Full pan",
+    "what": "GN 1/1, 530 x 325 x 65 mm, about 9 L",
+    "where": "trays, breads and roasts"
+   },
+   {
+    "name": "Half pan",
+    "what": "GN 1/2, 325 x 265 x 100 mm, about 6 L",
+    "where": "main size for 2-5 kg sauces"
+   },
+   {
+    "name": "Third pan",
+    "what": "GN 1/3, 325 x 176 x 100 mm, about 4 L",
+    "where": "default for 0.5-3 kg batches"
+   },
+   {
+    "name": "Lid",
+    "what": "Steel lid with silicone seal and vent; 4 mm lip",
+    "where": "top"
+   },
+   {
+    "name": "Arm grips",
+    "what": "Two folded tabs, 60 x 20 mm, 180 mm apart",
+    "where": "short sides"
+   },
+   {
+    "name": "Tag",
+    "what": "Heat-proof radio tag, 20 mm, read at 100 mm",
+    "where": "corner of rim"
+   },
+   {
+    "name": "Scan code",
+    "what": "Laser-etched code, 15 x 15 mm, as backup",
+    "where": "two sides"
+   },
+   {
+    "name": "Stack lugs",
+    "what": "Keep empty pans 12 mm apart for drying",
+    "where": "inside corners"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Assign",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Tag linked to batch, allergens and time",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Fill",
+    "seconds": 15,
+    "by": "machine",
+    "detail": "At most 80% full to stop splashing",
+    "sensor": "station scale"
+   },
+   {
+    "step": "Close lid",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "Press corners; vent open if hot",
+    "sensor": "camera"
+   },
+   {
+    "step": "Move",
+    "seconds": 45,
+    "by": "cart",
+    "detail": "Locked on shelf",
+    "sensor": "shelf sensor"
+   },
+   {
+    "step": "Empty",
+    "seconds": 20,
+    "by": "arm",
+    "detail": "Tip and scrape",
+    "sensor": "scale"
+   },
+   {
+    "step": "Wash and dry",
+    "seconds": 180,
+    "by": "machine",
+    "detail": "Tag kept; allergen record cleared after rinse",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "fill_max": "80%",
+   "hot_min_c": 60,
+   "cold_max_c": 5,
+   "lift_limit_kg": 14,
+   "retire": "dents, lip bend or 2,000 washes"
+  },
+  "cleaning": {
+   "between": "Every use through tunnel washer",
+   "deep": "Monthly descale and dent check",
+   "minutes_between": 3
+  },
+  "goes_wrong": [
+   {
+    "problem": "Tag fails",
+    "response": "Read etched code, replace tag"
+   },
+   {
+    "problem": "Lid stuck by vacuum",
+    "response": "Vent opens before gripping"
+   }
+  ],
+  "price_aed": 140,
+  "basis": [
+   "judgement: all values; GN outer sizes are the usual kitchen standard"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 10,
+   "minutes": null,
+   "price_k_aed": 0.14,
+   "kw": null,
+   "clean_minutes": 3,
+   "was": null,
+   "reason": "Not priced in the model. About 2,500 mixed pans with lids and tags cover 90 minutes at peak plus spares: about 350 k AED. Most batches need a third pan, not a full one."
+  }
+ },
+ "arm": {
+  "title": "Ceiling-rail robot arm",
+  "purpose": "Loads, tends and empties several stations from above.",
+  "footprint_mm": [
+   600,
+   600,
+   1100
+  ],
+  "clearance_mm": {
+   "reach_radius": 1750,
+   "rail_height": 2600,
+   "keep_clear_below": 2000
+  },
+  "batch": {
+   "min_kg": 0.05,
+   "usual_kg": 2,
+   "max_kg": 12
+  },
+  "rate": "About 250 short moves an hour; one arm serves 6-12 lanes",
+  "services": {
+   "power_kw": 0.75,
+   "gas_kw": null,
+   "water_l_per_batch": 0.2,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Rail",
+    "what": "Closed stainless beam, 250 x 200 mm, up to 12 m long",
+    "where": "2600 mm above floor"
+   },
+   {
+    "name": "Carriage",
+    "what": "Belt-driven, 1.5 m/s, locks before heavy moves",
+    "where": "on rail"
+   },
+   {
+    "name": "Arm",
+    "what": "Six joints, 1750 mm reach, 20 kg limit",
+    "where": "hangs below carriage"
+   },
+   {
+    "name": "Washable sleeve",
+    "what": "White food-safe skin, slightly pressurised",
+    "where": "full arm"
+   },
+   {
+    "name": "Tool changer",
+    "what": "Locks 100 mm tool plate in two seconds",
+    "where": "wrist"
+   },
+   {
+    "name": "Tool set",
+    "what": "Pan grip, tongs, scoop, blade, peel, brush and probe",
+    "where": "racks at each station"
+   },
+   {
+    "name": "Wrist sensor",
+    "what": "Feels force to 1 N and detects sticking",
+    "where": "wrist"
+   },
+   {
+    "name": "Wrist camera",
+    "what": "Colour and depth with air-cleaned lens",
+    "where": "wrist side"
+   },
+   {
+    "name": "Drip collar",
+    "what": "Catches leaks and condensate above food",
+    "where": "below joint one"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Choose next task",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Earliest due batch first; plans crash-free path",
+    "sensor": null
+   },
+   {
+    "step": "Slide along rail",
+    "seconds": 3,
+    "by": "arm",
+    "detail": "Up to 1.5 m/s, tools held high",
+    "sensor": "rail encoder"
+   },
+   {
+    "step": "Take tool",
+    "seconds": 3,
+    "by": "arm",
+    "detail": "Locks plate, confirms air seal",
+    "sensor": "tool switch"
+   },
+   {
+    "step": "Do task",
+    "seconds": 12,
+    "by": "arm",
+    "detail": "Grip, pour, scrape, place or probe",
+    "sensor": "camera and force"
+   },
+   {
+    "step": "Return tool",
+    "seconds": 3,
+    "by": "arm",
+    "detail": "Dirty tool goes to wash rack",
+    "sensor": "tool switch"
+   },
+   {
+    "step": "Rinse hand",
+    "seconds": 4,
+    "by": "arm",
+    "detail": "Warm spray and air dry at station",
+    "sensor": "flow switch"
+   }
+  ],
+  "controls": {
+   "payload_kg": "20 including tool; plan for 12 kg of pan and food",
+   "near_people": "slow to 0.25 m/s or stop",
+   "hood": "rail outside grease stream; heat shield above fryers",
+   "raw_to_ready": "tool change and sleeve wash"
+  },
+  "cleaning": {
+   "between": "Change tool; 4 s rinse",
+   "deep": "Nightly foam wash; sleeve changed every 3 months",
+   "minutes_between": 0.1
+  },
+  "goes_wrong": [
+   {
+    "problem": "Dropped item",
+    "response": "Stop, map spill, bin food and use spare"
+   },
+   {
+    "problem": "Arm fails",
+    "response": "Brakes hold; neighbour overlaps by 1.5 m"
+   },
+   {
+    "problem": "Grip slips",
+    "response": "Lower at once; retry with new grip"
+   }
+  ],
+  "price_aed": 180000,
+  "basis": [
+   "https://www.universal-robots.com/products/ur20/",
+   "https://www.universal-robots.com/manuals/latest/en/techsheets/ur20/",
+   "judgement: rail, sleeve, tools, task rate and price. Arm data: 20 kg, 1750 mm reach, up to 750 W, about 300-500 W typical",
+   "note: read only as a search-result extract, page not opened: https://www.universal-robots.com/products/ur20/, https://www.universal-robots.com/manuals/latest/en/techsheets/ur20/"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 12,
+   "minutes": null,
+   "price_k_aed": 180,
+   "kw": 0.4,
+   "clean_minutes": 0.1,
+   "was": {
+    "price_k_aed": 110,
+    "kw": 0
+   },
+   "reason": "Price needs rail, tools, sleeve and guarding. The model charges no electricity for arms: about 75 x 0.4 kW x 18 h is 540 kWh a day. Pots and pans above 12 kg must tilt or roll, not be lifted."
+  }
+ },
+ "crate": {
+  "title": "Insulated delivery crate",
+  "purpose": "Keeps sealed meals hot or cold from kitchen to pickup shelf.",
+  "footprint_mm": [
+   600,
+   400,
+   420
+  ],
+  "clearance_mm": null,
+  "batch": {
+   "min_kg": 2,
+   "usual_kg": 8,
+   "max_kg": 12
+  },
+  "rate": "24 meals; about 3 round trips a day",
+  "services": {
+   "power_kw": null,
+   "gas_kw": null,
+   "water_l_per_batch": 2,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Shell",
+    "what": "Moulded foam, 35 mm walls; inside 530 x 330 x 340 mm",
+    "where": "outer body"
+   },
+   {
+    "name": "Inner liner",
+    "what": "Lift-out washable plastic tray",
+    "where": "inside"
+   },
+   {
+    "name": "Trays",
+    "what": "24 meals, 190 x 140 x 50 mm: four per layer, six layers",
+    "where": "inside"
+   },
+   {
+    "name": "Heat plate",
+    "what": "80 °C wax plate, 520 x 320 x 20 mm, slow heat release",
+    "where": "bottom slot"
+   },
+   {
+    "name": "Split wall",
+    "what": "Insulated board separates hot from cold",
+    "where": "centre slot"
+   },
+   {
+    "name": "Lid",
+    "what": "Hinged lid with soft seal and tamper tag",
+    "where": "top"
+   },
+   {
+    "name": "Temperature tag",
+    "what": "Logs air temperature every minute",
+    "where": "lid inside"
+   },
+   {
+    "name": "Grip rails",
+    "what": "Moulded for arm, cart and people",
+    "where": "long sides"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Warm crate",
+    "seconds": 300,
+    "by": "machine",
+    "detail": "Warm air to 65 °C before loading",
+    "sensor": "temperature tag"
+   },
+   {
+    "step": "Add heat plate",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "Plate at 80 °C",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Load meals",
+    "seconds": 40,
+    "by": "arm",
+    "detail": "Six layers, first drop on top",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Close and seal",
+    "seconds": 5,
+    "by": "arm",
+    "detail": "Tamper tag links crate to route",
+    "sensor": "tag reader"
+   },
+   {
+    "step": "Travel",
+    "seconds": 2100,
+    "by": "person",
+    "detail": "Van rack holds crate level",
+    "sensor": "temperature tag"
+   },
+   {
+    "step": "Return and wash",
+    "seconds": 180,
+    "by": "machine",
+    "detail": "Liner through washer; shell wiped",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "hot_min_c": 60,
+   "start_food_c": "70-75",
+   "time_max_min": 60,
+   "cold_max_c": 5,
+   "weight_max_kg": 14
+  },
+  "cleaning": {
+   "between": "Swap liner; wipe shell",
+   "deep": "Weekly full wash and seal check",
+   "minutes_between": 3
+  },
+  "goes_wrong": [
+   {
+    "problem": "Food near 60 °C",
+    "response": "Tag alerts driver; deliver first or discard"
+   },
+   {
+    "problem": "Crate not returned",
+    "response": "Tag shows last stop; replace from pool"
+   }
+  ],
+  "price_aed": 320,
+  "basis": [
+   "https://rieber.systems/en/products/transporting/transport-of-food-drinks/thermoport-plastic/85020412-thermoport-k-1000-unheated-black",
+   "judgement: crate design, heat time, capacity and price. Reference box: 52 L, 610 x 435 x 561 mm, 12 kg empty",
+   "note: read only as a search-result extract, page not opened: https://rieber.systems/en/products/transporting/transport-of-food-drinks/thermoport-plastic/85020412-thermoport-k-1000-unheated-black"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 12,
+   "minutes": null,
+   "price_k_aed": 0.32,
+   "kw": null,
+   "clean_minutes": 3,
+   "was": {
+    "price": "6 AED per daily meal"
+   },
+   "reason": "About 600 crates in turn plus 20% spare is about 230 k AED, or 12 AED per daily meal, twice the present allowance."
+  }
+ },
+ "shelf": {
+  "title": "Shared pickup shelf",
+  "purpose": "Lets a group collect named hot meals in seconds.",
+  "footprint_mm": [
+   1200,
+   500,
+   1900
+  ],
+  "clearance_mm": {
+   "front": 1200,
+   "sides": 0,
+   "rear": 50,
+   "above": 200
+  },
+  "batch": {
+   "min_kg": null,
+   "usual_kg": 7.5,
+   "max_kg": 15
+  },
+  "rate": "36 meals per drop; one person collects in about 8 seconds",
+  "services": {
+   "power_kw": 0.4,
+   "gas_kw": null,
+   "water_l_per_batch": 0,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Hot slots",
+    "what": "Twenty-four slots, 220 x 170 x 160 mm, at 65 °C",
+    "where": "centre"
+   },
+   {
+    "name": "Cold slots",
+    "what": "Twelve matching slots with cold plate, below 5 °C",
+    "where": "bottom"
+   },
+   {
+    "name": "Clear doors",
+    "what": "Flap per slot, unlocks by code",
+    "where": "front"
+   },
+   {
+    "name": "Slot lights",
+    "what": "Green light shows your slot",
+    "where": "above each door"
+   },
+   {
+    "name": "Heated shelves",
+    "what": "Thin 65 °C plates, 0.4 kW average",
+    "where": "under hot slots"
+   },
+   {
+    "name": "Screen and reader",
+    "what": "Phone code or staff card",
+    "where": "right, 1300 mm high"
+   },
+   {
+    "name": "Temperature sensors",
+    "what": "One per row, sent to kitchen",
+    "where": "rear wall"
+   },
+   {
+    "name": "Lock and wheels",
+    "what": "Moves on wheels, then bolts to wall",
+    "where": "base"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Open bank",
+    "seconds": 5,
+    "by": "person",
+    "detail": "Driver scans crate and shelf",
+    "sensor": "code reader"
+   },
+   {
+    "step": "Load slots",
+    "seconds": 120,
+    "by": "person",
+    "detail": "Lights guide each meal",
+    "sensor": "slot sensor"
+   },
+   {
+    "step": "Tell customers",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Message shows slot number",
+    "sensor": null
+   },
+   {
+    "step": "Collect",
+    "seconds": 8,
+    "by": "person",
+    "detail": "Code opens one flap",
+    "sensor": "door switch"
+   },
+   {
+    "step": "Check time",
+    "seconds": 1,
+    "by": "machine",
+    "detail": "Locks old meals at time limit",
+    "sensor": "clock and temperature"
+   },
+   {
+    "step": "Clear leftovers",
+    "seconds": 60,
+    "by": "person",
+    "detail": "Driver takes back expired meals",
+    "sensor": "slot sensor"
+   }
+  ],
+  "controls": {
+   "hot_min_c": 60,
+   "cold_max_c": 5,
+   "time_max_min": 45,
+   "site": "indoor or shaded; one ordinary 13 A socket"
+  },
+  "cleaning": {
+   "between": "Driver wipes at next visit",
+   "deep": "Weekly full clean",
+   "minutes_between": 2
+  },
+  "goes_wrong": [
+   {
+    "problem": "Slot falls below 60 °C",
+    "response": "Lock slot, refund or resend"
+   },
+   {
+    "problem": "Wrong meal taken",
+    "response": "Camera-free scan log finds swap; resend"
+   },
+   {
+    "problem": "Site loses power",
+    "response": "Stay hot about 20 minutes, then lock"
+   }
+  ],
+  "price_aed": 14000,
+  "basis": [
+   "judgement: all values"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 15,
+   "minutes": 2,
+   "price_k_aed": 14,
+   "kw": 0.4,
+   "clean_minutes": 2,
+   "was": null,
+   "reason": "No shelf cost in the model. About 14,000 shared meals at 25 a drop is 560 drops, near 190 places over three meals. Shelves then add about 2.7 million AED. A plain rack at 3 k AED cuts this to 0.6 million."
+  }
+ },
+ "van": {
+  "title": "Hot-box delivery van",
+  "purpose": "Carries hot meals to several shared pickup points.",
+  "footprint_mm": [
+   5000,
+   1900,
+   2000
+  ],
+  "clearance_mm": {
+   "load_bay_width": 3500,
+   "rear": 2000,
+   "sides": 800
+  },
+  "batch": {
+   "min_kg": 10,
+   "usual_kg": 60,
+   "max_kg": 300
+  },
+  "rate": "150-300 meals a trip; about 5 stops",
+  "services": {
+   "power_kw": null,
+   "gas_kw": null,
+   "water_l_per_batch": null,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Load area",
+    "what": "About 7 m³, washable walls and sealed floor",
+    "where": "rear"
+   },
+   {
+    "name": "Crate racks",
+    "what": "Two rows, four long, three high: 24 crates",
+    "where": "left and right of 500 mm aisle"
+   },
+   {
+    "name": "Roller floor",
+    "what": "Lets a full crate slide with one hand",
+    "where": "rack shelves"
+   },
+   {
+    "name": "Insulation",
+    "what": "40 mm panels limit summer heat",
+    "where": "all inner walls"
+   },
+   {
+    "name": "Side door",
+    "what": "Quick kerb-side unloading",
+    "where": "right side"
+   },
+   {
+    "name": "Load-area cooling",
+    "what": "Keeps air near crates at 25 °C or below",
+    "where": "ceiling"
+   },
+   {
+    "name": "Temperature logger",
+    "what": "Reads every crate tag each minute",
+    "where": "front wall"
+   },
+   {
+    "name": "Battery",
+    "what": "Quoted range up to 350 km",
+    "where": "under floor"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Load crates",
+    "seconds": 180,
+    "by": "arm",
+    "detail": "Dock arm loads last stop first",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Drive to area",
+    "seconds": 1200,
+    "by": "person",
+    "detail": "Route follows live traffic",
+    "sensor": "route app"
+   },
+   {
+    "step": "Park and unload",
+    "seconds": 90,
+    "by": "person",
+    "detail": "One or two crates on trolley",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Fill shelf",
+    "seconds": 120,
+    "by": "person",
+    "detail": "Lights guide each meal",
+    "sensor": "slot sensor"
+   },
+   {
+    "step": "Next stop",
+    "seconds": 420,
+    "by": "person",
+    "detail": "Short hop within area",
+    "sensor": "route app"
+   },
+   {
+    "step": "Return and plug in",
+    "seconds": 1200,
+    "by": "person",
+    "detail": "Empty crates back to washer",
+    "sensor": "battery meter"
+   }
+  ],
+  "controls": {
+   "hot_min_c": 60,
+   "trip_max_min": 90,
+   "first_to_last_meal_max_min": 60,
+   "surface": "washable, sealed; municipality permit needed"
+  },
+  "cleaning": {
+   "between": "Wipe rails between trips",
+   "deep": "Daily wash and disinfect",
+   "minutes_between": 5
+  },
+  "goes_wrong": [
+   {
+    "problem": "Traffic delay",
+    "response": "Reroute, or send bike for urgent stop"
+   },
+   {
+    "problem": "Air conditioning fails",
+    "response": "Crates still hold; shorten route"
+   },
+   {
+    "problem": "Crate slides",
+    "response": "Rack latch required before driving"
+   }
+  ],
+  "price_aed": 150000,
+  "basis": [
+   "https://www.dubicars.com/news/?p=92891",
+   "judgement: body dimensions, racking and fitted price. Reference van: 6.95 m³, up to 1,338 kg, 350 km, from AED 115,000"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 300,
+   "cap_meals": 300,
+   "minutes": null,
+   "price_k_aed": 150,
+   "kw": null,
+   "clean_minutes": 5,
+   "was": {
+    "cap_meals": 150,
+    "rent_aed_month": 9500
+   },
+   "reason": "150 meals fill only 7 crates; racks take 24 crates or 576 meals. Raise the limit to 300, but the 5-stop and 25-minute limits really decide load. Lease charge of 9,500 a month is plausible, not checked."
+  }
+ },
+ "bike": {
+  "title": "Delivery bike with hot box",
+  "purpose": "Takes small hot orders to homes.",
+  "footprint_mm": [
+   2000,
+   750,
+   1350
+  ],
+  "clearance_mm": {
+   "parking_width": 1000
+  },
+  "batch": {
+   "min_kg": 0.3,
+   "usual_kg": 1.6,
+   "max_kg": 6
+  },
+  "rate": "8 meals; up to 3 homes a trip",
+  "services": {
+   "power_kw": null,
+   "gas_kw": null,
+   "water_l_per_batch": null,
+   "drain": null,
+   "extract_m3h": null
+  },
+  "components": [
+   {
+    "name": "Bike",
+    "what": "125-150 cc petrol bike or electric equivalent",
+    "where": "base"
+   },
+   {
+    "name": "Box shell",
+    "what": "Outside at most 500 x 500 x 500 mm, rounded plastic, no metal",
+    "where": "rear rack"
+   },
+   {
+    "name": "Insulation",
+    "what": "30 mm foam; inside about 430 x 430 x 420 mm",
+    "where": "inside shell"
+   },
+   {
+    "name": "Hot section",
+    "what": "Fits eight meals beside a 70 °C heat plate",
+    "where": "lower part"
+   },
+   {
+    "name": "Cold pouch",
+    "what": "Separate insulated pocket with ice pack",
+    "where": "top"
+   },
+   {
+    "name": "Level tray",
+    "what": "Soft suspension limits spills",
+    "where": "box floor"
+   },
+   {
+    "name": "Lock and tag",
+    "what": "Records opening and temperature",
+    "where": "lid"
+   },
+   {
+    "name": "Reflective strips",
+    "what": "All corners, visible at night",
+    "where": "outside box"
+   }
+  ],
+  "cycle": [
+   {
+    "step": "Collect order",
+    "seconds": 20,
+    "by": "person",
+    "detail": "Scan box and sealed bag",
+    "sensor": "scanner"
+   },
+   {
+    "step": "Add heat plate",
+    "seconds": 5,
+    "by": "person",
+    "detail": "70 °C plate from charging rack",
+    "sensor": "infrared thermometer"
+   },
+   {
+    "step": "Ride to home",
+    "seconds": 900,
+    "by": "person",
+    "detail": "Speed and route monitored",
+    "sensor": "phone"
+   },
+   {
+    "step": "Hand over",
+    "seconds": 90,
+    "by": "person",
+    "detail": "Code or photo confirms",
+    "sensor": "phone"
+   },
+   {
+    "step": "Next home",
+    "seconds": 360,
+    "by": "person",
+    "detail": "At most three stops",
+    "sensor": "phone"
+   },
+   {
+    "step": "Return",
+    "seconds": 900,
+    "by": "person",
+    "detail": "Box opened and wiped",
+    "sensor": "tag reader"
+   }
+  ],
+  "controls": {
+   "box_max_mm": "500 x 500 x 500",
+   "hot_min_c": 60,
+   "food_age_max_min": 45,
+   "box_replace": "check manual for service life",
+   "rider_summer": "obey midday work and rest rules"
+  },
+  "cleaning": {
+   "between": "Wipe box each trip",
+   "deep": "Daily wash; weekly seal check",
+   "minutes_between": 1
+  },
+  "goes_wrong": [
+   {
+    "problem": "Spill in box",
+    "response": "Reject order, wash liner, resend"
+   },
+   {
+    "problem": "Rider delayed by heat or crash",
+    "response": "Rider safety first; resend from kitchen"
+   }
+  ],
+  "price_aed": 9500,
+  "basis": [
+   "https://rta.ae/links/licensing/delivery-services-manual-en.pdf",
+   "judgement: all except the 500 mm box limit, plastic body and food safety duty"
+  ],
+  "model_changes": {
+   "per": "unit",
+   "cap_kg": 6,
+   "cap_meals": 8,
+   "minutes": null,
+   "price_k_aed": 9.5,
+   "kw": null,
+   "clean_minutes": 1,
+   "was": {
+    "cap_meals": 8,
+    "rider_aed_month": 5500
+   },
+   "reason": "Eight meals fit the legal box easily; time, not space, limits the load. No change. Rider pay is outside this review."
+  }
+ }
+}

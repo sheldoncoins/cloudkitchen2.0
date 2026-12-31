@@ -1,0 +1,82 @@
+hyderabadi biryani|V|basmati .193, chicken bone-in .403, onion .134, yoghurt .101, oil .025, ghee .021, ginger .01, garlic .01, chilli .01, herbs .029, lemon .013, milk .017, saffron .000042, spice .013, salt .009|45
+mirchi salan|K|chilli .2, peanuts .07, sesame .04, coconut .03, onion .12, tamarind .02, oil .08, ginger .01, garlic .01, curry leaves .003, spice .015, salt .01|30
+red fish curry|K|kingfish .58, onion .1, ginger .015, garlic .02, chilli .025, coconut oil .04, kudampuli .012, curry leaves .006, spice .015, salt .012|22
+malabar biryani|V|jeerakasala rice .189, chicken bone-in .394, onion .164, tomato .049, yoghurt .041, ghee .037, oil .016, cashew .012, raisins .008, ginger .012, garlic .012, chilli .012, herbs .021, lemon .008, spice .01, salt .009|35
+makhani gravy|K|tomato .8, butter .07, cream .12, cashew .05, ginger .012, garlic .015, chilli .01, sugar .012, kasuri methi .003, spice .01, salt .01|50
+chicken tikka|C|chicken thigh 1.38, yoghurt .14, ginger .015, garlic .02, lemon .03, gram flour .015, oil .03, spice .025, salt .013|14
+home chicken curry|K|chicken bone-in .68, onion .24, tomato .16, yoghurt .03, ginger .012, garlic .015, chilli .008, herbs .01, oil .05, spice .016, salt .01|50
+tikka masala gravy|K|tomato .55, onion .28, pepper .08, cream .1, ginger .015, garlic .018, kasuri methi .003, oil .06, spice .022, salt .011|50
+chana masala|K|chickpeas .25, onion .16, tomato .2, ginger .015, garlic .012, chilli .008, tamarind .006, oil .05, spice .02, salt .011|60
+yellow dal|K|toor dal .18, onion .06, tomato .08, garlic .012, ginger .006, chilli .006, ghee .03, herbs .005, spice .008, salt .009|45
+mixed vegetable curry|K|potato .25, carrot .15, frozen peas .15, cauliflower .2, onion .14, tomato .15, ginger .012, garlic .012, oil .05, spice .016, salt .01|30
+potato bhaji|K|potato .8, onion .18, ginger .01, chilli .012, curry leaves .004, chana dal .01, oil .045, spice .01, salt .01|30
+tandoori chicken|C|chicken bone-in 1.4, yoghurt .14, ginger .018, garlic .022, lemon .035, oil .03, spice .025, salt .014|24
+sambar|K|toor dal .09, drumstick .05, carrot .07, okra .05, tomato .08, onion .08, tamarind .012, oil .02, curry leaves .003, spice .014, salt .01|40
+coconut chutney|X|coconut .42, roasted gram .08, chilli .02, ginger .008, curry leaves .003, oil .015, spice .003, salt .009
+salna|K|chicken bone-in .32, onion .22, tomato .2, coconut .06, ginger .012, garlic .015, chilli .012, curry leaves .004, oil .05, spice .02, salt .01|50
+chicken fried rice|W|basmati .252, chicken thigh .198, egg .09, carrot .054, cabbage .045, spring onion .027, garlic .009, oil .041, soy sauce .016, vinegar .0045, spice .0027, salt .005|8
+hakka noodles|W|noodles .252, chicken thigh .185, cabbage .134, carrot .067, pepper .059, spring onion .025, garlic .01, oil .042, soy sauce .018, vinegar .007, spice .0017, salt .0042|8
+stuffed paratha|F|atta .38, potato .42, onion .03, oil .06, chilli .008, ginger .006, herbs .02, spice .01, salt .009
+chicken karahi|W|chicken bone-in .8, tomato .45, chilli .03, ginger .02, garlic .02, yoghurt .03, oil .08, herbs .01, spice .015, salt .011|30
+sindhi biryani|V|basmati .176, chicken bone-in .368, potato .088, tomato .08, onion .096, yoghurt .056, dried plums .01, chilli .016, ginger .01, garlic .011, herbs .02, lemon .008, oil .048, spice .016, salt .009|35
+seekh kebab|C|beef mince 1.22, onion .12, ginger .015, garlic .018, chilli .015, herbs .03, gram flour .02, spice .022, salt .014|14
+naan|F|flour .62, yoghurt .08, milk .06, butter .035, sugar .01, yeast .006, salt .009
+kabuli rice|R|basmati .322, carrot .138, raisins .032, almonds .011, onion .055, oil .046, sugar .009, cardamom .00064, spice .007, salt .009|45
+braised lamb|K|mutton bone-in 1.395, onion .14, garlic .014, ginger .009, oil .019, spice .011, salt .012|110
+chicken jhol|K|chicken bone-in .65, potato .18, onion .2, ginger .012, garlic .014, chilli .01, mustard oil .045, spice .016, salt .01|50
+beef tehari|V|kalijeera rice .23, beef boneless .331, onion .11, yoghurt .037, ginger .014, garlic .014, chilli .023, mustard oil .055, milk .018, spice .013, salt .01|35
+beef bhuna|K|beef boneless .85, onion .32, ginger .018, garlic .018, chilli .012, oil .08, spice .022, salt .012|100
+bhorta|K|potato .585, aubergine .405, onion .072, chilli .013, garlic .009, herbs .009, mustard oil .032, salt .01|25
+dried fish bhorta|W|dried fish .4, onion .45, garlic .12, chilli .06, mustard oil .1|15
+kacchi biryani|V|basmati .176, mutton bone-in .416, potato .096, onion .08, yoghurt .072, milk .024, dried plums .01, ginger .014, garlic .014, papaya .012, ghee .04, oil .016, saffron .00004, spice .014, salt .01|110
+mixed vegetable bhaji|W|potato .35, cabbage .25, carrot .2, aubergine .2, onion .12, garlic .01, chilli .008, oil .05, spice .01, salt .01|14
+bengali fish curry|K|rohu .7, potato .14, tomato .06, onion .12, ginger .01, garlic .008, chilli .012, mustard oil .055, herbs .008, spice .014, salt .01|22
+chicken 65|D|chicken thigh 1.2, yoghurt .08, egg .06, corn starch .06, rice flour .06, ginger .018, garlic .022, chilli .025, curry leaves .012, lemon .02, oil .12, spice .022, salt .013|7
+kerala beef fry|W|beef boneless 1.288, coconut .074, onion .202, ginger .023, garlic .028, chilli .014, curry leaves .014, coconut oil .055, spice .026, salt .013|35
+masala fried fish|D|mackerel 1.35, ginger .012, garlic .018, lemon .025, rice flour .03, curry leaves .006, coconut oil .03, oil .09, spice .028, salt .014|9
+kerala beef curry|K|beef boneless .72, onion .24, tomato .06, coconut .06, ginger .018, garlic .02, chilli .012, curry leaves .006, coconut oil .045, spice .024, salt .011|100
+mango fish curry|K|kingfish .55, green mango .14, coconut milk .22, onion .08, ginger .012, garlic .008, chilli .015, curry leaves .005, coconut oil .025, spice .012, salt .01|22
+thoran mix|W|cabbage .7, carrot .2, coconut .16, onion .05, chilli .012, garlic .005, curry leaves .005, coconut oil .03, spice .004, salt .009|8
+avial mix|K|mixed root vegetables .6, drumstick .08, beans .08, coconut .14, yoghurt .08, chilli .012, curry leaves .006, coconut oil .025, spice .004, salt .009|25
+moong parippu|K|moong dal .2, coconut .05, ghee .025, chilli .006, garlic .004, curry leaves .003, spice .004, salt .009|30
+rasam soup|K|tomato .22, toor dal .03, tamarind .012, garlic .008, chilli .004, curry leaves .003, herbs .008, oil .01, spice .012, salt .009|25
+coconut chicken curry|K|chicken bone-in .65, coconut .14, onion .2, tomato .06, ginger .014, garlic .016, chilli .012, curry leaves .006, coconut oil .045, spice .024, salt .01|50
+sri lankan chicken curry|K|chicken bone-in .65, coconut milk .22, onion .14, tomato .06, garlic .016, ginger .012, chilli .015, lemongrass .006, curry leaves .006, coconut oil .035, spice .024, salt .01|45
+coconut sambol|X|coconut .72, onion .16, chilli .05, lemon .07, dried fish .02, salt .009
+black dal|K|urad dal .17, rajma .03, tomato .18, butter .06, cream .06, ginger .01, garlic .014, chilli .006, kasuri methi .002, spice .01, salt .01|180
+egg curry gravy|K|onion .35, tomato .35, ginger .014, garlic .016, chilli .01, herbs .01, oil .07, spice .02, salt .012|35
+kadai gravy|K|tomato .55, onion .25, pepper .25, ginger .02, garlic .02, chilli .015, kasuri methi .002, oil .065, spice .025, salt .012|35
+kadai chicken pan|W|chicken thigh .72, tomato .32, onion .16, pepper .18, ginger .018, garlic .018, chilli .015, kasuri methi .002, oil .06, herbs .008, spice .022, salt .011|22
+keema peas|K|beef mince .68, frozen peas .2, onion .2, tomato .15, ginger .015, garlic .016, chilli .012, herbs .01, oil .04, spice .018, salt .01|40
+rogan josh|K|mutton bone-in .88, yoghurt .16, onion .1, ginger .012, garlic .012, oil .07, spice .028, salt .011|100
+spinach gravy|K|spinach .95, onion .15, tomato .05, ginger .012, garlic .02, chilli .01, cream .05, oil .05, spice .01, salt .01|25
+paneer tikka skewers|C|paneer .8, pepper .22, onion .15, yoghurt .12, gram flour .02, ginger .01, garlic .014, lemon .02, oil .025, spice .018, salt .009|9
+bhaji mash|K|potato .42, cauliflower .14, frozen peas .1, pepper .08, tomato .3, onion .1, garlic .015, ginger .008, butter .06, lemon .008, herbs .01, spice .018, salt .011|40
+rajma curry|K|rajma .24, onion .2, tomato .24, ginger .014, garlic .014, chilli .008, oil .05, spice .018, salt .011|75
+vegetable biryani pot|V|basmati .2, carrot .096, frozen peas .08, cauliflower .096, potato .08, onion .112, yoghurt .08, ghee .024, oil .024, ginger .01, garlic .01, chilli .01, herbs .024, saffron .00004, spice .013, salt .009|20
+chettinad curry|K|chicken bone-in .68, coconut .07, onion .22, tomato .12, ginger .016, garlic .022, curry leaves .008, chilli .012, oil .06, spice .032, salt .011|50
+curd rice mix|X|rice .18, yoghurt .45, milk .1, ginger .006, chilli .006, curry leaves .003, herbs .005, oil .012, spice .003, salt .008
+poha pan|W|flattened rice .36, onion .16, potato .12, peanuts .05, chilli .012, curry leaves .005, lemon .02, sugar .006, herbs .012, oil .05, spice .005, salt .009|8
+batata vada|D|potato .68, gram flour .18, chilli .015, garlic .015, ginger .012, herbs .012, curry leaves .003, oil .12, spice .008, salt .012|5
+dry garlic chutney|X|garlic .3, coconut .3, peanuts .2, chilli .05, sesame .06, spice .05, salt .03
+manchurian gravy|K|onion .16, pepper .1, spring onion .05, garlic .06, ginger .03, chilli .02, soy sauce .08, tomato paste .05, vinegar .02, sugar .01, corn starch .04, oil .06|12
+chilli sauce base|K|pepper .28, onion .22, spring onion .05, garlic .04, ginger .02, chilli .06, soy sauce .08, vinegar .025, tomato paste .03, sugar .01, corn starch .03, oil .06|12
+cornflour fried chicken|D|chicken thigh 1.05, corn starch .12, flour .05, egg .08, ginger .012, garlic .015, soy sauce .015, oil .12, spice .004, salt .008|7
+schezwan rice|W|basmati .241, chicken thigh .172, egg .069, chilli .034, garlic .03, ginger .013, carrot .052, cabbage .043, spring onion .026, tomato paste .009, vinegar .009, soy sauce .013, oil .052, spice .0034, salt .005|8
+nepali vegetable curry|K|cauliflower .38, potato .35, tomato .14, onion .08, ginger .012, garlic .012, chilli .008, mustard oil .045, spice .014, salt .01|25
+nepali lentil dal|K|red lentils .09, urad dal .05, garlic .01, ginger .008, chilli .004, ghee .02, spice .006, salt .009|45
+nepali greens|W|spinach 1.4, garlic .025, chilli .01, mustard oil .035, spice .003, salt .008|5
+momo dumplings|S|flour .284, chicken mince .361, cabbage .129, onion .103, spring onion .026, ginger .013, garlic .013, herbs .013, oil .026, spice .005, salt .009|12
+momo sauce|K|tomato .85, sesame .07, chilli .03, garlic .02, ginger .01, herbs .015, lemon .02, oil .02, spice .006, salt .012|15
+aloo gosht curry|K|mutton bone-in .6, potato .25, onion .17, tomato .12, yoghurt .03, ginger .014, garlic .016, oil .055, spice .018, salt .01|100
+aloo keema curry|K|beef mince .58, potato .3, onion .17, tomato .13, ginger .014, garlic .015, chilli .01, oil .04, spice .016, salt .01|40
+chapli patties|G|beef mince 1.15, onion .14, tomato .12, corn flour .06, egg .05, ginger .012, garlic .012, chilli .015, herbs .025, dried pomegranate seed .01, oil .1, spice .024, salt .014|9
+chicken korma curry|K|chicken bone-in .68, yoghurt .2, onion .22, cashew .03, ginger .014, garlic .016, ghee .03, oil .06, cardamom .0008, spice .016, salt .01|50
+malai boti|C|chicken thigh 1.38, cream .12, yoghurt .08, cashew .02, ginger .015, garlic .018, chilli .015, lemon .02, herbs .01, oil .02, spice .01, salt .013|14
+white dal|K|urad dal .32, onion .12, ginger .018, garlic .015, chilli .012, herbs .008, ghee .03, oil .025, spice .009, salt .01|50
+haleem pot|K|mutton bone-in .38, wheat .06, barley .02, chana dal .04, urad dal .015, moong dal .015, onion .1, ginger .014, garlic .014, ghee .045, spice .017, salt .011|210
+mutton karahi pan|K|mutton bone-in .9, tomato .42, chilli .03, ginger .02, garlic .02, yoghurt .03, oil .08, herbs .01, spice .016, salt .011|100
+nihari stew|K|beef shank .68, atta .035, ghee .03, oil .04, onion .08, ginger .016, garlic .016, spice .026, salt .011|240
+yakhni rice|V|basmati .22, chicken bone-in .405, onion .114, yoghurt .044, ginger .012, garlic .012, chilli .011, oil .048, spice .014, salt .01|40
+thin masoor dal|K|red lentils .13, onion .04, garlic .014, chilli .006, tomato .03, mustard oil .018, herbs .005, spice .005, salt .009|35
+hot sour soup|K|chicken breast .08, tofu .06, mushroom .05, carrot .04, cabbage .04, egg .03, spring onion .012, garlic .008, ginger .008, chilli .008, soy sauce .025, vinegar .03, corn starch .03, spice .004, salt .003|25

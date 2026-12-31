@@ -1,0 +1,86 @@
+Vada pav|pav 120, batata vada 140, mint chutney 20, dry garlic chutney 10|18
+Chicken fried rice (veg / egg options)|chicken fried rice 450|0
+Hakka / chow mein noodles|hakka noodles 450|0
+Schezwan fried rice|schezwan rice 450|0
+Chicken manchurian|manchurian gravy 130, cornflour fried chicken 130, veg fried rice 240|8
+Chilli chicken|chilli sauce base 120, cornflour fried chicken 140, veg fried rice 240|8
+Gobi / veg manchurian|manchurian gravy 130, fried cauliflower 150, veg fried rice 240|8
+Hyderabadi dum biryani (chicken / mutton)|hyderabadi biryani 500, raita mix 70, mirchi salan 50|5
+Malabar / Thalassery biryani (chicken, mutton, fish)|malabar biryani 500, raita mix 70, pickle mix 15|5
+Karachi / Sindhi biryani (chicken / mutton)|sindhi biryani 500, raita mix 80, onion salad 40|5
+Kacchi biryani|kacchi biryani 500, raita mix 60, onion salad 40|5
+Vegetable biryani|vegetable biryani pot 480, raita mix 80|5
+Beef / mutton tehari|beef tehari 470, onion salad 50|0
+Yakhni pulao (chicken / beef / mutton)|yakhni rice 480, raita mix 80|0
+Vegetable pulao|vegetable pulao rice 420, raita mix 80, pickle mix 10|0
+Kabuli pulao|kabuli rice 330, braised lamb 140, onion salad 50|8
+Butter chicken|makhani gravy 180, chicken tikka 130, basmati 250|0
+Chicken tikka masala|tikka masala gravy 180, chicken tikka 130, basmati 250|0
+Paneer butter masala|makhani gravy 180, paneer cubes 100, basmati 250|0
+Chicken curry (home-style, mutton option)|home chicken curry 280, basmati 250|0
+Chicken tikka|chicken tikka 190, naan 110, onion salad 50, mint chutney 40|0
+Tandoori chicken|tandoori chicken 280, naan 110, onion salad 50, mint chutney 40|0
+Kerala fish curry (red / chatti)|red fish curry 250, matta rice 270|0
+Kerala fish mango curry|mango fish curry 260, matta rice 270|0
+Kerala beef curry|kerala beef curry 250, matta rice 270|0
+Kerala roast coconut chicken (varutharachathu)|coconut chicken curry 270, matta rice 270|0
+Beef ularthiyathu (Kerala beef fry)|kerala beef fry 170, kerala porotta 160, onion salad 40|0
+Fish fry (kingfish, sardine, mackerel)|masala fried fish 160, matta rice 250, sambar 100, thoran mix 50|0
+Kerala meals / sadya (rice with veg curries)|matta rice 260, moong parippu 60, sambar 90, thoran mix 60, avial mix 70, rasam soup 60, kheer pot 60, pappad 8, pickle mix 10|10
+Puttu with kadala curry|puttu 200, kadala curry 200|0
+String hoppers / idiyappam with curry|idiyappam 200, sri lankan chicken curry 220, coconut sambol 30|5
+Chettinad chicken curry|chettinad curry 270, basmati 250|0
+Porotta with curry or salna|kerala porotta 180, salna 220, onion salad 30|0
+Dosa (plain, masala, ghee roast)|dosa 140, potato bhaji 110, sambar 150, coconut chutney 60|10
+Idli with sambar and chutney|idli 200, sambar 180, coconut chutney 60|0
+Medu vada (incl. sambar vada)|medu vada 160, sambar 180, coconut chutney 50|0
+Uttapam|uttapam 220, sambar 150, coconut chutney 50|0
+Upma|upma pot 300, sambar 80, coconut chutney 50|0
+Poha|poha pan 300, curd 80|0
+Sambar rice / sambar with rice|sambar 250, sona rice 270, thoran mix 50, pappad 8|0
+Curd rice|curd rice mix 420, pickle mix 15, pappad 8|0
+Chicken 65|chicken 65 180, cumin rice 200, onion salad 40, raita mix 50|0
+Chole / chana masala (with bhature, naan or rice)|chana masala 250, bhatura 140, onion salad 40, pickle mix 10|0
+Halwa puri with chana|poori 130, semolina halwa 90, chana masala 200, pickle mix 10|0
+Poori with potato bhaji|poori 130, potato bhaji 230, pickle mix 10|0
+Paratha with mixed vegetable bhaji|paratha 130, mixed vegetable bhaji 230|0
+Stuffed paratha (aloo, gobi, paneer, mooli)|stuffed paratha 240, curd 120, pickle mix 15, butter 10|0
+Masala omelette with bread or pav|masala omelette 150, pav 110, onion salad 30|0
+Egg bhurji with pav|egg bhurji mix 190, pav 110, onion salad 30|0
+Pav bhaji|bhaji mash 270, pav 120, onion salad 40, butter 10|0
+Dal chawal / daal bhaat plate|yellow dal 260, basmati 270, onion salad 30, pickle mix 15|0
+Dal tadka / dal fry|yellow dal 280, roti 135, onion salad 40|0
+Dal makhani|black dal 270, basmati 250|0
+Daal mash|white dal 250, roti 135, onion salad 40|0
+Rajma chawal|rajma curry 270, basmati 250, onion salad 40|0
+Khichdi|khichdi pot 400, curd 100, pickle mix 10, pappad 8|0
+Mixed vegetable or chickpea curry|mixed vegetable curry 280, roti 135|0
+Aloo gobi|aloo gobi dry 250, roti 135, curd 60|0
+Aloo matar|aloo matar curry 280, roti 135|0
+Bhindi masala|bhindi dry 210, roti 135, curd 80|0
+Jeera aloo (dry potato)|cumin potatoes 230, roti 135, curd 80|0
+Kadai paneer|kadai gravy 180, paneer cubes 100, roti 135|0
+Matar paneer|peas gravy 200, paneer cubes 90, roti 135|0
+Palak paneer|spinach gravy 200, paneer cubes 90, roti 135|0
+Paneer tikka|paneer tikka skewers 200, naan 110, mint chutney 40, onion salad 50|0
+Kadai chicken|kadai chicken pan 280, roti 135|0
+Paneer / chicken kathi roll|paratha 130, chicken tikka 110, onion salad 50, mint chutney 30|15
+Egg curry|egg curry gravy 200, boiled egg 110, basmati 230|0
+Keema matar|keema peas 240, roti 135, onion salad 40|0
+Mutton rogan josh|rogan josh 240, basmati 250|0
+Chicken karahi|chicken karahi 280, naan 120|0
+Mutton karahi|mutton karahi pan 250, naan 120|0
+Aloo gosht|aloo gosht curry 280, roti 135|0
+Aloo keema|aloo keema curry 260, roti 135|0
+Chicken korma|chicken korma curry 270, naan 120|0
+Nihari|nihari stew 310, naan 120, lemon herbs 15|3
+Haleem|haleem pot 350, naan 100, fried onions 15, lemon herbs 15|5
+Seekh kebab (mutton / beef / chicken)|seekh kebab 170, naan 120, mint chutney 40, onion salad 60|0
+Chapli kebab|chapli patties 170, naan 120, mint chutney 40, onion salad 60|0
+Chicken malai boti|malai boti 170, naan 120, mint chutney 40, onion salad 60|0
+Bangladeshi chicken curry (jhol)|chicken jhol 280, plain rice 270|0
+Beef bhuna|beef bhuna 200, plain rice 270, thin masoor dal 100|0
+Rui (rohu) fish curry with rice|bengali fish curry 260, plain rice 270|0
+Bhorta (mashed potato, aubergine, dried fish) with rice|bhorta 150, dried fish bhorta 25, plain rice 270, thin masoor dal 150|0
+Dal bhat set|plain rice 270, nepali lentil dal 200, nepali vegetable curry 120, nepali greens 50, momo sauce 25, pickle mix 10|5
+Momo (chicken / veg / buff)|momo dumplings 260, momo sauce 60|0

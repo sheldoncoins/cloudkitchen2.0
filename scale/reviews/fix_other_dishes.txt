@@ -1,0 +1,60 @@
+Egg and cheese sandwich / breakfast sandwich|bun 70, fried egg 110, cheddar 25, burger sauce 10|12
+Machboos (chicken / meat / fish)|machboos rice 270, spiced boiled chicken 220, daqoos 40|8
+Chicken nuggets / tenders|breaded tenders 180, fries 100, burger sauce 30|5
+Chicken wings|fried wings 250, hot sauce 40, fries 100|8
+Fried / crispy chicken burger|bun 70, crispy chicken fillet 140, burger salad 45, burger sauce 20|15
+Fried chicken pieces (bucket / broast)|fried chicken 280, fries 100, coleslaw mix 50, toum 25, khubz 40|10
+Croissant (plain, cheese, zaatar, chocolate)|croissant 140, butter 10|5
+Chicken Caesar salad|lettuce mix 130, grilled chicken 120, caesar dressing 40, croutons 20, parmesan shavings 10|15
+Alfredo / creamy chicken pasta|boiled pasta 210, alfredo sauce 150, grilled chicken 100|8
+Spaghetti bolognese (beef)|boiled pasta 210, bolognese 180, parmesan shavings 8|10
+Beef shawarma|khubz 80, beef shawarma meat 110, tahini sauce 30, sumac onion salad 35, pickled vegetables 30|18
+Falafel / taameya (sandwich or plate)|khubz 80, falafel 120, tahini sauce 40, burger salad 50, pickled vegetables 30|18
+Kofta / kafta kebab|kofta 160, khubz 80, sumac onion salad 40, hummus dip 50, grilled tomato 50|5
+Manakish (zaatar, cheese, labneh)|manakish 220|0
+Mixed grill (Arabic)|kofta 80, shish tawook 80, lamb tikka 60, khubz 80, toum 20, grilled tomato 60, sumac onion salad 30, pickled vegetables 20|10
+Mandi (chicken / lamb)|mandi rice 280, mandi chicken 240, sahawiq 40, toasted nuts 8|8
+Madhbi / madfoon|mandi rice 280, stone grilled chicken 240, sahawiq 40|8
+Foul medames|foul 260, khubz 80, onion salad 30, feta 20|5
+Fish and chips|battered fish 180, fries 180, mushy peas 60, tartare sauce 30, lemon wedge 15|8
+Full English breakfast (halal, beef or turkey)|fried egg 60, beef sausage 80, turkey rashers 40, baked beans 100, grilled tomato 60, grilled mushrooms 50, toast 60|15
+Beef with broccoli / black pepper beef|beef stir-fry 240, plain rice 220|0
+Dim sum, dumplings and bao|steamed dumplings 230, soy dip 25|3
+Kung pao chicken|kung pao chicken 230, plain rice 220|0
+Sweet and sour chicken|starch fried chicken 140, sweet and sour sauce 120, plain rice 220|5
+Koshari|koshari rice and lentils 220, boiled pasta 110, boiled chickpeas 30, tomato sauce 100, garlic vinegar dressing 15, fried onions 25|15
+Grilled hammour / sheri with rice|grilled fish 170, machboos rice 230, daqoos 30, burger salad 50, lemon wedge 15|8
+Kabsa|kabsa rice 270, spiced boiled chicken 220, daqoos 40, toasted nuts 10|8
+Ouzi / quzi (lamb on rice)|ouzi rice 270, roast lamb 180, curd 50, toasted nuts 12|8
+Regag with egg and cheese|regag 70, omelette 110, cream cheese 35|12
+Saloona (chicken / meat / fish)|saloona 300, basmati 220|0
+Club sandwich (halal)|toast 105, grilled chicken 70, turkey rashers 30, fried egg 50, burger salad 50, burger sauce 20, fries 80|25
+Beef caldereta|caldereta 260, plain rice 220|0
+Chicken inasal|inasal chicken 230, garlic rice 220, spiced vinegar dip 25, pickled vegetables 25|8
+Fried bangus / tilapia with rice|fried whole fish 250, plain rice 220, onion salad 40, spiced vinegar dip 25|5
+Kare-kare (beef)|kare-kare 280, plain rice 220, shrimp paste 12|5
+Longsilog|chicken longganisa 110, fried egg 60, garlic rice 220, pickled vegetables 25, spiced vinegar dip 20|5
+Tapsilog|beef tapa 100, fried egg 60, garlic rice 220, pickled vegetables 25, spiced vinegar dip 20|5
+Tocilog (chicken or beef)|chicken tocino 110, fried egg 60, garlic rice 220, pickled vegetables 25|5
+Chicken and vegetable soup|chicken vegetable soup 400, pav 60|0
+Sushi rolls / platter|sushi roll 260, soy dip 20, pickled ginger 10, wasabi paste 3|8
+Teriyaki chicken / salmon with rice|teriyaki chicken 160, japanese rice 220, roast vegetables 70|5
+Bamia with rice (okra stew)|bamia stew 280, vermicelli rice 210|0
+Fasolia with rice (white / green beans)|fasolia stew 280, vermicelli rice 210|0
+Fatteh (chickpea / chicken)|boiled chickpeas 150, garlic yoghurt 150, fried khubz 45, toasted nuts 12|15
+Labneh plate|labneh 100, khubz 80, olives 30, burger salad 70|5
+Lamb shish / tikka kebab|lamb tikka 150, khubz 80, sumac onion salad 40, hummus dip 40, grilled tomato 50|5
+Molokhia with chicken and rice|molokhia stew 220, boiled chicken 180, vermicelli rice 210, lemon wedge 15|5
+Burrito / burrito bowl|tortilla 90, spiced beans 80, grilled chicken 90, lime rice 110, tomato salsa 50, cheddar 20, sour cream 25|25
+Tacos (chicken / beef)|corn tortilla 90, taco beef 130, tomato salsa 50, lettuce mix 25, cheddar 20, sour cream 20, lemon wedge 15|20
+Pad thai|pad thai noodles 370, lemon wedge 15|3
+Thai green curry|green curry 270, jasmine rice 220|0
+Lahmacun / lahm bi ajeen|lahmacun 230, sumac onion salad 40, lemon wedge 20|5
+Turkish doner wrap / plate|tortilla 80, doner meat 110, burger salad 50, sumac onion salad 25, doner yoghurt sauce 30|18
+Avocado toast|toast 80, avocado mash 90, poached egg 55|12
+Eggs Benedict / Royale|english muffin 80, poached egg 100, turkey rashers 40, hollandaise 40|15
+Fattoush|burger salad 170, fried khubz 25, fattoush dressing 25|10
+Lentil soup (Arabic)|arabic lentil soup 300, fried khubz 10, lemon wedge 15|5
+Greek salad|greek salad base 170, feta 40, olives 20|5
+Fried kibbeh|kibbeh pieces 130, garlic yoghurt 30|0
+Halo-halo|halo-halo toppings 110, shaved ice 120, milk 70, leche flan mould 25, ice cream tub 40|20

@@ -1,0 +1,161 @@
+part,step_name,minutes,hand_minutes,when,passive,why
+chicken tikka,Marinate in two stages at 0-4 C,360,12,before,yes,Lemon salt ginger garlic first then spiced yoghurt; without it this is plain grilled chicken
+chicken tikka,Thread on skewers,15,15,before,no,Even char on all sides
+tandoori chicken,Score and marinate at 0-4 C,720,20,before,yes,Bone-in pieces need cuts and overnight contact
+tandoori chicken,Rest then baste,6,4,after,no,Keeps juice and gives the finished gloss
+malai boti,Marinate in cream mix at 0-4 C,360,12,before,yes,Mild dish relies on the marinade
+malai boti,Thread on skewers,15,15,before,no,Even cooking
+paneer tikka skewers,Marinate,60,8,before,yes,Coating must cling
+paneer tikka skewers,Thread on skewers,18,18,before,no,Skewers and grill lane kept vegetarian
+seekh kebab,Knead mince with squeezed onion then chill,75,15,before,yes,Warm or wet mince falls off the skewer
+seekh kebab,Mould on skewers by hand,22,22,before,no,About 60 skewers; thin even wall cooks through
+chapli patties,Mix and chill,45,10,before,yes,Binds the coarse mince
+chapli patties,Pat thin by hand,15,15,before,no,Ragged thin edge is the character
+hyderabadi biryani,Marinate raw chicken at 0-4 C,480,12,before,yes,Kacchi method; raw chicken is layered and the template 38 minute meat precook must be dropped
+hyderabadi biryani,Soak rice then boil to 70 percent,45,8,before,yes,Rice finishes in the steam
+hyderabadi biryani,Fry onions brown,25,20,before,no,Birista is a defining flavour
+hyderabadi biryani,Layer and seal lid with dough,12,12,before,no,Authentic dum seal
+hyderabadi biryani,Rest sealed and check 75 C at the bone,15,3,after,yes,Raw-meat dum: probe every pan before release
+kacchi biryani,Marinate raw mutton with papaya at 0-4 C,720,15,before,yes,Tenderises meat that goes in raw; the template 38 minute precook must be dropped
+kacchi biryani,Soak rice then boil to 50 percent,40,8,before,yes,Long dum finishes the rice
+kacchi biryani,Fry potatoes and onions,30,25,before,no,Golden potato and birista
+kacchi biryani,Layer and seal lid with dough,12,12,before,no,Authentic dum seal
+kacchi biryani,Rest sealed and check 75 C at the bone,20,3,after,yes,Raw-meat dum: probe every pan before release
+malabar biryani,Fry onions cashew and raisins,25,20,before,no,Defining Thalassery garnish
+malabar biryani,Soak rice then fry in ghee and cook,40,10,before,yes,Template has no rice cook before layering
+malabar biryani,Rest sealed after dum,15,1,after,yes,Stops grains breaking
+sindhi biryani,Soak rice then boil to 70 percent,45,8,before,yes,Template has no rice boil
+sindhi biryani,Marinate chicken at 0-4 C,120,8,before,yes,Seasons meat to the bone
+sindhi biryani,Rest sealed after dum,15,1,after,yes,Stops grains breaking
+vegetable biryani pot,Soak rice then boil to 70 percent,45,8,before,yes,Template has no rice boil; cook vegetable masala 12 minutes and not the template 38
+vegetable biryani pot,Fry onions brown,25,20,before,no,Birista carries the dish when there is no meat
+beef tehari,Braise beef in mustard oil masala,60,12,before,yes,38 template minutes do not soften beef
+beef tehari,Soak kalijeera rice,20,2,before,yes,Even cooking
+yakhni rice,Simmer chicken and whole spices for stock,40,8,before,yes,The stock is the dish; rice cooks in it; replaces most of the template 38 minutes
+yakhni rice,Soak basmati,30,2,before,yes,Long unbroken grains
+kabuli rice,Soak basmati,60,2,before,yes,Cook it in the stock from the braised lamb
+kabuli rice,Caramelise carrot and raisins and lay over,14,12,after,no,Defining topping
+basmati,Rinse and soak,30,3,before,yes,Long unbroken grains
+vegetable pulao rice,Soak rice and fry whole spices,30,6,before,yes,Without tempering this is only rice and peas
+matta rice,Rinse and soak,45,3,before,yes,Thick parboiled grain; drain after cooking
+chicken fried rice,Steam rice and chill flat to below 5 C,135,8,before,yes,Wok template starts from raw rice; warm rice turns to paste and is a Bacillus cereus risk if left out
+veg fried rice,Steam rice and chill flat to below 5 C,135,8,before,yes,Same; keep a vegetarian wok
+schezwan rice,Steam rice and chill flat to below 5 C,135,8,before,yes,Same
+hakka noodles,Boil then cool and oil noodles,14,8,before,no,Wok template starts from raw noodles
+chicken fried rice,Velvet chicken in starch and egg,20,6,before,yes,Keeps small pieces juicy
+hakka noodles,Velvet chicken in starch,20,6,before,yes,Keeps small pieces juicy
+schezwan rice,Velvet chicken in starch,20,6,before,yes,Keeps small pieces juicy
+cornflour fried chicken,Marinate and coat,30,12,before,yes,Coating must grip; toss in gravy only at packing
+chicken 65,Marinate at 0-4 C,120,10,before,yes,Defining sour chilli marinade
+chicken 65,Toss in curry leaf and chilli tempering,5,5,after,no,Defining finish
+fried cauliflower,Blanch and dry,12,6,before,no,Cooks through before coating browns; fry only in vegetarian oil
+dosa,Soak rice and dal,360,4,before,yes,Batter cannot be ground dry
+dosa,Grind,30,8,before,no,Smooth batter
+dosa,Ferment at 28-32 C,600,3,before,yes,Sourness and lacy crust; chill once risen
+dosa,Spread thin and fold by hand,35,35,before,no,About 70 dosas; overlaps the griddle step and is not extra griddle time
+uttapam,Soak rice and dal,360,4,before,yes,Batter cannot be ground dry
+uttapam,Grind,30,8,before,no,Batter
+uttapam,Ferment at 28-32 C,600,3,before,yes,Sour open crumb
+idli,Soak rice and dal,360,4,before,yes,Batter cannot be ground dry
+idli,Grind urad fluffy and rice coarse,35,10,before,no,Separate grinding gives the texture
+idli,Ferment at 28-32 C,600,3,before,yes,The only leavening
+idli,Ladle in moulds and demould,20,20,before,no,About 200 pieces
+medu vada,Soak dal,180,2,before,yes,Needed to grind
+medu vada,Grind and whip air in,25,12,before,no,Air makes it light
+medu vada,Shape rings by wet hand,25,25,before,no,About 200 rings; overlaps frying
+appam,Soak rice,240,3,before,yes,Batter base
+appam,Grind and ferment,630,10,before,yes,Soft centre and lace edge
+appam,Swirl each in its pan,40,40,before,no,Overlaps the cooking step
+idiyappam,Hot-water dough and press in nests,40,40,before,no,Fine strands need immediate pressing
+puttu,Moisten and rub flour then layer with coconut,30,25,before,no,Damp crumbs and not dough
+kerala porotta,Knead and rest under oil,120,12,before,yes,Gluten must relax before stretching
+kerala porotta,Stretch slap coil and rest,75,55,before,no,About 100 pieces; the layers are this step
+kerala porotta,Clap hot stacks,10,10,after,no,Opens the layers
+naan,Prove dough,90,3,before,yes,Template goes straight from mixer to press
+naan,Ball stretch and slap on tandoor wall,30,30,before,no,About 85 pieces; overlaps baking
+bhatura,Rest and ferment dough,120,3,before,yes,Puff and slight sourness
+bhatura,Roll by hand,30,30,before,no,About 140 pieces; overlaps frying
+poori,Rest dough,20,1,before,yes,Even puffing
+poori,Ball and roll,40,40,before,no,About 300 pieces; overlaps frying
+roti,Rest dough,20,1,before,yes,Soft bread
+roti,Ball roll and puff,45,45,before,no,About 220 pieces; overlaps baking
+tandoori roti,Rest dough,20,1,before,yes,Soft bread
+tandoori roti,Ball stretch and slap on tandoor wall,30,30,before,no,Overlaps baking
+paratha,Rest dough,30,1,before,yes,Relaxes gluten
+paratha,Laminate with fat coil and roll,45,45,before,no,About 85 pieces; flaky layers
+stuffed paratha,Boil cool and mash filling,60,10,before,yes,Hot or wet filling tears dough
+stuffed paratha,Rest dough,30,1,before,yes,Lets dough stretch round the filling
+stuffed paratha,Fill seal and roll,50,50,before,no,About 80 pieces
+chana masala,Soak chickpeas,600,3,before,yes,60 minutes of cooking is right only after soaking
+chana masala,Fry down onion tomato masala,20,15,before,no,Raw masala tastes flat
+chana masala,Temper ginger and chilli,5,5,after,no,Finishing flavour
+kadala curry,Soak black chickpeas,600,3,before,yes,Will not soften otherwise
+kadala curry,Roast coconut and grind,25,20,before,no,Defining flavour
+kadala curry,Temper mustard curry leaves and coconut slices,5,5,after,no,Main aroma
+rajma curry,Soak beans and discard water,600,3,before,yes,Then boil hard at 100 C for 10 minutes: raw kidney bean toxin
+rajma curry,Fry down onion tomato masala,20,15,before,no,Depth
+black dal,Soak urad and rajma and discard water,600,3,before,yes,Then boil hard at 100 C for 10 minutes: raw kidney bean toxin
+white dal,Soak dal,60,1,before,yes,Keeps grains whole and tender
+white dal,Temper ginger chilli and garlic,5,5,after,no,Main flavour
+yellow dal,Soak dal,30,1,before,yes,Even softening
+yellow dal,Temper garlic cumin and chilli in ghee,5,5,after,no,The tadka is the dish
+nepali lentil dal,Temper in ghee,5,5,after,no,Main flavour
+thin masoor dal,Temper garlic and chilli in mustard oil,5,5,after,no,Main flavour
+sambar,Temper mustard and curry leaves,5,5,after,no,Main aroma
+rasam soup,Temper mustard and curry leaves,5,5,after,no,Heat only to first froth
+coconut chutney,Temper mustard and curry leaves,5,5,after,no,Main aroma; chill and use the same day
+moong parippu,Roast dal lightly,10,8,before,no,Kerala flavour
+curd rice mix,Cook rice soft and cool below 5 C,125,8,before,yes,Cold-kitchen template has no rice cook
+curd rice mix,Temper mustard and curry leaves,5,5,after,no,Main aroma
+khichdi pot,Soak rice and dal,30,1,before,yes,Even porridge
+khichdi pot,Temper cumin in ghee,5,5,after,no,Main aroma
+upma pot,Roast semolina,10,10,before,no,Stops lumps
+semolina halwa,Roast semolina in ghee,15,15,before,no,Nutty colour and aroma
+poha pan,Rinse and drain flattened rice,10,4,before,no,Moist and not wet
+poha pan,Boil and dice potato,30,6,before,yes,Eight wok minutes do not cook raw potato
+aloo gobi dry,Fry or steam potato and cauliflower,15,8,before,no,Cooks through without breaking
+cumin potatoes,Boil and dice potato,30,8,before,yes,Ten wok minutes do not cook raw potato
+mixed vegetable bhaji,Steam potato and carrot,12,4,before,yes,Cooks through in the short wok step
+batata vada,Boil mash and temper potato,60,15,before,yes,Fryer only sets the batter
+batata vada,Shape balls and dip,25,25,before,no,About 150 pieces
+samosa pieces,Boil and spice filling,60,15,before,yes,Fryer only cooks the pastry
+samosa pieces,Roll cut fill and fold,65,65,before,no,About 180 pieces
+bhorta,Fire-roast aubergine and mash by hand,35,30,before,no,Smoke is the defining flavour
+dried fish bhorta,Soak wash and dry-roast fish,40,20,before,yes,Removes sand and salt
+dried fish bhorta,Pack in a sealed cup,20,20,after,no,Keeps fish away from the vegetarian mash
+momo dumplings,Rest dough,30,2,before,yes,Thin wrappers
+momo dumplings,Roll fill and pleat,95,95,before,no,About 400 pieces; steam to 75 C at the centre
+momo sauce,Char tomato and toast sesame then blend,20,12,after,no,Smooth smoky sauce
+kerala beef fry,Cook beef soft with spices,60,8,before,yes,Then slow roast 35 minutes with coconut slices
+masala fried fish,Clean score and marinate at 0-4 C,60,25,before,yes,Masala crust must stick
+red fish curry,Rest off heat above 63 C,60,1,after,yes,Sour spice enters the fish
+bengali fish curry,Turmeric-salt and fry fish,20,18,before,no,Fish breaks and tastes raw otherwise
+coconut chicken curry,Dark-roast coconut and grind,35,30,before,no,Varutharacha means roasted ground coconut
+sri lankan chicken curry,Dark-roast curry powder,10,10,before,no,Defining flavour
+chettinad curry,Roast and grind spices with coconut,20,18,before,no,Defining flavour
+salna,Grind coconut and fennel paste,10,6,before,no,Body and aroma
+mirchi salan,Roast and grind nuts then blister chillies,25,22,before,no,Body and defining taste
+makhani gravy,Blend and strain then finish with cream butter and fenugreek,20,14,after,no,Smooth gloss; blender kept free of meat
+tikka masala gravy,Fry down onion masala,22,18,before,no,Depth
+home chicken curry,Brown onions then bhuna the masala,25,22,before,no,Taste and colour are set here
+chicken jhol,Fry onion and spice paste,20,16,before,no,Removes raw spice taste
+kerala beef curry,Brown onions and roast spices,25,20,before,no,Colour and depth
+aloo gosht curry,Bhuna meat with onion masala,25,22,before,no,Colour and depth
+aloo keema curry,Fry mince until dry,18,15,before,no,Removes raw meat smell
+keema peas,Fry mince until dry,18,15,before,no,Removes raw meat smell
+egg curry gravy,Bhuna onion tomato masala,22,18,before,no,The gravy is only masala
+kadai gravy,Toast and crush coriander and chilli,10,8,before,no,Kadai masala is the dish
+kadai chicken pan,Toast and crush coriander and chilli,10,8,before,no,Kadai masala is the dish
+spinach gravy,Blanch chill and blend spinach,15,10,before,no,Keeps green
+rogan josh,Brown meat in spiced fat,20,16,before,no,Colour and depth
+beef bhuna,Bhuna until oil separates,30,28,after,no,The dish is named for this step
+mutton karahi pan,High-heat reduction,14,14,after,no,Turns stew into karahi
+chicken korma curry,Fry dry and crush onions,25,22,before,no,Colour and body
+haleem pot,Soak wheat barley and lentils,480,3,before,yes,Grain must dissolve
+haleem pot,Debone and pound to a paste,40,40,after,no,Stringy texture; bone fragments are a safety hazard
+nihari stew,Thicken with roasted atta and temper,20,14,after,no,Body and red oil
+gulab jamun balls,Knead lightly and roll smooth balls,30,30,before,no,Cracks burst in the fryer
+gulab jamun balls,Soak in warm syrup,120,2,after,yes,Fryer alone leaves them dry
+jalebi spirals,Ferment batter,480,2,before,yes,Slight sourness
+jalebi spirals,Pipe spirals and dip in warm syrup,30,30,after,no,Piping overlaps frying; syrup enters while hot
+rasmalai discs,Curdle drain knead and shape chenna,60,40,before,no,Discs cannot be made by simmering milk alone

@@ -1,0 +1,68 @@
+spiced boiled chicken|K|chicken bone-in 1.35, onion .1, garlic .01, dried lime .008, spice .018|45
+machboos rice|R|basmati .38, onion .1, oil .04, dried lime .004, spice .014
+kabsa rice|R|basmati .37, tomato .08, carrot .06, onion .08, raisins .02, oil .04, dried lime .003, spice .012
+mandi rice|R|basmati .38, ghee .03, onion .05, raisins .015, saffron .0001, spice .01
+ouzi rice|R|basmati .35, beef mince .07, frozen peas .08, onion .05, ghee .04, spice .012
+sahawiq|X|tomato .8, chilli .06, herbs .08, garlic .02, lemon .06
+toasted nuts|G|almonds .55, cashew .4, ghee .08|4
+breaded tenders|D|chicken breast .76, breadcrumbs .15, flour .05, egg .08, spice .008, oil .09|6
+crispy chicken fillet|D|chicken thigh .8, flour .2, milk .1, egg .04, spice .01, oil .1|8
+fried wings|D|chicken wings 1.4, flour .05, spice .008, oil .08|11
+fried chicken|D|chicken bone-in 1.12, flour .15, milk .06, spice .01, oil .1|15
+croissant|B|flour .52, butter .26, milk .16, sugar .06, egg .03, yeast .02|18
+caesar dressing|X|mayonnaise .72, parmesan .12, lemon .07, anchovy .025, garlic .01
+parmesan shavings|Q|parmesan 1
+chicken pizza|Z|flour .34, mozzarella .22, chicken breast .2, tomato .1, bbq sauce .05, tomato paste .03, onion .05, oil .02, yeast .003
+margherita pizza|Z|flour .37, mozzarella .27, tomato .18, tomato paste .04, oil .02, yeast .003
+pepperoni pizza|Z|flour .35, mozzarella .25, beef pepperoni .12, tomato .12, tomato paste .04, oil .02, yeast .003
+vegetable pizza|Z|flour .34, mozzarella .22, pepper .1, mushroom .1, olives .03, tomato .12, tomato paste .04, oil .02, yeast .003
+manakish|Z|flour .45, zaatar .06, oil .1, cheese akkawi .2, yeast .005
+fatayer|Z|flour .45, spinach .38, cheese akkawi .1, onion .12, lemon .03, sumac .008, oil .06, yeast .005
+lahmacun|Z|flour .42, beef mince .28, tomato .14, onion .1, pepper .06, tomato paste .02, herbs .03, spice .006, yeast .004|5
+khameer|Z|flour .55, milk .15, dates .08, egg .05, butter .04, sugar .04, cardamom .002, yeast .01
+chebab|G|flour .4, milk .2, egg .15, sugar .05, cardamom .003, saffron .0001, yeast .006|4
+foul|K|fava beans .3, tahini .03, lemon .05, garlic .01, oil .05, spice .008|240
+baked beans|K|white beans .28, tomato .4, tomato paste .05, onion .05, sugar .04|120
+mushy peas|K|frozen peas .95, butter .03|12
+grilled mushrooms|G|mushroom 1.6, oil .04|6
+lemon wedge|X|lemon 1.05
+sumac onion salad|X|onion .65, parsley .2, tomato .1, lemon .05, sumac .025
+beef stir-fry|W|beef boneless .52, broccoli .34, pepper .1, soy sauce .035, oyster sauce .035, garlic .015, ginger .01, corn starch .015, spice .003, oil .05
+steamed dumplings|S|flour .3, chicken mince .32, prawns .1, cabbage .16, spring onion .04, ginger .01, soy sauce .015, sesame oil .01
+kung pao chicken|W|chicken breast .6, peanuts .07, pepper .18, spring onion .06, chilli .012, garlic .015, ginger .01, soy sauce .04, vinegar .02, sugar .025, corn starch .015, oil .05
+starch fried chicken|D|chicken breast .82, corn starch .14, egg .06, soy sauce .01, oil .1|6
+sweet and sour sauce|K|pineapple .25, pepper .2, onion .1, sugar .15, vinegar .1, tomato paste .06, soy sauce .015, corn starch .03, oil .01|15
+koshari rice and lentils|R|egyptian rice .22, brown lentils .16, onion .05, oil .03, spice .006|40
+garlic vinegar dressing|X|vinegar .5, garlic .08, lemon .1, chilli .03, spice .02
+saloona|K|chicken bone-in .52, potato .15, courgette .12, tomato .2, onion .1, garlic .01, dried lime .005, oil .03, spice .012
+caldereta|K|beef boneless .5, potato .14, carrot .1, pepper .08, tomato .15, tomato paste .03, beef liver .03, olives .02, cheddar .02, garlic .01, oil .04|110
+inasal chicken|C|chicken bone-in 1.38, vinegar .05, calamansi .04, lemongrass .02, ginger .02, garlic .02, annatto .003, oil .04|28
+kare-kare|K|beef shank .45, peanuts .1, aubergine .12, beans .08, cabbage .08, rice flour .01, garlic .01, annatto .003, oil .03|150
+shrimp paste|Q|shrimp paste 1
+spiced vinegar dip|X|vinegar .7, soy sauce .1, onion .08, garlic .03, chilli .02, sugar .03
+chicken vegetable soup|K|chicken breast .2, carrot .12, potato .1, onion .06, celery .05, herbs .005|45
+sushi roll|X|sushi rice .28, salmon .2, cucumber .12, avocado .08, nori .012, vinegar .035, sugar .015, sesame .008
+pickled ginger|Q|pickled ginger 1
+wasabi paste|Q|wasabi paste 1
+japanese rice|R|sushi rice .43
+teriyaki chicken|C|chicken thigh 1.25, soy sauce .09, sugar .05, honey .03, ginger .01, garlic .005, corn starch .01, sesame .005|12
+bamia stew|K|okra .4, mutton bone-in .34, tomato .28, tomato paste .03, onion .1, garlic .015, herbs .01, oil .04, spice .008|100
+fasolia stew|K|white beans .17, mutton bone-in .32, tomato .3, tomato paste .03, onion .1, garlic .01, oil .04, spice .006|110
+corn tortilla|F|masa harina .55|3
+sour cream|Q|sour cream 1
+pad thai noodles|W|rice noodles .33, prawns .12, tofu .06, egg .1, peanuts .04, bean sprouts .1, spring onion .03, tamarind .03, fish sauce .025, sugar .035, oil .05|6
+green curry|K|chicken thigh .42, coconut milk .4, aubergine .12, beans .06, green curry paste .05, fish sauce .02, herbs .015, sugar .012|20
+tom yum pot|K|prawns .16, mushroom .12, tomato .08, coconut milk .08, lemongrass .02, galangal .01, lime leaves .002, lemon .04, fish sauce .025, chilli .01, herbs .008|20
+doner meat|C|beef boneless 1.2, beef mince .2, onion .08, yoghurt .06, tomato paste .02, spice .015|25
+doner yoghurt sauce|X|yoghurt .85, mayonnaise .1, garlic .015, herbs .02, lemon .02
+english muffin|B|flour .58, milk .25, butter .03, sugar .02, yeast .01|15
+fattoush dressing|X|lemon .4, oil .35, pomegranate molasses .12, sumac .05, garlic .01, herbs .05
+greek salad base|X|tomato .42, cucumber .35, onion .1, pepper .1, oil .05, lemon .02, herbs .005
+moutabal dip|X|aubergine 1.7, tahini .1, yoghurt .06, lemon .05, garlic .01, oil .02
+kibbeh pieces|D|bulgur .26, beef mince .5, onion .15, pine nuts .015, oil .12, spice .01|7
+vine leaf rolls|K|vine leaves .28, egyptian rice .18, tomato .14, onion .08, parsley .04, oil .1, lemon .08, spice .004|60
+cheesecake slice|B|cream cheese .5, cream .06, egg .14, sugar .15, biscuits .16, butter .07, lemon .01|60
+baklava pieces|B|phyllo .3, pistachio .12, walnuts .18, ghee .18, sugar .25, lemon .01|45
+tiramisu tub|X|mascarpone .3, cream .25, ladyfingers .18, coffee .02, cocoa .012, sugar .08
+halo-halo toppings|X|sweet beans .35, jackfruit .2, purple yam .2, banana .15, coconut .05, sugar .06
+shaved ice|Q|ice 1.05
