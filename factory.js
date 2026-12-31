@@ -2,13 +2,13 @@
    One day, in minutes from midnight. Orders arrive online all day; dishes move between stations on carts, are packed
    by people, and leave with riders. All prices, speeds and error rates are assumptions, not measurements. */
 (function (root) {
-  // station: name, zone, price in $, minutes to clean after use
+  // station: name, zone, price in AED, minutes to clean after use
   const STATIONS = {
-    store: ['Ingredient store', 'prep', 12000, 0], bench: ['Prep bench', 'prep', 3000, 2], mortar: ['Stone mortar', 'prep', 4000, 4],
-    grinder: ['Wet grinder', 'prep', 5000, 4], roller: ['Dough roller', 'prep', 8000, 3],
-    hob: ['Hob', 'hot', 3000, 1], griddle: ['Griddle', 'hot', 6000, 3], steamer: ['Steamer', 'hot', 5000, 2], fryer: ['Fryer', 'hot', 5000, 2], oven: ['Oven', 'hot', 9000, 1],
-    wok: ['Wok burner', 'fire', 6000, 3], stone: ['Stone oven', 'fire', 20000, 1], tandoor: ['Tandoor', 'fire', 8000, 1], grill: ['Charcoal grill', 'fire', 10000, 4],
-    pack: ['Packing counter', 'pack', 2500, 0] };
+    store: ['Ingredient store', 'prep', 44000, 0], bench: ['Prep bench', 'prep', 11000, 2], mortar: ['Stone mortar', 'prep', 14500, 4],
+    grinder: ['Wet grinder', 'prep', 18500, 4], roller: ['Dough roller', 'prep', 29500, 3],
+    hob: ['Hob', 'hot', 11000, 1], griddle: ['Griddle', 'hot', 22000, 3], steamer: ['Steamer', 'hot', 18500, 2], fryer: ['Fryer', 'hot', 18500, 2], oven: ['Oven', 'hot', 33000, 1],
+    wok: ['Wok burner', 'fire', 22000, 3], stone: ['Stone oven', 'fire', 73500, 1], tandoor: ['Tandoor', 'fire', 29500, 1], grill: ['Charcoal grill', 'fire', 36500, 4],
+    pack: ['Packing counter', 'pack', 9000, 0] };
   const ZONES = { prep: 'Prep', hot: 'Hot line', fire: 'Fire wall', pack: 'Packing' };
   // skill: station, kind (hand = speed depends on who does it, tend = fixed time with a hand on it, wait = fixed time, unattended), difficulty
   const OPS = {
@@ -80,8 +80,19 @@
     return { errors: err, recipe: { id: prog.id, name: prog.name, family: 'program', night: !!prog.night, steps } };
   }
 
-  const DEFAULTS = { dishes: 300, spare: 1.5, peopleSpare: 1.5, speed: 60, rel: 99.9, detect: 90, help: 'h', autoStir: false, buffer: 20, asap: 60, spill: .1, wage: 8, arm: 35, cart: 15, range: 18 };
-  const person = (s, p) => s.op === 'pack' || s.skill === 'h' && p.help !== 'none' || s.skill === 'm' && p.help === 'm';
+  // Money, in AED, for a kitchen in Al Quoz, Dubai. Sources and confidence for each figure are in COSTS.md.
+  const DUBAI = {
+    rent: 90, fit: 450,            // per sq ft: yearly rent, one-off fit-out
+    arm: 260, cart: 55,            // thousand each, installed
+    wage: 5200, rider: 4500,       // all-in employer cost a month, for one kitchen worker and one rider with bike
+    team: 180,                     // thousand a month: managers, chefs who program recipes, robot technicians, food safety, support
+    fixed: 60,                     // thousand a month: licences, insurance, software, pest control, waste, cleaning
+    food: 45, waste: 8, box: 6,    // per dish of four portions: ingredients, % wasted, packaging
+    power: .44, kwhDish: 8, kwhM2: 1.2, // per kWh with surcharge; use per dish; use per m2 a day for cooling, cold rooms and extraction
+    fee: 3, ads: 5, margin: 10 };  // % of price: card or platform fee, marketing, profit
+  const HOURS = 190, FT = 10.764, YEAR = 360; // paid hours a worker really gives in a month after leave; sq ft in a m2; days open
+  const DEFAULTS = { dishes: 300, spare: 1.5, peopleSpare: 1.5, speed: 60, rel: 99.9, detect: 90, help: 'h', autoStir: false, buffer: 20, asap: 60, spill: .1, range: 18, ...DUBAI };
+  const person = (s, p) => s.op === 'pack' || p.help === 'all' || s.skill === 'h' && p.help !== 'none' || s.skill === 'm' && p.help === 'm';
   const needs = (s, p) => s.kind !== 'wait' && !(p.autoStir && s.op === 'stir');
   const mins = (s, p) => s.kind === 'hand' && !person(s, p) ? s.min / (p.speed / 100) : s.min;
   const moves = s => (s.kind === 'hand' ? Math.max(1, s.min * 1.5) : s.kind === 'tend' ? Math.max(1, s.min * .4) : .1) * ({ e: .5, m: 1, h: 4, p: 1 })[s.skill];
@@ -189,10 +200,15 @@
   }
 
   const EARLY = 15, LATE = 10;
+  function capital(p, K, area) { return { 'Robot arms': Object.values(K.arms).reduce((a, b) => a + b, 0) * p.arm * 1000, 'Fit-out': area * FT * p.fit, Stations: Object.entries(K.stations).reduce((a, [s, c]) => a + c * STATIONS[s][2], 0), Carts: K.carts * p.cart * 1000 }; }
+  // n = dishes a day. Machines cost 35% of their price a year (20% wear over five years, 8% upkeep, 7% finance); fit-out 20%.
   function cost(p, K, area, n, restarts) {
-    const y = .35 / 360, eq = Object.entries(K.stations).reduce((a, [s, c]) => a + c * STATIONS[s][2], 0), arms = Object.values(K.arms).reduce((a, b) => a + b, 0);
-    return { Ingredients: 10 * (n + restarts) / n, 'Kitchen staff': K.people * p.wage * 14 / n, 'Robot arms': arms * p.arm * 1000 * y / n, Stations: eq * y / n, Carts: K.carts * p.cart * 1000 * y / n, 'Rent and energy': (150 + area * 1.2) / n, Packaging: 1.5, Riders: K.riders * p.wage * 8 / n };
+    const c = capital(p, K, area), y = 1 / YEAR / n, m = 12 * y;
+    return { Ingredients: p.food * (1 + p.waste / 100) * (n + restarts) / n, 'Kitchen staff': K.people * 14 * p.wage / HOURS / n, 'Managers and technicians': p.team * 1000 * m, 'Robot arms': c['Robot arms'] * .35 * y, Stations: c.Stations * .35 * y, Carts: c.Carts * .35 * y, 'Fit-out': c['Fit-out'] * .2 * y,
+      Rent: area * FT * p.rent * y, 'Electricity and water': (p.kwhDish * n + p.kwhM2 * area) * p.power * 1.1 / n, 'Licences, insurance, other': p.fixed * 1000 * m, Packaging: p.box, Riders: K.riders * 8 * p.rider / HOURS / n };
   }
+  // Menu price that covers cost, fees, marketing and profit. VAT of 5% is added on top.
+  const price = (p, total, fee) => { const k = 1 - ((fee === undefined ? p.fee : fee) + p.ads + p.margin) / 100; return k > 0 ? total / k * 1.05 : Infinity; };
   function run(p, recipes, days, K, seed) {
     K = K || size(p, recipes); const a = { days, K, n: 0, orders: 0, onTime: 0, late: 0, early: 0, lost: 0, wrong: 0, held: 0, good: 0, restart: 0, redo: 0, spill: 0, metres: 0, waits: {}, busy: {}, kinds: {}, asap: [], first: null };
     for (let d = 0; d < days; d++) { const x = day(p, recipes, (seed || 11) + d * 977, K, d === 0); if (!d) a.first = x;
@@ -200,7 +216,7 @@
         o.dishes.forEach(d => { a.n++; if (d.lost || d.done === null) a.lost++; if (d.wrong) a.wrong++; if (d.held) a.held++; if (d.wrong || d.held) g = false; }); if (g) a.good++; });
       for (const k in x.waits) a.waits[k] = (a.waits[k] || 0) + x.waits[k]; for (const k in x.sum.busy) a.busy[k] = (a.busy[k] || 0) + x.sum.busy[k]; for (const k in x.sum.kinds) a.kinds[k] = (a.kinds[k] || 0) + x.sum.kinds[k]; a.restart += x.sum.restart; a.redo += x.sum.redo; a.spill += x.sum.spill; a.metres += x.sum.metres; }
     const cap = { ...K.stations, people: K.people, carts: K.carts, riders: K.riders, arms: Object.values(K.arms).reduce((x, y) => x + y, 0) }; for (const k in a.busy) a.busy[k] /= days * 90 * cap[k];
-    a.area = a.first.lay.area; a.asap.sort((x, y) => x - y); a.cost = cost(p, K, a.area, a.n / days, a.restart / days); a.total = Object.values(a.cost).reduce((x, y) => x + y, 0); return a;
+    a.area = a.first.lay.area; a.asap.sort((x, y) => x - y); a.cost = cost(p, K, a.area, a.n / days, a.restart / days); a.total = Object.values(a.cost).reduce((x, y) => x + y, 0); a.capital = capital(p, K, a.area); a.price = price(p, a.total); return a;
   }
-  root.Factory = { STATIONS, ZONES, OPS, FAM, DEFAULTS, menu, load, compile, size, layout, day, run, person, needs, EARLY, LATE };
+  root.Factory = { STATIONS, ZONES, OPS, FAM, DEFAULTS, DUBAI, price, menu, load, compile, size, layout, day, run, person, needs, EARLY, LATE };
 })(typeof window === 'undefined' ? globalThis : window);

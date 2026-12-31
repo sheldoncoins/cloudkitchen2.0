@@ -11,7 +11,8 @@ There are two models here:
 - **Promise time:** a dish is promised no sooner than it can honestly be cooked as written. Recipes with overnight steps must be ordered the day before.
 - **Test menu:** `Factory.menu(n)` makes up n recipes from 22 dish patterns. They test load and variety. They are not food.
 - **Checks:** `node factory.test.js` verifies that nothing is double-booked, no step is skipped or out of order, and no dish is lost track of.
-- **Left out:** ingredient stock and waste, overnight prep work, platform and payment fees, tax, marketing and profit. All prices, speeds and error rates are assumptions.
+- **Money:** in AED, for Al Quoz, Dubai. Every figure, its source and how far to trust it is in `COSTS.md`.
+- **Left out:** ingredient stock across hundreds of items, overnight prep work, corporate tax, pre-opening costs and robot development. Speeds and error rates are assumptions.
 
 # Cell kitchen
 
