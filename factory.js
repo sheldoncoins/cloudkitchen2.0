@@ -125,7 +125,7 @@
     fee: 3, ads: 5, margin: 10,
     nightMin: 35, use: 65, teachYears: 3, refund: 100 };   // worker minutes the evening before for a dish with an overnight step; % of paid hours that are busy with staggered shifts; years to write off robot teaching; % of the price given back when an order fails  // % of price: card or platform fee, marketing, profit
   const HOURS = 174, FT = 10.764, YEAR = 360; // paid hours a worker really gives in a month after leave; sq ft in a m2; days open
-  const DEFAULTS = { swing: 15, swap: .3, pot: 1.2, taste: 70, pick: 5, pack: 4, dishes: 500, meals: 3, spare: 1.5, peopleSpare: 1.5, speed: 60, rel: 99.9, detect: 90, help: 'h', autoStir: false, buffer: 15, asap: 60, spill: .1, range: 18, batch: true, ...DUBAI };
+  const DEFAULTS = { swing: 15, swap: .3, pot: 1.2, taste: 70, pick: 5, pack: 4, dishes: 2000, meals: 3, spare: 1.5, peopleSpare: 1.5, speed: 60, rel: 99.9, detect: 90, help: 'h', autoStir: false, buffer: 15, asap: 60, spill: .1, range: 18, stops: 3, pool: 1, skew: .7, dense: 1, bulk: 4, ...DUBAI };
   // How good are the robots? today and likely (2027-28) follow the robotics review in ASSUMPTIONS.md. bold is a deliberately generous bet, not a forecast.
   // arm, cart, stirHob: AED thousand. teach: AED million for skills and recipes. usable: % of arms free of faults and not blocked on the rail.
   const ROBOTS = {
@@ -139,11 +139,15 @@
   const mins = (s, p) => (s.kind === 'hand' && !person(s, p) ? s.min / (p.speed / 100) : s.min) + (needs(s, p) && !person(s, p) ? p.swap : 0);
   const moves = s => (s.kind === 'hand' ? Math.max(1, s.min * 1.5) : s.kind === 'tend' ? Math.max(1, s.min * .4) : .1) * ({ e: .5, m: 1, h: 4, p: 1, t: 1 })[s.skill];
   const MOVE = 1.2; // planning allowance for one cart trip
-  function compile(rec, p) {
+  // Orders for the same dish and the same delivery slot can share one bigger pot. Work grows with the size: picking a little, cutting most of the way,
+  // anything done piece by piece (folding, griddling, grilling, packing) in full, and a bigger pot takes slightly longer to heat.
+  const PIECE = new Set(['shape', 'fold', 'roll', 'skewer', 'griddle', 'deepfry', 'grill', 'tandoor', 'stonebake', 'pack', 'layer']);
+  const grow = (s, n) => n <= 1 ? 1 : n ** (s.op === 'pick' || s.op === 'scrub' ? .4 : s.op === 'taste' ? 0 : PIECE.has(s.op) ? 1 : OPS[s.op][1] === 'hand' ? .8 : s.op === 'rest' || s.op === 'marinate' ? 0 : .12);
+  function compile(rec, p, n) {
     const st = [{ label: 'Pick and weigh ingredients', op: 'pick', min: p.pick, after: [], hold: 600 }].concat(rec.steps.map(s => ({ ...s, after: s.after.length ? s.after.map(a => a + 1) : [0] })));
     const last = ends(st); st.push({ label: 'Taste and check temperature', op: 'taste', min: 1.2, after: last, hold: 10 }); st.push({ label: 'Pack and label', op: 'pack', min: p.pack, after: [st.length - 1], hold: 60 });
     if (p.pot) st.push({ label: 'Wash pots and tools', op: 'scrub', min: p.pot * (1 + rec.steps.filter(s => OPS[s.op][0]).length), after: last, hold: 600 });
-    st.forEach(s => { const o = OPS[s.op]; s.place = o[0]; s.kind = o[1]; s.skill = o[2]; s.next = []; });
+    st.forEach(s => { const o = OPS[s.op]; s.place = o[0]; s.kind = o[1]; s.skill = o[2]; s.next = []; if (n > 1) { const g = grow(s, n); s.min *= g; if (s.range) s.range = s.range.map(v => v * g); } });
     st.forEach((s, i) => s.after.forEach(a => st[a].next.push(i)));
     for (let i = st.length - 1; i >= 0; i--) { const s = st[i]; s.tail = mins(s, p) + Math.max(0, ...s.next.map(n => st[n].tail + (st[n].place && st[n].place !== s.place ? MOVE : 0))); }
     st.length0 = st[0].tail; return st;
@@ -156,42 +160,56 @@
     const u = r(), t = u < .3 ? 785 + 40 * normal(r) : u < .8 ? 1170 + 50 * normal(r) : 660 + r() * 660; return Math.min(1320, Math.max(660, t)); }
   // Delivery zones from Al Quoz: name, share of orders, median ride in minutes at dinner, km east and north of the kitchen (for the map)
   const AREAS = [['Al Quoz, Barsha', .21, 16, -5, 0], ['Business Bay', .17, 20, 7, 4], ['Downtown, DIFC', .17, 23, 9, 8.5], ['Jumeirah', .12, 19, -1, 7.5], ['Marina, JLT', .14, 25, -12, 4], ['JVC', .13, 24, -9, -6], ['Arabian Ranches', .06, 24, -4, -12]];
-  const rush = t => t > 1080 && t < 1260 ? 1 : t > 720 && t < 870 ? .85 : t < 600 ? .8 : .75, DOOR = 4, LOAD = 2, HOP = 7;
+  const rush = t => t > 1080 && t < 1260 ? 1 : t > 720 && t < 870 ? .85 : t < 600 ? .8 : .75, DOOR = 4, LOAD = 2, HOP = 7, SLOT = 15;
+  // A few dishes sell far more than the rest: share of the k-th most popular falls as k to the power -skew.
+  function plan(p, recipes) {
+    const w = recipes.map((_, i) => (i + 1) ** -p.skew), t = w.reduce((a, b) => a + b, 0), perSlot = p.dishes * PEAK[p.meals] * SLOT / 60;
+    return recipes.map((_, i) => { const share = w[i] / t, x = perSlot * share, cap = Math.max(1, Math.min(p.pool, Math.ceil(x + Math.sqrt(x) - .5))), mean = Math.max(1, Math.min(cap, x / (1 - Math.exp(-x)))); return { share, cap, mean }; });
+  }
   // How many of everything: average number busy at the peak, plus spare x its square root (small pools need more slack).
   function size(p, recipes) {
-    const L = {}, H = { prep: 0, hot: 0, fire: 0, pack: 0, wash: 0 }; let P = 0, C = 0;
-    recipes.forEach(x => compile(x, p).forEach(s => { const m = mins(s, p); if (s.place) L[s.place] = (L[s.place] || 0) + m + STATIONS[s.place][3] + MOVE; if (needs(s, p)) { if (person(s, p)) P += m; else H[STATIONS[s.place][1]] += m; } if (s.place) C += MOVE * 2 * s.after.length; }));
-    const k = p.dishes * PEAK[p.meals] / 60 / recipes.length, n = (x, z) => x ? Math.max(1, Math.ceil(x * k + z * Math.sqrt(x * k))) : 0, st = {}, arms = {};
-    for (const s in STATIONS) st[s] = n(L[s] || 0, p.spare); const rate = p.dishes / 1.52 * PEAK[p.meals] / 60, load = rate * (LOAD + DOOR + 2 * p.range * AREAS.reduce((a, x) => a + x[1] * x[2], 0) / 18) / (p.batch ? 1 + .45 * Math.min(1, rate) : 1), riders = Math.ceil(load + 1.2 * Math.sqrt(load)); for (const z in H) arms[z] = n(H[z], p.spare);
+    const L = {}, H = { prep: 0, hot: 0, fire: 0, pack: 0, wash: 0 }; let P = 0, C = 0; const pl = plan(p, recipes);
+    recipes.forEach((x, i) => compile(x, p, pl[i].mean).forEach(s => { const q = pl[i].share / pl[i].mean, m = mins(s, p) * q, MV = MOVE * q; if (s.place) L[s.place] = (L[s.place] || 0) + m + STATIONS[s.place][3] * q + MV; if (needs(s, p)) { if (person(s, p)) P += m; else H[STATIONS[s.place][1]] += m; } if (s.place) C += MV * 2 * s.after.length; }));
+    const k = p.dishes * PEAK[p.meals] / 60, n = (x, z) => x ? Math.max(1, Math.ceil(x * k + z * Math.sqrt(x * k))) : 0, st = {}, arms = {};
+    for (const s in STATIONS) st[s] = n(L[s] || 0, p.spare); const rate = p.dishes / 1.52 * PEAK[p.meals] / 60, load = rate * (LOAD + DOOR + 2 * p.range * AREAS.reduce((a, x) => a + x[1] * x[2], 0) / 18) / (1 + (p.stops - 1) * .45 * Math.min(1, rate / 2)), riders = Math.ceil(load + 1.2 * Math.sqrt(load)); for (const z in H) arms[z] = n(H[z], p.spare);
     return { stations: st, arms, people: Math.max(p.crew || 0, n(P, p.peopleSpare)), carts: n(C, p.spare), riders: riders };
   }
-  // Positions in metres: four zones side by side, each a grid with 2.2 m between stations.
-  function layout(K) {
-    const list = [], zones = {}; let x = 1.5; const total = Object.values(K.stations).reduce((a, b) => a + b, 0), rows = Math.max(4, Math.round(Math.sqrt(total * 1.0 / 1.9)));
-    for (const z in ZONES) { const mine = Object.keys(STATIONS).filter(s => STATIONS[s][1] === z).flatMap(s => Array.from({ length: K.stations[s] }, () => s)); const cols = Math.ceil(mine.length / rows); if (!cols) continue;
-      zones[z] = { x: x - 1.1, w: cols * 2.2 }; mine.forEach((s, i) => list.push({ i: list.length, s, z, x: x + Math.floor(i / rows) * 2.2, y: 1.5 + (i % rows) * 2.2 })); x += cols * 2.2 + 1.6; }
-    return { list, zones, w: x, h: rows * 2.2 + 1, area: Math.round(x * (rows * 2.2 + 1) * 1.7) }; // 70% more for cold and dry stores, overnight prep, waste, staff rooms and walls
+  // Positions in metres. Dense: stations stand back to back in double rows with an aisle between, and a cross aisle after every eight. Otherwise each stands alone, 2.2 m apart.
+  // side: which way the aisle is. cross: where carts can change aisle.
+  function layout(K, p) {
+    const dense = !p || p.dense, list = [], zones = {}, U = dense ? 1.4 : 2.2, B = 8, col = c => dense ? Math.floor(c / 2) * 4.4 + (c % 2) * 1.4 : c * 2.2, wide = c => dense ? Math.ceil(c / 2) * 4.4 - (c % 2) * 1.4 : c * 2.2;
+    let x = dense ? 2.3 : 1.5; const total = Object.values(K.stations).reduce((a, b) => a + b, 0), rows = Math.max(4, Math.round(Math.sqrt(total * (dense ? .75 : .526))));
+    const at = i => 2 + i * U + (dense ? Math.floor(i / B) * 1.6 : 0), cross = dense ? [.7] : null; if (dense) for (let i = B; i < rows + B; i += B) cross.push(i < rows ? at(i) - 1.5 : at(rows - 1) + 1.3);
+    for (const z in ZONES) { const mine = Object.keys(STATIONS).filter(s => STATIONS[s][1] === z).flatMap(s => Array.from({ length: K.stations[s] }, () => s)), cols = Math.ceil(mine.length / rows); if (!cols) continue;
+      zones[z] = { x: x - 1.1, w: wide(cols) }; mine.forEach((s, i) => { const c = Math.floor(i / rows); list.push({ i: list.length, s, z, x: x + col(c), y: at(i % rows), side: dense && c % 2 === 0 ? -1 : 1 }); }); x += wide(cols) + (dense ? 1.2 : 1.6); }
+    const h = at(rows - 1) + 1.9; return { list, zones, cross, w: x, h, floor: x * h };
   }
+  // Whole building: the cooking floor with walls and staff rooms, plus stores, cold rooms and overnight prep that grow with the dishes.
+  const building = (lay, p) => Math.round(!p.dense ? lay.floor * 1.7 : lay.floor * 1.4 + 150 + .3 * p.dishes);
   function Heap() { const h = []; let q = 0; const lt = (a, b) => a.t < b.t || a.t === b.t && a.q < b.q; return {
     get size() { return h.length; }, push(e) { e.q = q++; let i = h.push(e) - 1; while (i) { const p = (i - 1) >> 1; if (!lt(h[i], h[p])) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } },
     pop() { const top = h[0], x = h.pop(); if (h.length) { h[0] = x; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= h.length) break; if (c + 1 < h.length && lt(h[c + 1], h[c])) c++; if (!lt(h[c], h[i])) break; [h[c], h[i]] = [h[i], h[c]]; i = c; } } return top; } }; }
 
   function day(p, recipes, seed, K, wantLog) {
-    const r = rng(seed), heap = Heap(), lay = layout(K), rel = p.rel / 100, det = p.detect / 100, prog = recipes.map(x => compile(x, p));
+    const r = rng(seed), heap = Heap(), lay = layout(K, p), rel = p.rel / 100, det = p.detect / 100, pl = plan(p, recipes), progs = recipes.map(() => []), prog = (m, n) => progs[m][n] || (progs[m][n] = compile(recipes[m], p, n)), cum = []; pl.reduce((a, x, i) => cum[i] = a + x.share, 0);
+    const choose = u => { let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < u) lo = m + 1; else hi = m; } return lo; };
     const free = {}; for (const s in STATIONS) free[s] = []; lay.list.forEach(s => free[s.s].push(s));
     const arms = { ...K.arms }, orders = [], log = [], trips = [], rides = [], ready = [], jobs = [], shelf = [], waits = {}; let people = K.people, carts = K.carts, riders = K.riders, now = 0;
     const sum = { restart: 0, redo: 0, spill: 0, busy: {}, metres: 0, held: 0, kinds: {} }, wait = (k, m) => waits[k] = (waits[k] || 0) + m;
     const occupy = (k, d) => { const a = Math.max(0, Math.min(now + d, 1200) - Math.max(now, 1110)); sum.busy[k] = (sum.busy[k] || 0) + a; };
     for (let n = 0, i = 0; n < p.dishes; i++) {
       const u = r(), k = Math.min(p.dishes - n, u < .6 ? 1 : u < .88 ? 2 : 3), want = wanted(r, p.meals), az = r(), o = { i,  dishes: [], out: null, door: null };
-      for (let j = 0; j < k; j++) { const m = Math.floor(r() * recipes.length); o.dishes.push({ o, m, done: null, lost: false, wrong: false, held: false, restarts: 0 }); }
+      for (let j = 0; j < k; j++) { const m = choose(r()); o.dishes.push({ o, m, done: null, lost: false, wrong: false, held: false, restarts: 0 }); }
       // Soonest honest time: the slowest dish cooked as written, plus a buffer. "As soon as possible" customers get that; others booked ahead.
-      const need = Math.max(...o.dishes.map(d => prog[d.m].length0)) + p.buffer, night = o.dishes.some(d => recipes[d.m].night), asap = !night && r() * 100 < p.asap;
-      o.need = need; o.asap = asap; o.placed = asap ? Math.max(OPEN[p.meals] - 180, want - need) : night ? -600 : Math.max(-600, want - need - 60 - r() * 600); o.ready = Math.max(want, asap ? o.placed + need : 0); let q = 0, c = 0; while (q < AREAS.length - 1 && (c += AREAS[q][1]) < az) q++; o.area = q; const mid = AREAS[q][2] * p.range / 18 * rush(o.ready); o.promise = o.ready + LOAD + DOOR + mid * 1.15; o.go = asap ? 0 : o.ready + mid * .15 - 6; /* booked orders leave so that the usual ride lands about six minutes before the promise; hungry ones leave once packed */ o.trip = Math.max(5, mid * Math.exp(.25 * normal(r))); /* promised from the usual ride plus 15%; the real ride depends on traffic */
-      n += k; orders.push(o); o.dishes.forEach(d => { d.i = sum.n = (sum.n || 0) + 1; heap.push({ t: Math.max(START[p.meals], o.placed, o.ready - need), k: 'begin', d }); });
-    }
+      const need = Math.max(...o.dishes.map(d => prog(d.m, pl[d.m].cap).length0)) + p.buffer, night = o.dishes.some(d => recipes[d.m].night), asap = !night && r() * 100 < p.asap;
+      o.need = need; o.asap = asap; o.placed = asap ? Math.max(OPEN[p.meals] - 180, want - need) : night ? -600 : Math.max(-600, want - need - 60 - r() * 600); o.ready = Math.max(want, asap ? o.placed + need : 0); if (p.pool > 1) { const f = o.dishes[0].m * 7 % SLOT; o.ready = Math.ceil((o.ready - f) / SLOT) * SLOT + f; } /* shared pots need shared ready times: each recipe has its own quarter-hour slots */ let q = 0, c = 0; while (q < AREAS.length - 1 && (c += AREAS[q][1]) < az) q++; o.area = q; const mid = AREAS[q][2] * p.range / 18 * rush(o.ready); o.promise = o.ready + LOAD + DOOR + mid * 1.15; o.go = asap ? 0 : o.ready + mid * .15 - 6; /* booked orders leave so that the usual ride lands about six minutes before the promise; hungry ones leave once packed */ o.trip = Math.max(5, mid * Math.exp(.25 * normal(r))); /* promised from the usual ride plus 15%; the real ride depends on traffic */
+      n += k; orders.push(o); o.dishes.forEach(d => { d.i = sum.n = (sum.n || 0) + 1; }); }
+    // Pots: one dish leads, others of the same recipe and slot that were ordered before cooking starts join it.
+    const open = {}; orders.forEach(o => o.dishes.forEach(d => { const lag = prog(d.m, pl[d.m].cap).length0 + p.buffer, start = Math.max(START[p.meals], o.placed, o.ready - lag), key = d.m + '/' + o.ready, l = open[key]; d.pot = [d];
+      if (l && l.pot.length < pl[d.m].cap && o.placed <= Math.max(START[p.meals], o.ready - lag)) { l.pot.push(d); d.lead = l; } else { open[key] = d; d.start = start; } }));
+    orders.forEach(o => o.dishes.forEach(d => { if (!d.lead) heap.push({ t: d.start, k: 'begin', d }); }));
     lay.list.forEach(s => { let t = -Math.log(1 - r()) * 9000; while (t < 1440) { heap.push({ t, k: 'down', s }); t += 40 - Math.log(1 - r()) * 9000; } });
-    function begin(d) { d.gen = (d.gen || 0) + 1; d.st = prog[d.m].map(s => ({ s, d, gen: d.gen, state: 0, tries: 0, at: null, end: 0 })); d.live = 0; d.scrap = false; mark(d); }
+    function begin(d) { d.gen = (d.gen || 0) + 1; d.st = prog(d.m, d.pot.length).map(s => ({ s, d, gen: d.gen, state: 0, tries: 0, at: null, end: 0 })); d.live = 0; d.scrap = false; mark(d); }
     function mark(d) { d.st.forEach(x => { if (x.state === 0 && x.s.after.every(a => d.st[a].state === 4)) { x.state = 1; x.ready = now; x.latest = d.o.ready - x.s.tail; const go = x.s.op === 'pick' ? now : x.latest - p.buffer; if (go > now + .01) heap.push({ t: go, k: 'wake', x, gen: d.gen }); else { x.from = now; enlist(x); } } }); }
     const enlist = x => { x.key = Math.min(x.latest, x.s.after.length ? Math.min(...x.s.after.map(a => x.d.st[a].end + x.d.st[a].s.hold - 30)) : 1e9); ready.push(x); };
     const dist = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
@@ -215,9 +233,9 @@
       x.L = { op: s.op, f: 0, d: d.i, g: d.gen, n: d.st.indexOf(x), m: d.m, l: s.label, s: x.at ? x.at.i : -1, who: x.who, z: s.place ? STATIONS[s.place][1] : null, t0: now, t1: now + m }; if (wantLog) log.push(x.L); heap.push({ t: now + m, k: 'end', x });
     }
     const giveBack = (x, keep) => { if (x.at && x.held !== 'gone') { x.held = 'gone'; const c = x.at; if (keep) free[c.s].push(c); else heap.push({ t: now + STATIONS[c.s][3], k: 'clean', c }); } };
-    function scrap(d, spilled) { if (d.scrap) return; d.scrap = true; if (spilled) sum.spill++; sum.restart++; d.restarts++; }
+    function scrap(d, spilled) { if (d.scrap) return; d.scrap = true; if (spilled) sum.spill++; sum.restart += d.pot.length; d.restarts++; }
     function settle(d) { // everything running for a spoiled dish has stopped: start again, or give up after three tries
-      d.live = 0; if (d.restarts > 2) { d.lost = true; ship(d.o); } else { d.wrong = false; d.held = false; begin(d); } }
+      d.live = 0; if (d.restarts > 2) d.pot.forEach(q => { q.lost = true; ship(q.o); }); else { d.wrong = false; d.held = false; begin(d); } }
     function ship(o) { if (o.dishes.every(d => d.done !== null || d.lost)) { if (o.dishes.every(d => d.lost)) return; o.packed = now; shelf.push(o); if (o.go > now) heap.push({ t: o.go, k: 'tick' }); } }
     function end(x) {
       const s = x.s, d = x.d; if (x.who === 'person') people++; else if (x.who === 'arm') arms[STATIONS[s.place][1]]++;
@@ -225,7 +243,7 @@
       if (s.op === 'taste' && d.wrong && !d.scrap && r() * 100 < p.taste) { x.L.f = 2; scrap(d); }
       if (!d.scrap && s.op !== 'scrub' && s.op !== 'taste' && r() > Math.pow(ok, moves(s))) { if (r() < det) { if (s.kind !== 'wait' && s.op !== 'pick' && s.op !== 'pack' && r() < .25) { x.L.f = 2; scrap(d); } else { x.L.f = 1; sum.redo++; if (++x.tries > 2 && K.people) x.force = true; x.state = 2; x.arrived = now; if (s.place) hands.push(x); else { d.live--; perform(x); } return; } } else { x.L.f = 3; d.wrong = true; } }
       d.live--; x.state = 4; x.end = now; if (d.scrap) { giveBack(x); if (!d.live) settle(d); return; }
-      if (s.op === 'pack') { giveBack(x, true); d.done = now; ship(d.o); return; } if (s.op === 'scrub') { giveBack(x, true); return; }
+      if (s.op === 'pack') { giveBack(x, true); d.pot.forEach(q => { q.done = now; q.wrong = d.wrong; q.held = d.held; q.restarts = d.restarts; ship(q.o); }); return; } if (s.op === 'scrub') { giveBack(x, true); return; }
       mark(d);
       const stay = x.at && s.next.map(n => d.st[n]).find(y => y.state === 1 && y.s.place === s.place && y.from === now); // next step in the same pot on the same station
       if (stay) { ready.splice(ready.indexOf(stay), 1); x.held = 'gone'; stay.at = x.at; stay.state = 2; d.live++; stay.need = 0; stay.s.after.forEach(a => { const y = d.st[a]; if (y !== x && y.at && y.at !== x.at) { stay.need++; jobs.push({ x: stay, a: y.at, b: x.at, t: now, gen: d.gen }); } }); stay.arrived = now; if (!stay.need) hands.push(stay); }
@@ -239,7 +257,7 @@
         hands.sort((a, b) => a.key - b.key); for (let i = 0; i < hands.length; i++) { const x = hands[i]; if (x.d.scrap) { hands.splice(i--, 1); drop(x); again = true; continue; } const s = x.s; if (needs(s, p) && (x.force || person(s, p) ? !people : !arms[STATIONS[s.place][1]])) continue; hands.splice(i--, 1); perform(x); }
       }
       shelf.sort((a, b) => a.promise - b.promise); for (let i = 0; i < shelf.length && riders; i++) { const o = shelf[i]; if (now < o.go - .01) continue; shelf.splice(i, 1); const go = [o]; let n = o.dishes.length;
-        if (p.batch) for (let j = i; j < shelf.length && go.length < 2; j++) { const b = shelf[j]; if (b.area === o.area && n + b.dishes.length <= 5 && now >= b.go - 4 && now + LOAD + o.trip + 2 * DOOR + HOP <= b.promise + 5) { go.push(b); n += b.dishes.length; shelf.splice(j--, 1); } }
+        for (let j = i, t = now + LOAD + o.trip + DOOR; j < shelf.length && go.length < p.stops; j++) { const b = shelf[j]; if (b.area === o.area && n + b.dishes.length <= 5 && now >= b.go - 4 && t + HOP + DOOR <= b.promise + 5) { t += HOP + DOOR; go.push(b); n += b.dishes.length; shelf.splice(j--, 1); } }
         i--; riders--; let at = now + LOAD + o.trip; go.forEach((b, k) => { b.out = now; at += k ? HOP : 0; at += DOOR; heap.push({ t: at, k: 'door', o: b }); }); const T = at + o.trip - now; rides.push({ t0: now, t1: now + T, orders: go }); occupy('riders', T); heap.push({ t: now + T, k: 'rider' }); }
     }
     while (heap.size) { const e = heap.pop(); if (e.t > 1740) break; now = e.t;
@@ -257,7 +275,7 @@
   const waste = (p, menu, n) => p.waste !== undefined ? p.waste : Math.min(60, 3 + (p.packs === 'small' ? 4.7 * (menu / 500) ** .5 * (500 / n) ** .85 : 11 * (menu / 500) ** .6 * (500 / n) ** 1.15));
   function cost(p, K, area, n, restarts, x) {
     const c = capital(p, K, area), y = 1 / YEAR / n, m = 12 * y;
-    return { Ingredients: p.food * (1 + waste(p, x.menu, n) / 100) * (n + restarts) / n, 'Kitchen staff': x.staff * p.wage / HOURS / n, 'Managers, buyers, technicians': (p.team + p.stock) * 1000 * m, 'Robot arms': c['Robot arms'] * .35 * y, 'Robot teaching': c['Robot teaching'] / p.teachYears * y, Stations: c.Stations * .35 * y, Carts: c.Carts * .35 * y, 'Fit-out and opening': (c['Fit-out'] + c['Power, permits, opening']) * .2 * y,
+    const bulk = Math.max(.75, (1 - p.bulk / 100) ** Math.max(0, Math.log2(n / 500))); return { Ingredients: bulk * p.food * (1 + waste(p, x.menu, n) / 100) * (n + restarts) / n, 'Kitchen staff': x.staff * p.wage / HOURS / n, 'Managers, buyers, technicians': (p.team + p.stock) * 1000 * m, 'Robot arms': c['Robot arms'] * .35 * y, 'Robot teaching': c['Robot teaching'] / p.teachYears * y, Stations: c.Stations * .35 * y, Carts: c.Carts * .35 * y, 'Fit-out and opening': (c['Fit-out'] + c['Power, permits, opening']) * .2 * y,
       Rent: area * FT * p.rent * y, 'Overnight prep': x.night * p.nightMin / 60 * p.wage / HOURS, 'Electricity and water': (x.kwh + p.kwhDish * n + p.kwhM2 * area) * p.power * 1.1 / n, 'Licences, insurance, other': p.fixed * 1000 * m, Packaging: p.box, Riders: x.ride * p.rider / HOURS / n };
   }
   // Menu price that covers cost, fees, marketing and profit. VAT of 5% is added on top.
@@ -269,14 +287,14 @@
         o.dishes.forEach(d => { a.n++; if (d.lost || d.done === null) a.lost++; if (d.wrong) a.wrong++; if (d.held) a.held++; if (d.wrong || d.held) g = false; }); if (g) a.good++; if (o.door !== null) o.dishes.forEach(d => { if (d.done !== null) { const g = o.door - d.done; a.fresh.push(g); if (g > (LIFE[recipes[d.m].family] || 45)) a.stale++; } }); o.dishes.forEach(d => { if (recipes[d.m].night) a.night++; }); }); a.byDay.push([n, (a.onTime - was) / x.orders.length]);
       for (const k in x.waits) a.waits[k] = (a.waits[k] || 0) + x.waits[k]; for (const k in x.sum.busy) a.busy[k] = (a.busy[k] || 0) + x.sum.busy[k]; for (const k in x.sum.kinds) a.kinds[k] = (a.kinds[k] || 0) + x.sum.kinds[k]; a.restart += x.sum.restart; a.redo += x.sum.redo; a.spill += x.sum.spill; a.metres += x.sum.metres; }
     const cap = { ...K.stations, people: K.people, carts: K.carts, riders: K.riders, arms: Object.values(K.arms).reduce((x, y) => x + y, 0) }; for (const k in a.busy) a.busy[k] /= days * 90 * cap[k];
-    a.area = a.first.lay.area; a.asap.sort((x, y) => x - y); a.fresh.sort((x, y) => x - y); a.cost = cost(p, K, a.area, p.dishes, a.restart / a.n * p.dishes, { menu: recipes.length, night: a.night / a.n, kwh: a.kwh, staff: a.staff, ride: a.ride }); a.total = Object.values(a.cost).reduce((x, y) => x + y, 0); a.capital = capital(p, K, a.area); a.fail = 1 - a.onTime / a.orders + a.wrong / a.n; a.price = price(p, a.total, undefined, a.fail); return a;
+    a.area = building(a.first.lay, p); a.pots = a.first.orders.reduce((s, o) => s + o.dishes.length, 0) / a.first.orders.reduce((s, o) => s + o.dishes.filter(d => !d.lead).length, 0); a.asap.sort((x, y) => x - y); a.fresh.sort((x, y) => x - y); a.cost = cost(p, K, a.area, p.dishes, a.restart / a.n * p.dishes, { menu: recipes.length, night: a.night / a.n, kwh: a.kwh, staff: a.staff, ride: a.ride }); a.total = Object.values(a.cost).reduce((x, y) => x + y, 0); a.capital = capital(p, K, a.area); a.fail = 1 - a.onTime / a.orders + a.wrong / a.n; a.price = price(p, a.total, undefined, a.fail); return a;
   }
-  // Most dishes a day a fixed kitchen K can make with at least `goal` of orders on time. At least four days and 2,500 dishes per test, because single days are noisy.
-  // A generator, so that a page can stay responsive: it yields after each simulated day and returns the answer to the nearest 10.
+  // Most dishes a day a fixed kitchen K can make with at least `goal` of orders on time. At least 2,500 dishes and two to four days per test, because single days are noisy.
+  // A generator, so that a page can stay responsive: it yields after each simulated day and returns the answer to within about 2.5%.
   function* capacitySteps(p, recipes, K, goal) {
-    function* ok(n) { let on = 0, all = 0; const days = Math.max(4, Math.ceil(2500 / n)); for (let d = 0; d < days; d++) { const a = run({ ...p, dishes: n, swing: 0 }, recipes, 1, K, 11 + d * 977); on += a.onTime; all += a.orders; yield n; } return on / all >= goal; }
-    const top = 3 * Math.max(p.dishes, 100); let lo = 0, hi = 0; for (let n = Math.max(1, Math.round(p.dishes / 10)); ;) { if (yield* ok(n * 10)) { lo = n; if (hi || n * 10 >= top) break; n = Math.ceil(n * 1.3); } else { hi = n; if (lo || n === 1) break; n = Math.max(1, Math.floor(n * .65)); } }
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (yield* ok(m * 10)) lo = m; else hi = m; } return lo * 10; }
+    function* ok(n) { let on = 0, all = 0; const days = Math.max(n > 1400 ? 2 : 4, Math.ceil(2500 / n)); for (let d = 0; d < days; d++) { const a = run({ ...p, dishes: n, swing: 0 }, recipes, 1, K, 11 + d * 977); on += a.onTime; all += a.orders; yield n; } return on / all >= goal; }
+    const top = 3.5 * Math.max(p.dishes, 100); let lo = 0, hi = 0; for (let n = Math.max(1, Math.round(p.dishes * .18 / PEAK[p.meals] / 10)); ;) { if (yield* ok(n * 10)) { lo = n; if (hi || n * 10 >= top) break; n = Math.ceil(n * 1.15); } else { hi = n; if (lo || n === 1) break; n = Math.max(1, Math.floor(n * .85)); } }
+    while (hi - lo > Math.max(1, lo / 40)) { const m = (lo + hi) >> 1; if (yield* ok(m * 10)) lo = m; else hi = m; } return lo * 10; }
   const capacity = (p, recipes, K, goal) => { const g = capacitySteps(p, recipes, K, goal); for (;;) { const x = g.next(); if (x.done) return x.value; } };
-  root.Factory = { STATIONS, ZONES, OPS, FAM, DEFAULTS, ROBOTS, PEOPLE, AREAS, LIFE, waste, rush, DUBAI, KW, HOURS, SHIFT, capacity, capacitySteps, price, menu, load, compile, size, layout, day, run, person, needs, EARLY, LATE };
+  root.Factory = { STATIONS, ZONES, OPS, FAM, DEFAULTS, ROBOTS, PEOPLE, AREAS, LIFE, waste, rush, DUBAI, KW, HOURS, SHIFT, capacity, capacitySteps, plan, building, price, menu, load, compile, size, layout, day, run, person, needs, EARLY, LATE };
 })(typeof window === 'undefined' ? globalThis : window);
