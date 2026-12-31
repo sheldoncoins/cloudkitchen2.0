@@ -1,6 +1,8 @@
 # Cost inputs: Al Quoz, Dubai, in AED
 
-Gathered December 2026. Set in `DUBAI` in `factory.js`. The dirham is pegged at 3.6725 to the US dollar.
+Gathered December 2026. **Updated after review:** rent 105 (kitchen-ready units near 100 to 110), fit-out 800, rider 5,500, ingredients 40, paid hours 174 a month, plus opening costs of AED 6.5 million. The reasons are in `ASSUMPTIONS.md`; where the tables below differ, those newer values apply.
+
+Set in `DUBAI` in `factory.js`. The dirham is pegged at 3.6725 to the US dollar.
 
 ## Based on published figures
 

@@ -2,17 +2,17 @@
 
 There are two models here:
 
-- **Programmable kitchen** (`kitchen.html`, `factory.js`): the current direction. 500+ recipe programs on shared stations with real positions, live online orders, carts, packing by people, and riders. The kitchen sizes itself for the load.
+- **Programmable kitchen** (`kitchen.html`, `factory.js`): the current direction. 500+ recipe programs on shared stations with real positions, live online orders, carts, packing by people, and riders. The kitchen sizes itself for the load. `view3d.js` draws the simulated day in 3D with three.js, with a flat map as fallback.
 - **Cell kitchen** (`index.html`, `engine.js`): the first model. 12 recipes, each cooked inside one self-contained cell. Described below.
 
 ## Programmable kitchen
 - **Recipe program:** see `recipes/yellow-dal.json`. It gives exact ingredients in grams, temperature, movement, the sensed sign that ends each step, the shortest and longest time, and how long the result may wait. `Factory.load` refuses anything a machine would have to guess.
-- **Skills:** every recipe is built from the 35 skills in `OPS`. A new recipe is a new program, not a new machine.
+- **Skills:** every recipe is built from the 37 skills in `OPS`. A new recipe is a new program, not a new machine.
 - **Promise time:** a dish is promised no sooner than it can honestly be cooked as written. Recipes with overnight steps must be ordered the day before.
 - **Test menu:** `Factory.menu(n)` makes up n recipes from 22 dish patterns. They test load and variety. They are not food.
 - **Checks:** `node factory.test.js` verifies that nothing is double-booked, no step is skipped or out of order, and no dish is lost track of.
-- **Money:** in AED, for Al Quoz, Dubai. Every figure, its source and how far to trust it is in `COSTS.md`.
-- **Left out:** ingredient stock across hundreds of items, overnight prep work, corporate tax, pre-opening costs and robot development. Speeds and error rates are assumptions.
+- **Money:** in AED, for Al Quoz, Dubai. Sources are in `COSTS.md`. Assumptions, expert corrections and results are in `ASSUMPTIONS.md`.
+- **Left out:** see `ASSUMPTIONS.md`.
 
 # Cell kitchen
 
