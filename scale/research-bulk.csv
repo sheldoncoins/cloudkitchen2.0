@@ -1,0 +1,51 @@
+topic,item,value,unit,place,year,source_url,quality
+1 prices,"Blue-collar catering offer, 3 meals",13,AED/person/day,"RAK (RAKEZ), UAE",undated,https://vas.rakez.com/service/blue-collar-catering/,"snippet; page returned 404 when fetched, may be withdrawn"
+1 prices,"Labour camp catering, illustrative tender example",420,AED/person/month,UAE,undated,https://archdesk.com/glossary/labour-accommodation,"snippet; illustrative, not a market price"
+1 prices,"Labour catering, 3 meals",7.5-9,AED/person/day,UAE,"old, undated",https://thenational-the-national-prod.cdn.arcpublishing.com/uae/dishing-up-food-for-the-masses-is-no-mean-feat-1.591530,"snippet; URL inferred from result list, not confirmed; outdated"
+1 prices,"Cheapest rider eateries, meals from",4,AED/meal,Dubai,2023,https://www.khaleejtimes.com/lifestyle/dubais-hidden-gems-delivery-riders-reveal-pocket-friendly-eating-joints,snippet; headline
+1 prices,Biryani and curry plates,15-25,AED/plate,"Karama, Dubai",2026,https://thebettervacation.com/dubai/cheap-eats-in-dubai/,snippet; single blog
+1 prices,Fresh roti at Ravi Restaurant,2,AED/piece,Dubai,2025,https://tbreak.com/10-best-cheap-restaurants-in-dubai-for-budget-friendly-dining-2025-guide/,snippet
+1 prices,Meals On Me lunch-or-dinner monthly plan incl VAT,587,AED/month (meal count not seen),Dubai,undated,https://hellomealsonme.com/our-plans,snippet
+1 prices,"TheMeal, 2 meals a day",999,AED/month (days not seen),UAE,undated,https://uaecalc.pages.dev/meal-plans/budget,snippet
+1 prices,funch flat-price lunch,19,AED/meal,Dubai/UAE,2025-2026,https://www.absolutegeeks.com/tech-news/uaes-first-ai-native-lunch-subscription-targets-routine-not-impulse/,snippet
+1 prices,"Uber Eats office meals for one, from",35,AED/meal,UAE,undated,https://www.uber.com/ae/en/newsroom/officeeats,snippet; likely old
+2 kitchens,Emirates Flight Catering output,220000,meals/day,Dubai,2023,https://www.emiratesflightcatering.com/media/1497/ekfc-fact-sheet-mar-23.pdf,snippet; company fact sheet; airline meals
+2 kitchens,"Emirates Flight Catering staff (all activities), at least",10000,employees,Dubai,2023,https://www.emiratesflightcatering.com/media/1497/ekfc-fact-sheet-mar-23.pdf,snippet; company fact sheet
+2 kitchens,Emirates Flight Catering site,174000,m2,Dubai,undated,https://www.myjoyonline.com/emirates-flight-catering-inside-the-worlds-largest-in-flight-catering-facility/,"snippet; URL inferred from result list, not confirmed"
+2 kitchens,Emirates Flight Catering original facility,55000,m2,Dubai,2007,,snippet; source page not identified
+2 kitchens,Kitopi output,3000-4000,meals/day (scope unclear),GCC,undated,https://fastcompanyme.com/?p=5109,snippet; do not use as one central kitchen
+2 kitchens,"Kitopi network, about",200,kitchens,5 countries,2023,https://www.zawya.com/en/press-release/companies-news/kitopi-chooses-facilio-to-unlock-operational-visibility-across-200-kitchens-in-5-countries-em530059,snippet
+2 kitchens,"Akshaya Patra centralised kitchen, up to",100000,meals/day,India,undated,https://mail.akshayapatra.org/centralised-kitchens,"snippet; URL inferred from result list, not confirmed"
+2 kitchens,Akshaya Patra Panvel kitchen,20000,meals/day,India,undated,https://theprint.in/ani-press-releases/akshaya-patra-inaugurates-its-new-kitchen-in-panvel-maharashtra/1910911,snippet
+2 kitchens,Akshaya Patra typical kitchen staff,150-300,employees,India,"old, undated",,snippet; source page not identified
+2 kitchens,Akshaya Patra meal cost,11.42,INR/meal,India,FY2017-18,,"snippet; source page not identified; simple subsidised-programme school lunch, not comparable to Dubai"
+3 machines,"Akshaya Patra roti machines, up to",60000,rotis/hour,India,undated,https://blog.akshayapatra.org/state-of-the-art-kitchens/,"snippet; URL inferred from result list, not confirmed; other pages say 40000-50000"
+3 machines,"Small automatic chapati machine, 1000/h",140000-210000,INR,India,undated,https://m.indiamart.com/proddetail/automatic-roti-making-machine-21207645048.html,snippet; vendor listing; URL is one example
+3 machines,"Conveyor chapati machine, 1500/h",1250000,INR,India,undated,,snippet; vendor listing; listing page not identified
+3 machines,"Tortilla/flatbread line, up to",10000,pieces/hour,Turkey,undated,https://www.makinaturkiye.com/en/10000-adet-saat-tortilla-hatti-v-13630,snippet; vendor listing; no price
+3 machines,500 L automatic cooking mixer,5000-5500,USD FOB/reference,China,undated,https://www.alibaba.com/product-introduction/500L-Automatic-Food-Eggs-Cooking-Mixer_1600238738178.html,"snippet; vendor listing; excludes freight, install, certification"
+3 machines,300 L planetary stirring pot,4249,USD,China,undated,https://www.zonesuntech.com/products/commercial-300l-food-heating-mixer-304-stainless-steel-planetary-stirring-cooking-pot,snippet; vendor listing
+3 machines,"Continuous rice cooker, 150-500 kg/h",5000-15000,USD,China,undated,,"snippet; vendor listing; generic range, page not identified, weak"
+3 machines,"Continuous rice cooker, 1-3 t/h",15000-50000,USD,China,undated,,"snippet; vendor listing; generic range, page not identified, weak"
+3 machines,Steamed rice line,600,kg/hour,China,undated,https://yanchengjt.en.made-in-china.com/product/ltqUZwcFwYVO/China-Single-Layer-Steamed-Rice-Production-Line-Commercial-Single-Layer-Steam-Rice-Production-Line.html,snippet; vendor listing; no price
+3 machines,Hyphen makeline,120-180,bowls/hour,US,2023,https://www.entrepreneur.com/business-news/chipotles-robots-can-make-almost-200-burrito-bowls-an-hour/463090,snippet; maker claim; no price
+3 machines,Manual bowl assembly,20-30,bowls/person/hour,US,2023,https://www.entrepreneur.com/business-news/chipotles-robots-can-make-almost-200-burrito-bowls-an-hour/463090,"snippet; URL inferred from result list, not confirmed; maker claim"
+3 machines,Tray sealer Frimaq TSA-626,400-800,trays/hour,US,undated,https://www.equipt.com/listings/291313-frimaq-model-tsa-626-automatic-tray-sealing-machine-tray-sealers-in-california,snippet; vendor listing; no price
+3 machines,Used Speedy Over automatic tray sealer,29500,USD,US,undated,https://surplusrecord.com/listing/federal-pacific-speedy-over-automatic-tray-sealer-machine-14-96-x-10-2-x-5-31-sealing-area-quick-mold-change-vacuum-pump-mitsubishi-plc-controller-820190/,snippet; vendor listing; used; throughput not seen
+3 machines,Hobart FTP flight dishwasher,7200,plates/hour,UK,undated,https://www.thecaterer.com/products--equipment/ftp-flight-warewashers-from-hobart,snippet; no price
+3 machines,Blakeslee QX-PRO-536 flight dishwasher,9750-15300,plates/hour,North America,undated,https://www.restaurantsupply.com/products/blakeslee-qx-pro-536-d-28-inch-flight-type-dishwasher-with-pre-wash-and-rinse,snippet; vendor listing; no usable price
+4 delivery,"1-ton chiller van, low quote",2500-4000,AED/month,Dubai,undated,https://dev.to/abid_transport_1790b24d96/refrigerator-van-rental-in-dubai-6ba,"snippet; URL inferred from result list, not confirmed; marketing post; inclusions unknown"
+4 delivery,"Chiller van, mixed sizes",6000-15000,AED/month,Dubai,undated,https://www.swattransport.ae/chiller-van-for-rent/,"snippet; URL inferred from result list, not confirmed; marketing page"
+4 delivery,Refrigerated van,9500-15000,AED/month,Dubai,undated,,snippet; source page not identified
+4 delivery,Driver add-on,100-200,AED/day,Dubai,undated,,"snippet; two marketing pages, not identified"
+4 delivery,Bike rider pay in job guides,7.5-9.5,AED/order,UAE,2026,https://abroadmate.me/guides/dubai-delivery-rider-jobs-pakistan,"snippet; URL inferred from result list, not confirmed; rider pay, not full cost to restaurant"
+4 delivery,Talabat rider base pay (extra AED 1 per 5 km),7.5,AED/order,UAE,2022,https://www.thenationalnews.com/uae/2022/07/24/talabat-to-raise-pay-for-delivery-riders-in-uae,"snippet; pay, not full cost"
+4 delivery,Deliveroo proposed rider pay (paused),8.75,AED/order,UAE,2022,https://www.agbi.com/article/deliveroo-backs-off-plan-to-cut-pay-of-uae-delivery-riders-after-strike/,"snippet; year from background knowledge; pay, not full cost"
+4 delivery,Lunch:on minimum sign-ups per office/building,30-50,people,Dubai,"old, undated",https://www.khaleejtimes.com/business/disrupting-corporate-food-delivery?amp=1,"snippet; URL inferred from result list, not confirmed; sources differ; current status unknown"
+4 delivery,Tazizi on-site office fridges,exists,n/a,Dubai,undated,https://www.arageek.com/en/dubais-tazizi-unveils-smart-fridge-solution-to-revolutionise-office-lunches,snippet; no cost data
+5 food safety,Hot holding minimum,60,C,Dubai,undated,https://open-exam-prep.com/cheat-sheet/ae-dm-pic-food-safety,snippet; third-party; official code not opened
+5 food safety,"Cooling stage 1, 60C to 20C, within",2,hours,Unilever poster said to be supported by Dubai Municipality,undated,https://www.unileverfoodsolutions.com.ph/dam/global-ufs/mcos/sa/themes/safety---corona-virus/08_Hazard%20spots%20poster.pdf,snippet
+5 food safety,"Cooling stage 2, 20C to 5C, within a further",4,hours,Unilever poster said to be supported by Dubai Municipality,undated,https://www.unileverfoodsolutions.com.ph/dam/global-ufs/mcos/sa/themes/safety---corona-virus/08_Hazard%20spots%20poster.pdf,snippet
+5 food safety,"Cooked, cooled, chilled food shelf life",3,days,Dubai Healthcare City policy,undated,https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf,"snippet; zone policy, not citywide code"
+5 food safety,Eating window after preparation,2,hours,Dubai Healthcare City policy,undated,https://dhcc.ae/gallery/DHCR%20HSE%20Food%20Safety%20Policy.pdf,snippet; zone policy
+5 food safety,Cook-chill maximum shelf life,5,days,Ireland,undated,https://fsai.ie/getmedia/9b4fa041-bc3a-48ab-9b67-aeac59a9d2ad/guidance_note_15_rev2.pdf?ext=.pdf,snippet; not Dubai

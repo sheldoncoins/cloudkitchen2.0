@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>255 dishes at scale</title>
+<meta name="claude:search" content="A simulated big-batch cloud kitchen in Dubai that makes the 255 most widely eaten dishes, from biryani and dosa to shawarma, adobo, pizza and burgers, at the lowest price we can find. Watch kettles, rice cookers, bread lines and robot arms in 3D, follow one portion from ingredients to the door, see AED cost and price of every dish, and change meals a day, delivery and robots. Beetroot and turmeric colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a12);--ink:light-dark(#2b0b18,#f8e9ee);--soft:light-dark(#6f4a57,#cfaab7);--line:light-dark(#e6d3da,#4a2434);--field:light-dark(#faf3f5,#2a121d);--bar:light-dark(#a32a59,#d9628f);--beet:#6d1237;--deep:#4d0b26;--pale:#f7dbe4;--sun:#ffc52e;--rose:#e07fa2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}small,.s{font-size:14px;color:var(--soft)}
+.band{padding:clamp(24px,3.4vw,48px) max(16px,calc((100vw - 1240px)/2))}
+.top{background:var(--beet);color:#fff;--soft:var(--pale);--line:#9a3f63;--field:var(--deep);--ink:#fff;color-scheme:dark}
+.split{display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr)}
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.head>div:first-child{flex:1 1 420px}.head p{margin-top:8px;color:var(--pale)}
+.figs{display:flex;gap:28px}.figs b{display:block;font:700 34px/1 Gabarito,sans-serif}.figs span{font-size:14px;color:var(--pale)}
+#floor{display:block;width:100%;background:var(--deep);border-radius:10px;cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:14px}.tools i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;border:1.5px solid #c98aa2}
+.day{position:relative;height:84px;border-bottom:1px solid #c98aa2;margin-top:8px}
+.day div{position:absolute;bottom:0;width:calc(2.94% - 2px);display:flex;flex-direction:column;gap:2px}.day div i{display:block;background:var(--rose)}.day div i:first-child{border-radius:4px 4px 0 0}.day div i.m{background:var(--sun)}
+.day input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;appearance:none;cursor:ew-resize}
+.day input::-webkit-slider-runnable-track{height:84px}.day input::-webkit-slider-thumb{appearance:none;width:4px;height:84px;background:#fff;border-radius:2px}
+.day input::-moz-range-track{height:84px}.day input::-moz-range-thumb{width:4px;height:84px;background:#fff;border:0;border-radius:2px}
+.hrs{position:relative;height:22px;font-size:13px;color:var(--pale)}.hrs span{position:absolute;transform:translateX(-50%)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.clock{font:700 28px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;width:78px}
+button,select,input[type=text],input[type=number]{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:8px 12px;width:100%}
+button{width:auto;font-weight:600;cursor:pointer;padding:8px 16px}button:hover{border-color:currentColor}button.go{background:var(--sun);color:#2b0b18;border-color:var(--sun)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.top button[aria-pressed=true]{color:var(--beet)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.set label{display:grid;grid-template-columns:1fr auto;font-size:15px;column-gap:10px;align-items:center;margin-bottom:4px}.set output{font-weight:600;font-variant-numeric:tabular-nums}
+.set input[type=range]{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--sun)}.set select{grid-column:1/-1;margin:4px 0 10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+.cell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}.cell canvas{width:200px;height:190px}.cell ul{margin:8px 0 0;padding:0;list-style:none}.cell li{margin-bottom:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.bars{margin:14px 0 0;display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.alt{background:var(--field)}.alt button:not(.go),.alt input[type],.alt select{background:var(--bg)}
+.kept{display:grid;gap:18px;margin-top:20px}.kept>div{display:grid;gap:4px 24px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:14px}
+.kept .bars{margin:0}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.menu input{width:18px;height:18px;accent-color:var(--bar)}.menu button{min-height:32px;padding:2px 8px;font-size:14px}
+.step{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0;border-top:1px solid var(--line)}.step .wide{grid-column:1/-1}.step label,.nm label{font-size:14px;color:var(--soft)}
+.nm{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0;max-width:640px}
+#msg{font-weight:600;min-height:24px;margin-top:12px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.kept>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:center}.step{grid-template-columns:3fr 90px 1.7fr 1.1fr 1.5fr 1.7fr auto;align-items:end}.step .wide{grid-column:auto}}
+@media(min-width:1000px){.play{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:480px){.cell{grid-template-columns:minmax(0,1fr)}.bars>div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em;gap:8px}.figs{gap:22px}}
+
+.stage{position:relative;height:min(76vh,720px);min-height:430px;border-radius:12px;overflow:hidden;background:var(--deep)}.stage canvas{display:block;width:100%;height:100%;cursor:grab}.stage canvas:active{cursor:grabbing}#v3{touch-action:pan-y}
+.stage.map{height:auto;min-height:0}.stage.map #v3,.stage.map #tags,.stage.map .cam{display:none}.stage:not(.map) #floor{display:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}#tags span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:600;padding:3px 9px;border-radius:6px;background:#fff;color:#2b0b18}#tags .kind{font-size:13px;font-weight:500;background:#4d0b26;color:#fff}#tags .me{background:var(--sun);font-size:15px;white-space:normal;max-width:240px;text-align:center}#tags .sel{background:#fff;white-space:normal;max-width:260px}
+.cam{position:absolute;right:10px;top:10px;display:grid;gap:6px}.cam button{width:44px;padding:0;font-size:20px;background:#fff;color:#2b0b18;border:0}
+#cap1{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;max-width:640px;background:#fff;color:#2b0b18;border-radius:10px;padding:12px 16px;font-size:17px;line-height:1.35}#cap1:empty{display:none}#cap1 b{display:block;font-family:Gabarito,sans-serif;font-size:19px}
+.stage:fullscreen{height:100vh;border-radius:0}
+.bar1{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}.bar1 select{width:auto}
+.live h2{font-size:28px}.live{display:grid;gap:28px 36px;margin-top:26px;grid-template-columns:minmax(0,1fr)}
+.gan{margin-top:12px;display:grid;gap:2px}.gan .r{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;min-height:26px}.gan .tr{position:relative;height:16px;border-bottom:1px solid var(--line)}.gan i{position:absolute;top:0;height:13px;border-radius:3px;min-width:3px}.gan .r.now span{color:var(--sun);font-weight:600}.gan .r.no span{opacity:.7}.gan .ph{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;z-index:1}
+.feed{list-style:none;margin:12px 0 0;padding:0;font-size:15px}.feed li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}.feed li.bad{color:var(--sun)}.feed b{font-variant-numeric:tabular-nums;font-weight:500}
+.board{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}.board b{display:block;font:700 26px/1.1 Gabarito,sans-serif}.board button{display:block;width:100%;text-align:left;font-size:14px;font-weight:500;padding:6px 10px;margin-top:6px;line-height:1.3}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:12px}
+#mapd{width:100%;height:330px;display:block;margin-top:10px}
+.bars.wide>div{grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.5em}.big{display:grid;gap:24px 40px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-top:22px}.big b{display:block;font:700 clamp(38px,5vw,60px)/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}.big span{display:block;margin-top:6px}
+.ctl{display:grid;gap:10px 32px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:18px}
+.tw{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:10px 12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{border:0;font-weight:600}tr.on td{font-weight:600}
+.tor{display:grid;gap:10px;margin-top:18px}.tor>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 9em;gap:14px;align-items:center;font-size:15px;border-top:1px solid var(--line);padding-top:10px}.tor .t{position:relative;height:16px}.tor .t i{position:absolute;top:0;height:16px;background:var(--bar);border-radius:3px}.tor .t u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+#pw{display:block;width:100%;height:170px;margin-top:10px}
+@media(min-width:1000px){.live{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+@media(max-width:640px){.tor>div{grid-template-columns:1fr 1fr}.tor .t{grid-column:1/-1;grid-row:2}.tor>div b{text-align:right}.stage{height:66vh;min-height:380px}#cap1{font-size:15px}#tags span{font-size:13px}.gan .r{grid-template-columns:minmax(0,8em) minmax(0,1fr)}}
+textarea{width:100%;min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px;resize:vertical;white-space:pre;overflow:auto}
+ol,.plain{margin:14px 0 0;padding-left:1.3em}ol li,.plain li{margin-bottom:12px}.err li{margin-bottom:6px}
+.skills{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}.skills b{display:block}
+
+.find{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:18px;max-width:860px}.find label{font-size:14px;color:var(--soft)}
+#dt td:first-child button{background:none;border:0;padding:0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:500;color:inherit}#dt .no{white-space:nowrap}
+.dl{max-height:620px;overflow:auto;margin-top:14px;border-top:1px solid var(--line)}.dl table{font-size:15px}.dl thead th{position:sticky;top:0;background:var(--field);z-index:1}
+.dl td{vertical-align:middle;padding:2px 12px}.dl td:first-child,.dl th:first-child{padding-left:12px}@media(max-width:560px){.dl td,.dl th{padding:2px 8px}.dl th:nth-child(4),.dl td:nth-child(4){display:none}}
+.rec{margin-top:26px;display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.rec{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}.rec ul{margin:10px 0 0;padding:0;list-style:none}.rec li{border-top:1px solid var(--line);padding:9px 0}
+.follow{max-width:320px}.gan h4{margin:12px 0 2px;font-size:14px;font-weight:600}.big b{white-space:nowrap}
+</style></head><body>
+<section class="band top">
+ <div class="head"><div><h1 id="find"></h1><p id="sub"></p></div><div class="figs" id="figs"></div></div>
+ <div class="stage" id="stage"><canvas id="v3" tabindex="0" role="img" aria-label="The kitchen in 3D at the chosen time. Drag to turn it, click a machine to see what it is doing. Arrow keys turn and zoom."></canvas><canvas id="floor" role="img" aria-label="Floor plan with every machine at the chosen time"></canvas><div id="tags" aria-hidden="true"></div>
+  <div class="cam" role="group" aria-label="Camera"><button type="button" data-c="in" aria-label="Zoom in">+</button><button type="button" data-c="out" aria-label="Zoom out">−</button><button type="button" data-c="l" aria-label="Turn left">↺</button><button type="button" data-c="r" aria-label="Turn right">↻</button><button type="button" data-c="full" aria-label="Full screen">⛶</button></div><div id="cap1"></div></div>
+ <div class="bar1"><span class="clock" id="clock"></span><button class="go" id="play" type="button">Play</button><button id="tour" type="button" aria-pressed="false">Watch one portion being made</button><label class="s">Speed <select id="rate"><option value="1">slow</option><option value="3">normal</option><option value="12">fast</option><option value="40">whole day</option></select></label><label class="s">Look at <select id="look"></select></label><button id="flat" type="button" aria-pressed="false">Flat map</button></div>
+ <div class="day" id="day"><input type="range" id="t" min="360" max="1440" step="1" aria-label="Time of day"></div><div class="hrs" id="hrs"></div>
+ <div class="row s"><span id="bin"></span><span class="key"><i style="background:var(--rose)"></i>meals on time<i style="background:var(--sun)"></i>late</span></div>
+ <div class="live"><div><h2 id="fname"></h2><p id="fsub" style="margin-top:6px"></p><label class="s follow" style="display:block;margin-top:12px">Follow a dish <select id="fol"></select></label><div class="keys"><span><i class="sw" style="background:#ffc52e"></i>robot arm</span><span><i class="sw" style="background:#fff"></i>person</span><span><i class="sw" style="background:#e07fa2"></i>machine working alone</span><span><i class="sw" style="background:#7fd0e8"></i>on the road</span></div><div class="gan" id="gan"></div></div>
+ <div><h2>Right now</h2><div class="board" id="board"></div><h3 style="margin-top:26px">Cooking now</h3><ul class="feed" id="feed"></ul></div></div>
+</section>
+<section class="band split two"><div><h2 id="pt"></h2><p class="s" style="margin-top:6px">Average price of a meal: one main dish and, for four people in ten, a side or dessert. It includes VAT, fees and profit.</p><div class="big" id="pb"></div></div><div><h2 id="ct"></h2><p class="s">AED a meal, averaged over everyone.</p><div class="bars" id="cost"></div></div></section>
+<section class="band alt split two"><div><h2>How the price comes down</h2><p class="s">AED cost a meal. Each kitchen is sized for its own orders.</p><div class="bars wide" id="ld"></div><p id="ldn" style="margin-top:16px"></p></div><div><h2>What size does to the cost</h2><p class="s">AED cost a meal, with 70% of meals going to shared pickup points.</p><div class="bars" id="vl"></div><p id="vln" style="margin-top:16px"></p></div></section>
+<section class="band"><h2>What each of the dishes costs</h2><p>Every dish is written as parts and grams. Choose one to see its recipe and follow it through the kitchen. Prices here are for a shared pickup point.</p><div class="find"><label>Find a dish<input type="text" id="q" autocomplete="off"></label><label>Cuisine<select id="cu"></select></label><label>Meal<select id="me"><option value="">any</option><option value="b">breakfast</option><option value="l">lunch</option><option value="d">dinner</option></select></label><label>Order by<select id="so"><option value="n">most sold</option><option value="price">lowest price</option><option value="name">name</option></select></label></div><p class="s" id="dn" style="margin-top:12px" aria-live="polite"></p><div class="dl alt" tabindex="0" role="region" aria-label="Dish prices"><table id="dt"></table></div><div class="rec" id="rec"></div></section>
+<section class="band alt split two"><div><h2 id="st"></h2><p id="ss" style="margin-top:8px"></p><div class="bars" id="sh"></div></div><div><h2 id="et"></h2><p class="s" id="es" style="margin-top:6px"></p><div class="bars" id="eq"></div></div></section>
+<section class="band"><h2>Robots or cooks?</h2><p id="rs"></p><div class="tw"><table id="rt"></table></div></section>
+<section class="band alt"><h2>If fewer people order</h2><p>The kitchen is built for the full number and then sells less. This is the biggest risk in the plan.</p><div class="bars" id="so2" style="max-width:760px"></div></section>
+<section class="band"><h2>Change the kitchen</h2><p>Every change reruns the day and redraws the kitchen above. Changes that need a new kitchen use a quicker sizing, which can cost up to about AED 1 a meal more than the careful one used for the opening kitchen.</p><form id="set" class="set"><div class="ctl" id="main"></div><details style="margin-top:10px"><summary>More assumptions</summary><div class="ctl" id="extra"></div></details><div class="row" style="margin-top:14px"><button type="button" id="reset">Reset</button><span class="s" id="res" aria-live="polite"></span></div></form></section>
+<section class="band alt"><h2>Read these numbers with care</h2><ul class="plain" id="care"></ul></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../view3d.js"></script><script src="dishes.js"></script><script src="parts.js"></script><script src="info.js"></script><script src="kitchen.js"></script><script src="results.js"></script><script>window.CARE=["The recipes are working drafts written to test the kitchen. The dishes are the real ones people eat, but the amounts have not been cooked or tasted. Each needs a cook to try it and correct it.","Everybody who orders a dish gets the same recipe. This is the low-price version of the idea, not one family's own version in its own pot.","A shared pickup point means dozens of people in one building order for the same time and come down to collect. The low price depends on it, and nobody has signed up yet.","About 60 ingredient prices come from published UAE prices in December 2026, taken with a 10% volume discount we assume but have not been offered. The rest, and all machine speeds and prices, are judgement.","Very optimistic robots means arms at 110% of human speed that spoil 1 batch in 500. No kitchen we found works this way today. The table above shows cooks and more cautious robots.","Orders for home need about an hour or more. Breads, fried food and grills are cooked after the order comes in.","Pork and alcohol are left out, because Dubai requires a separate kitchen for them.","Not modelled: running out of an ingredient, machine breakdowns, separate lines for raw and cooked food, allergens in shared machines, and food cooling on the way."]</script><script src="page.js"></script>
+</body></html>
