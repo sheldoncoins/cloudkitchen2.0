@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Any-recipe robot kitchen</title>
+<meta name="claude:search" content="A simulator of a robot cloud kitchen that cooks any recipe exactly as written. Play back a day on an animated kitchen floor, change the number of cells, people and robot skill, see on-time rate and cost per dish, compare designs, and add your own recipe step by step. Deep beetroot and turmeric colours. Also: kitchen planner, capacity model, factory simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a12);--ink:light-dark(#2b0b18,#f8e9ee);--soft:light-dark(#6f4a57,#cfaab7);--line:light-dark(#e6d3da,#4a2434);--field:light-dark(#faf3f5,#2a121d);--bar:light-dark(#a32a59,#d9628f);--beet:#6d1237;--deep:#4d0b26;--pale:#f7dbe4;--sun:#ffc52e;--rose:#e07fa2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}small,.s{font-size:14px;color:var(--soft)}
+.band{padding:clamp(24px,3.4vw,48px) max(16px,calc((100vw - 1240px)/2))}
+.top{background:var(--beet);color:#fff;--soft:var(--pale);--line:#9a3f63;--field:var(--deep);--ink:#fff;color-scheme:dark}
+.split{display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr)}
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.head>div:first-child{flex:1 1 420px}.head p{margin-top:8px;color:var(--pale)}
+.figs{display:flex;gap:28px}.figs b{display:block;font:700 34px/1 Gabarito,sans-serif}.figs span{font-size:14px;color:var(--pale)}
+#floor{display:block;width:100%;background:var(--deep);border-radius:10px;cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:14px}.tools i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;border:1.5px solid #c98aa2}
+.day{position:relative;height:84px;border-bottom:1px solid #c98aa2;margin-top:8px}
+.day div{position:absolute;bottom:0;width:calc(2.94% - 2px);display:flex;flex-direction:column;gap:2px}.day div i{display:block;background:var(--rose)}.day div i:first-child{border-radius:4px 4px 0 0}.day div i.m{background:var(--sun)}
+.day input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;appearance:none;cursor:ew-resize}
+.day input::-webkit-slider-runnable-track{height:84px}.day input::-webkit-slider-thumb{appearance:none;width:4px;height:84px;background:#fff;border-radius:2px}
+.day input::-moz-range-track{height:84px}.day input::-moz-range-thumb{width:4px;height:84px;background:#fff;border:0;border-radius:2px}
+.hrs{position:relative;height:22px;font-size:13px;color:var(--pale)}.hrs span{position:absolute;transform:translateX(-50%)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.clock{font:700 28px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;width:78px}
+button,select,input[type=text],input[type=number]{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:8px 12px;width:100%}
+button{width:auto;font-weight:600;cursor:pointer;padding:8px 16px}button:hover{border-color:currentColor}button.go{background:var(--sun);color:#2b0b18;border-color:var(--sun)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.top button[aria-pressed=true]{color:var(--beet)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.set label{display:grid;grid-template-columns:1fr auto;font-size:15px;column-gap:10px;align-items:center;margin-bottom:4px}.set output{font-weight:600;font-variant-numeric:tabular-nums}
+.set input[type=range]{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--sun)}.set select{grid-column:1/-1;margin:4px 0 10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+.cell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}.cell canvas{width:200px;height:190px}.cell ul{margin:8px 0 0;padding:0;list-style:none}.cell li{margin-bottom:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.bars{margin:14px 0 0;display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.alt{background:var(--field)}.alt button:not(.go),.alt input[type],.alt select{background:var(--bg)}
+.kept{display:grid;gap:18px;margin-top:20px}.kept>div{display:grid;gap:4px 24px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:14px}
+.kept .bars{margin:0}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.menu input{width:18px;height:18px;accent-color:var(--bar)}.menu button{min-height:32px;padding:2px 8px;font-size:14px}
+.step{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0;border-top:1px solid var(--line)}.step .wide{grid-column:1/-1}.step label,.nm label{font-size:14px;color:var(--soft)}
+.nm{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0;max-width:640px}
+#msg{font-weight:600;min-height:24px;margin-top:12px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.kept>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:center}.step{grid-template-columns:3fr 90px 1.7fr 1.1fr 1.5fr 1.7fr auto;align-items:end}.step .wide{grid-column:auto}}
+@media(min-width:1000px){.play{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:480px){.cell{grid-template-columns:minmax(0,1fr)}.bars>div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em;gap:8px}.figs{gap:22px}}
+</style></head><body>
+<section class="band top">
+ <div class="head"><div><h1 id="find">A kitchen that cooks any recipe, exactly as written</h1><p id="sub"></p></div><div class="figs" id="figs"></div></div>
+ <div class="split play"><div>
+  <canvas id="floor" role="img" aria-label="Kitchen floor: every cooking cell at the chosen time"></canvas>
+  <div class="tools" id="tools"></div>
+  <div class="row"><span class="clock" id="clock"></span><button class="go" id="play">Play</button><div class="row" id="rates" role="group" aria-label="Playback speed"></div><span class="s" id="sofar"></span></div>
+  <div class="day" id="day"><input type="range" id="t" min="420" max="1440" step="1" aria-label="Time of day"></div><div class="hrs" id="hrs"></div>
+  <div class="row s"><span id="bin"></span><span class="key"><i style="background:var(--rose)"></i>on time<i style="background:var(--sun)"></i>missed its time</span></div>
+  <div class="cell"><canvas id="big" role="img" aria-label="Close-up of the chosen cell"></canvas><div><h3 id="cname"></h3><ul id="clist"></ul></div></div>
+ </div>
+ <form class="set" id="set"><h3 style="margin-bottom:12px">Design the kitchen</h3><div id="main"></div><details id="more"><summary>More assumptions</summary><div id="extra"></div></details>
+  <div class="row" style="margin-top:12px"><button type="button" class="go" id="keep">Keep to compare</button><button type="button" id="small">Find fewest cells for 90%</button><button type="button" id="reset">Reset</button></div><p class="s" id="note" role="status" style="margin-top:10px"></p></form></div>
+</section>
+<section class="band split two">
+ <div><h2>What holds dishes up</h2><p class="s">Average minutes each dish spends waiting for something, beyond the recipe itself.</p><div class="bars" id="waits"></div></div>
+ <div><h2>Which recipes suffer</h2><p class="s">Share of each recipe that is right and on time, worst first.</p><div class="bars" id="recs"></div></div>
+</section>
+<section class="band alt"><h2>Kitchens you kept</h2><p class="s">Each result covers 10 simulated days and stays as it was when you kept it. Differences under about 2 points can be luck.</p><div class="kept" id="kept"></div></section>
+<section class="band"><h2>What's cooking</h2><p class="s">Orders are spread evenly over the ticked recipes.</p><div class="menu" id="menu"></div></section>
+<section class="band alt"><h2>Add your own recipe</h2><p>Write the steps the way they are done at home, for four portions. A step can start straight away while others run, so let slow pots simmer alongside the chopping.</p>
+ <form id="rec"><div class="nm"><div><label for="rn">Dish</label><input type="text" id="rn" maxlength="40"></div><div><label for="rf">Where it's from</label><input type="text" id="rf" maxlength="30"></div></div>
+ <div id="steps"></div><div class="row" style="padding-top:14px;border-top:1px solid var(--line)"><button type="button" id="add">Add a step</button><button class="go" id="save">Put it on the menu</button><button type="button" id="clear">Start a blank recipe</button></div><p id="msg" role="status"></p></form></section>
+<section class="band"><h2>Read these numbers with care</h2><p style="margin-top:10px">Every input is an assumption, not a measurement: step times, robot speed, error rates and costs. Ingredients are set at $10 a dish and delivery is left out. Overnight soaking and marinating count as done. "On time" means ready between 30 minutes before and 10 minutes after the chosen time.</p></section>
+<script src="engine.js"></script>
+<script>
+{
+const K=window.Kitchen,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DAYS=10,KEY='robot-kitchen-1';
+const hm=t=>{t=Math.round(t);return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const BASE={...K.DEFAULTS,people:8};delete BASE.mix;
+const CTRL=[['dishes','Dishes a day',20,400,10],['cells','Cooking cells',5,120,1],['perCell','Dishes at once per cell',1,4,1],['people','People',0,30,1],
+ ['speed','Robot speed against a human',30,150,5,'%'],['rel','Robot success per movement',[99,99.5,99.9,99.99,99.999],'%'],
+ ['help','People do',[['h','only the hard steps'],['m','hard and medium steps'],['none','nothing but rescues']]],
+ ['tools','Of each shared tool',1,12,1],['buffer','Head start, minutes',0,60,5],['detect','Mistakes noticed',0,100,5,'%'],['cellCost','Cost of a cell, $ thousand',20,300,10],['wage','Wage, $ an hour',2,40,1]];
+const SAMPLE={name:'Rajma chawal',from:'India',steps:[['Pressure-cook soaked beans',35,'heat','easy','hob','start'],['Chop onions and tomatoes',7,'hands','medium','bench','start'],['Brown the masala',20,'stir','medium','hob',''],['Simmer beans in masala',25,'heat','easy','hob','all'],['Cook rice',18,'heat','easy','hob','start'],['Coriander, pack',3,'hands','easy','bench','all']]};
+let S={p:{...BASE},off:[],own:[],kept:null,draft:SAMPLE,t:1125,sel:null},A=null,X=null,playing=false,rate=10,seq=0;
+const load=o=>{if(o&&o.p)S={...S,...o,p:{...BASE,...o.p}}};
+const recipes=()=>K.RECIPES.concat(S.own.map(o=>({id:o.id,name:o.name,from:o.from,color:o.color,night:'',steps:K.parse(txt(o)).steps})));
+const txt=o=>o.steps.map(s=>s.map(x=>String(x).replace(/[,\n]/g,' ').trim()).join(', ')).join('\n');
+const params=()=>({...S.p,mix:recipes().map(r=>r.id).filter(i=>!S.off.includes(i))});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot(()=>S);
+
+const WHY={cell:'A free cell',arms:'Robot arms',people:'A person',runner:'Fetching',bench:'Bench space',hob:'A hob',oven:'The oven'};
+const pct=(a,b)=>b?a/b*100:0,bars=(l)=>l.map(([n,v,m,s])=>`<div><span>${esc(n)}</span><i style="width:${Math.max(.6,Math.min(100,v/m*100))}%"></i><b>${s}</b></div>`).join('');
+function sim(){
+ const p=params(),R=recipes();A=K.run(p,R,DAYS);const by=Object.fromEntries(R.map(r=>[r.id,r])),d=A.first;
+ X={by,log:d.log,orders:d.orders,stops:d.stops,cells:p.cells,people:p.people,tools:p.tools,span:{}};
+ for(const l of X.log){const s=X.span[l.o]||(X.span[l.o]={c:l.c,o:l.o,r:l.r,t0:l.t0,t1:l.t1});s.t0=Math.min(s.t0,l.t0);s.t1=Math.max(s.t1,l.t1)}
+ X.span=Object.values(X.span);d.orders.forEach(o=>{o.ok=!o.lost&&o.done-o.due<=K.LATE&&o.done-o.due>=-K.EARLY});
+ if(S.sel===null||S.sel>=p.cells){const n=Array(p.cells).fill(0);X.log.forEach(l=>{if(l.t0<=S.t&&l.t1>S.t)n[l.c]++});S.sel=n.indexOf(Math.max(...n))}
+ const on=pct(A.onTime,A.n);
+ $('find').textContent=`${on.toFixed(0)}% of dishes are ready on time, at $${A.total.toFixed(0)} each`;
+ const w=Object.entries(A.waits).map(([k,v])=>[WHY[k]||K.TOOLS[k],Math.max(0,v)/A.n]).sort((a,b)=>b[1]-a[1]);
+ $('sub').textContent=`${p.dishes} dishes a day from ${p.mix.length} recipes, each cooked exactly as written. The longest wait is for ${w[0][0][0].toLowerCase()+w[0][0].slice(1)}: ${w[0][1].toFixed(1)} minutes a dish.`;
+ $('figs').innerHTML=[[pct(A.right,A.n).toFixed(1)+'%','come out right'],[Math.round(A.armBusy*100)+'%','arms busy at dinner'],[p.people?Math.round(A.personBusy*100)+'%':'none','people busy at dinner']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ const wl=w.filter(x=>x[1]>=.05).slice(0,7);$('waits').innerHTML=wl.length?bars(wl.map(([n,v])=>[n,v,wl[0][1],v.toFixed(1)+' min'])):'<p>Nothing. Dishes never wait in this kitchen.</p>';
+ $('recs').innerHTML=bars(Object.entries(A.rec).map(([k,v])=>[by[k].name,pct(v.good,v.n)]).sort((a,b)=>a[1]-b[1]).map(([n,v])=>[n,v,100,v.toFixed(0)+'%']));
+ X.bins=[];for(let b=0;b<34;b++){const t=420+b*30,o=d.orders.filter(o=>o.due>=t&&o.due<t+30);X.bins.push({t,n:o.length,m:o.filter(o=>!o.ok).length})}
+ const mx=Math.max(1,...X.bins.map(b=>b.n));$('day').querySelectorAll('div').forEach(e=>e.remove());
+ $('day').insertAdjacentHTML('afterbegin',X.bins.map((b,i)=>b.n?`<div style="left:${i/34*100}%">${b.m?`<i class="m" style="height:${b.m/mx*72}px"></i>`:''}${b.n-b.m?`<i style="height:${(b.n-b.m)/mx*72}px"></i>`:''}</div>`:'').join(''));
+ store();paint();
+}
+let timer;const later=()=>{seq++;clearTimeout(timer);timer=setTimeout(sim,120)};
+
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+// One cell drawn in a w by h box. acts = steps running now, dishes = dishes that hold the cell.
+function cell(g,w,h,acts,dishes,down,sel,names){
+ const u=w/100,col=l=>X.by[l.r].color;g.save();
+ rr(g,0,0,w,h,5*u);g.fillStyle=down?'#8f6a78':'#f3edef';g.fill();if(sel){g.lineWidth=Math.max(2.5,3*u);g.strokeStyle='#ffc52e';g.stroke()}
+ const at=new Map(),hob=acts.filter(l=>l.p==='hob'),oven=acts.find(l=>l.p==='oven'),ben=acts.filter(l=>l.p==='bench');
+ for(let i=0;i<4;i++){const x=(17+(i%2)*24)*u,y=(17+(i>>1)*24)*u,l=hob[i];g.beginPath();g.arc(x,y,9.5*u,0,7);g.fillStyle=l?'#3987e5':'#d8cbd0';g.fill();if(l){g.beginPath();g.arc(x,y,7.6*u,0,7);g.fillStyle='#33262b';g.fill();g.beginPath();g.arc(x,y,6*u,0,7);g.fillStyle=col(l);g.fill();at.set(l,[x,y])}}
+ rr(g,60*u,8*u,32*u,24*u,3*u);g.fillStyle=oven?'#33262b':'#d8cbd0';g.fill();if(oven){rr(g,64*u,13*u,24*u,14*u,2*u);g.fillStyle=col(oven);g.fill();at.set(oven,[76*u,20*u])}
+ const by=62*u,bh=24*u;rr(g,6*u,by,88*u,bh,3*u);g.fillStyle='#c9b8bf';g.fill();
+ ben.forEach((l,i)=>{const x=(14+i*42)*u;rr(g,x,by+5*u,30*u,14*u,3*u);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x+15*u,by+12*u,5*u,0,7);g.fillStyle=col(l);g.fill();at.set(l,[x+15*u,by+12*u])});
+ let n=0;const bx=[62,84],arm=(to,k,i)=>{const x=bx[i]*u,y=46*u,wob=playing?Math.sin(S.t*1.7+i*2)*3*u:0;let tx=x+(i?5:-5)*u,ty=y-7*u;if(to){tx=to[0]+wob+(k?4*u:-4*u);ty=to[1]}
+  const mx=(x+tx)/2+(ty-y)*.18,my=(y+ty)/2-(tx-x)*.12;g.strokeStyle=to?'#a32a59':'#a8929b';g.lineWidth=3.4*u;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x,y);g.lineTo(mx,my);g.lineTo(tx,ty);g.stroke();g.fillStyle='#4d0b26';g.beginPath();g.arc(x,y,4*u,0,7);g.fill()};
+ for(const l of acts)if(!l.w)for(let k=0;k<l.a&&n<2;k++)arm(at.get(l)||[97*u,46*u],k,n++);
+ while(n<2)arm(null,0,n++);
+ acts.filter(l=>l.w).forEach((l,i)=>{const q=at.get(l)||[(80-i*20)*u,by],x=q[0],y=Math.min(q[1]+11*u,by+12*u);g.fillStyle='#2b0b18';rr(g,x-9*u,y+3*u,18*u,10*u,5*u);g.fill();g.fillStyle='#ffc52e';g.beginPath();g.arc(x,y,6*u,0,7);g.fill();g.lineWidth=1.4*u;g.strokeStyle='#2b0b18';g.stroke()});
+ dishes.forEach((d,i)=>{g.fillStyle=X.by[d.r].color;rr(g,(6+i*88/dishes.length)*u,h-8*u,88/dishes.length*u-(i<dishes.length-1?2*u:0),4.5*u,2*u);g.fill()});
+ if(down){g.fillStyle='#4d0b26';g.font=`600 ${Math.max(13,12*u)}px Figtree,sans-serif`;g.textAlign='center';g.fillText('repair',w/2,52*u)}
+ if(names){g.fillStyle='#5a3b47';g.font='500 13px Figtree,sans-serif';g.textAlign='left';if(!oven)g.fillText('oven',63*u,23*u);if(!ben.length)g.fillText('bench',10*u,by+15*u)}
+ g.restore();
+}
+let G=null;const fit=(c,w,h)=>{const r=Math.min(3,devicePixelRatio||1);if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return g};
+function paint(){
+ if(!X)return;const t=S.t,c=$('floor'),W=c.clientWidth;if(!W)return;
+ const min=W<500?50:66,cols=Math.min(X.cells,Math.max(4,Math.min(Math.floor((W-12)/min),Math.ceil(Math.sqrt(X.cells*2.4))))),gap=W<500?4:7,cw=Math.min(150,(W-gap)/cols-gap),ch=cw*.95,rows=Math.ceil(X.cells/cols),H=rows*(ch+gap)+gap,x0=(W-cols*(cw+gap)+gap)/2;
+ c.style.height=H+'px';G={cols,cw,ch,gap,x0};const g=fit(c,W,H),acts=X.log.filter(l=>l.t0<=t&&l.t1>t),sp=X.span.filter(s=>s.t0<=t&&s.t1>t),ac=Array.from({length:X.cells},()=>[]),dc=ac.map(()=>[]),dn=ac.map(()=>false);
+ acts.forEach(l=>ac[l.c].push(l));sp.forEach(s=>dc[s.c].push(s));X.stops.forEach(s=>{if(s.t0<=t&&s.t1>t)dn[s.c]=true});
+ for(let i=0;i<X.cells;i++){g.save();g.translate(x0+(i%cols)*(cw+gap),gap+Math.floor(i/cols)*(ch+gap));cell(g,cw,ch,ac[i],dc[i],dn[i],i===S.sel,false);g.restore()}
+ const b=fit($('big'),200,190);b.translate(2,2);cell(b,196,186,ac[S.sel],dc[S.sel],dn[S.sel],false,true);
+ $('clock').textContent=hm(t);$('t').value=t;$('t').setAttribute('aria-valuetext',hm(t));
+ const T=Object.entries(K.TOOLS).map(([k,n])=>`<span>${n}${Array.from({length:X.tools},(_,i)=>{const l=acts.filter(l=>l.p===k)[i];return `<i${l?` style="background:${X.by[l.r].color};border-color:#fff"`:''}></i>`}).join('')}</span>`).join('')+(X.people?`<span><b>${acts.filter(l=>l.w).length} of ${X.people}</b> people at work</span>`:'');if($('tools').innerHTML!==T)$('tools').innerHTML=T;
+ const due=X.orders.filter(o=>o.due<=t),miss=due.filter(o=>!o.ok).length;$('sofar').textContent=`${sp.length} dishes in cells. ${due.length} of ${X.orders.length} due so far, ${miss} missed.`;
+ showBin(t);
+ $('cname').textContent=`Cell ${S.sel+1}`+(dn[S.sel]?', being repaired':'');
+ const L=dc[S.sel].map(d=>{const r=X.by[d.r],o=X.orders[d.o],a=ac[S.sel].filter(l=>l.o===d.o);return `<li><span class="dot" style="background:${esc(r.color)}"></span><b>${esc(r.name)}</b>, wanted at ${hm(o.due)}<br>${a.length?a.map(l=>`${esc(l.l)} until ${hm(l.t1)}, ${l.w?'by a person':l.a?'by robot':'unattended'}${K.TOOLS[l.p]?' at the '+K.TOOLS[l.p].toLowerCase():''}`).join('<br>'):'Waiting for its next step'}</li>`}).join('')||'<li>Empty and ready for the next dish. Tap another cell to look inside it.</li>';if($('clist').innerHTML!==L)$('clist').innerHTML=L;
+}
+const showBin=t=>{const b=X.bins[Math.min(33,Math.max(0,Math.floor((t-420)/30)))];$('bin').textContent=`${hm(b.t)} to ${hm(b.t+30)}: ${b.n} due, ${b.m} missed.`};
+$('floor').onclick=e=>{const r=$('floor').getBoundingClientRect(),i=Math.floor((e.clientX-r.left-G.x0)/(G.cw+G.gap)),j=Math.floor((e.clientY-r.top-G.gap)/(G.ch+G.gap)),n=j*G.cols+i;if(i>=0&&i<G.cols&&n>=0&&n<X.cells){S.sel=n;paint()}};
+$('t').oninput=e=>{S.t=+e.target.value;paint()};
+$('day').onpointermove=e=>{const r=$('day').getBoundingClientRect();if(X&&!playing)showBin(420+(e.clientX-r.left)/r.width*1020)};$('day').onpointerleave=()=>X&&showBin(S.t);
+$('hrs').innerHTML=[9,12,15,18,21].map(h=>`<span style="left:${(h*60-420)/10.2}%">${hm(h*60)}</span>`).join('');
+let last=0;function tick(n){if(!playing)return;S.t=Math.min(1440,S.t+(n-last)/1000*rate);last=n;if(S.t>=1440)setPlay(false);paint();if(playing)requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play';if(v){if(S.t>=1440)S.t=420;last=performance.now();requestAnimationFrame(tick)}else store()}
+$('play').onclick=()=>setPlay(!playing);
+const rates=()=>$('rates').innerHTML=[[3,'Slow'],[10,'Normal'],[40,'Fast']].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===rate}">${n}</button>`).join('');$('rates').onclick=e=>{const v=e.target.dataset.v;if(v){rate=+v;rates()}};
+
+const show=(c,v)=>typeof c[2]==='number'?v+(c[5]||''):'';
+function controls(){const f=c=>`<label for="p-${c[0]}">${c[1]}<output id="o-${c[0]}">${show(c,S.p[c[0]])}</output>`+(typeof c[2]==='number'?`<input type="range" id="p-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${S.p[c[0]]}">`:`<select id="p-${c[0]}">${c[2].map(o=>{const[v,n]=Array.isArray(o)?o:[o,o+(c[3]||'')];return `<option value="${v}"${v===S.p[c[0]]?' selected':''}>${n}</option>`}).join('')}</select>`)+'</label>';
+ $('main').innerHTML=CTRL.slice(0,7).map(f).join('');$('extra').innerHTML=CTRL.slice(7).map(f).join('')}
+$('set').oninput=e=>{const c=CTRL.find(c=>'p-'+c[0]===e.target.id);if(!c)return;S.p[c[0]]=c[0]==='help'?e.target.value:+e.target.value;$('o-'+c[0]).textContent=show(c,S.p[c[0]]);$('note').textContent='';later()};
+$('set').onsubmit=e=>e.preventDefault();
+$('reset').onclick=()=>{S.p={...BASE};controls();$('note').textContent='';sim()};
+const pack=(p,a)=>({p:{...p},on:pct(a.onTime,a.n),cost:a.total,n:p.mix.length});
+$('keep').onclick=()=>{clearTimeout(timer);sim();S.kept.unshift(pack(params(),A));kept();store();$('note').textContent='Kept. It is in the comparison further down.'};
+$('small').onclick=()=>{clearTimeout(timer);$('note').textContent='Trying kitchens of different sizes…';const my=++seq;setTimeout(()=>{if(my!==seq)return;const n=K.smallest(params(),recipes(),.9);if(n===null){$('note').textContent='No kitchen up to 120 cells reaches 90% with these settings. Try more people or faster robots.';sim();return}S.p.cells=Math.max(5,n);controls();sim();$('note').textContent=`${S.p.cells} cells is the fewest that reached 90% in a quick 4-day search. Over ${DAYS} days it gives ${pct(A.onTime,A.n).toFixed(1)}%.`},40)};
+function kept(){const mx=Math.max(1,...S.kept.map(k=>k.cost));$('kept').innerHTML=S.kept.map((k,i)=>{const p=k.p;return `<div><div><b>${p.cells} cells, ${p.people} people</b><br><span class="s">${p.dishes} dishes, up to ${p.perCell} per cell, robots at ${p.speed}% speed and ${p.rel}% success, ${k.n} recipes</span></div><div class="bars">${bars([['On time',k.on,100,k.on.toFixed(1)+'%'],['Cost a dish',k.cost,mx,'$'+k.cost.toFixed(0)]])}</div><div class="row"><button data-u="${i}">Load</button><button data-x="${i}">Remove</button></div></div>`}).join('')||'<p>Nothing kept yet. Set up a kitchen above and choose Keep to compare.</p>'}
+$('kept').onclick=e=>{const d=e.target.dataset;if(d.x){S.kept.splice(+d.x,1);kept();store()}else if(d.u){const k=S.kept[+d.u],ids=k.p.mix;S.p={...BASE,...k.p};delete S.p.mix;const all=recipes().map(r=>r.id),off=all.filter(i=>!ids.includes(i));S.off=off.length<all.length?off:[];controls();menu();sim();scrollTo({top:0})}};
+
+function menu(){$('menu').innerHTML=recipes().map(r=>{const own=S.own.some(o=>o.id===r.id);return `<label for="m-${r.id}"><input type="checkbox" id="m-${r.id}" data-id="${r.id}"${S.off.includes(r.id)?'':' checked'}><span class="dot" style="background:${esc(r.color)};margin:0"></span><span>${esc(r.name)} <small>${esc(r.from)}, ${Math.round(K.solo(r,S.p))} min</small></span>${own?`<button type="button" data-e="${r.id}">Edit</button><button type="button" data-d="${r.id}">Remove</button>`:''}</label>`}).join('')}
+$('menu').onchange=e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked)S.off=S.off.filter(x=>x!==i);else if(recipes().length-S.off.length<2){e.target.checked=true;return}else S.off.push(i);later()};
+$('menu').onclick=e=>{const d=e.target.dataset;if(d.d){S.own=S.own.filter(o=>o.id!==d.d);const ids=recipes().map(r=>r.id);S.off=S.off.filter(i=>ids.includes(i));if(S.off.length>=ids.length)S.off=[];if(S.draft.id===d.d)delete S.draft.id;menu();sim()}else if(d.e){S.draft=JSON.parse(JSON.stringify(S.own.find(o=>o.id===d.e)));draft();$('rn').focus()}};
+
+const HOW=[['hands','by hand'],['stir','cooking, tended'],['heat','cooking, left alone'],['rest','resting']],SK=[['easy','easy'],['medium','medium'],['hard','hard']],PL=[['bench','bench'],['hob','hob'],['oven','oven']].concat(Object.entries(K.TOOLS).map(([k,v])=>[k,v.toLowerCase()])),AF=[['','the step before'],['start','nothing, start now'],['all','everything so far']];
+const opt=(l,v)=>l.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+function draft(){const d=S.draft;$('rn').value=d.name;$('rf').value=d.from;$('save').textContent=d.id?'Save changes':'Put it on the menu';
+ $('steps').innerHTML=d.steps.map((s,i)=>{const f=(j,n,h,w)=>`<div${w?' class="wide"':''}><label for="s${i}-${j}">${n}</label>${h}</div>`,sel=(j,n,l)=>f(j,n,`<select id="s${i}-${j}" data-i="${i}" data-j="${j}"${j===4&&s[2]==='rest'?' disabled':''}>${opt(l,s[j])}</select>`);
+ return `<div class="step">${f(0,'Step '+(i+1),`<input type="text" maxlength="60" id="s${i}-0" data-i="${i}" data-j="0" value="${esc(s[0])}">`,1)}${f(1,'Minutes',`<input type="number" min="1" max="600" id="s${i}-1" data-i="${i}" data-j="1" value="${esc(s[1])}">`)}${sel(2,'How',HOW)}${sel(3,'Skill',SK)}${sel(4,'Where',PL)}${sel(5,'Starts after',AF)}<button type="button" data-r="${i}" aria-label="Remove step ${i+1}">Remove</button></div>`}).join('')}
+$('rec').oninput=e=>{const d=e.target.dataset;$('msg').textContent='';if(e.target.id==='rn')S.draft.name=e.target.value;else if(e.target.id==='rf')S.draft.from=e.target.value;else if(d.j){const s=S.draft.steps[+d.i];s[+d.j]=e.target.value;if(d.j==='2'){s[4]=e.target.value==='hands'?'bench':'hob';$(`s${d.i}-4`).value=s[4];$(`s${d.i}-4`).disabled=s[2]==='rest'}}store()};
+$('steps').onclick=e=>{const i=e.target.dataset.r;if(i!==undefined&&S.draft.steps.length>1){S.draft.steps.splice(+i,1);draft();store()}};
+$('add').onclick=()=>{if(S.draft.steps.length>=30){$('msg').textContent='30 steps is the most a recipe can have.';return}S.draft.steps.push(['',5,'hands','medium','bench','']);draft();$(`s${S.draft.steps.length-1}-0`).focus()};
+$('clear').onclick=()=>{S.draft={name:'',from:'',steps:[['',5,'hands','medium','bench','start']]};draft();store();$('msg').textContent='';$('rn').focus()};
+$('rec').onsubmit=e=>{e.preventDefault();const d=S.draft,m=$('msg');if(!d.name.trim()){m.textContent='Give the dish a name first.';$('rn').focus();return}
+ const bad=d.steps.findIndex(s=>!s[0].trim()||!(+s[1]>0&&+s[1]<=600));if(bad>=0){m.textContent=`Step ${bad+1} needs a description and between 1 and 600 minutes.`;$(`s${bad}-0`).focus();return}
+ const r=K.parse(txt(d));if(r.errors.length){m.textContent=`Please check step ${r.errors.join(', ')}.`;return}
+ const o={...JSON.parse(JSON.stringify(d)),name:d.name.trim(),from:d.from.trim()||'Home'},k=S.own.findIndex(x=>x.id===d.id);if(k>=0)S.own[k]=o;else{o.id='own-'+Date.now().toString(36);o.color=['#8e2f5c','#2f7f86','#5b57a6','#a8752a'][S.own.length%4];S.own.push(o);S.draft.id=o.id;S.draft.color=o.color}
+ draft();menu();sim();const q=A.rec[o.id];m.textContent=`${o.name} is on the menu. Alone in an empty kitchen it takes ${Math.round(K.solo(recipes().find(x=>x.id===o.id),S.p))} minutes.`+(q?` In the full kitchen, ${pct(q.good,q.n).toFixed(0)}% arrive right and on time.`:'')};
+
+function start(d){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}load(o);load(d);
+ if(!S.kept){const m={mix:K.RECIPES.map(r=>r.id)};S.kept=[{...BASE,...m},{...BASE,cells:60,perCell:1,...m}].map(p=>pack(p,K.run(p,K.RECIPES,DAYS)))}
+ controls();rates();kept();menu();draft();sim();const ro=new ResizeObserver(()=>paint());ro.observe($('floor').parentElement);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setPlay(true)}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
+}
+</script></body></html>
