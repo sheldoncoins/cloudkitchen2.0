@@ -1,0 +1,491 @@
+dish,cuisine,community,meal,tier,evidence,diet
+Butter chicken,Indian (North),North Indian,both,1,https://deliveroo.ae/menu/dubai/al-quoz-2/bombay-fifty,nonveg
+"Chicken curry (home-style, mutton option)",Indian (North),North Indian,both,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,nonveg
+Chicken tikka masala,Indian (North),North Indian,both,1,judgement,nonveg
+Dal tadka / dal fry,Indian (North),North Indian,both,1,https://www.talabat.com/uae/ravi-restaurant,veg; vegan-adaptable
+Dal makhani,Indian (North),North Indian,both,2,https://deliveroo.ae/menu/dubai/al-quoz-2/bombay-fifty,veg
+Palak paneer,Indian (North),North Indian,both,2,https://deliveroo.ae/menu/dubai/garhoud/india-palace-restaurant-al-garhoud,veg
+Paneer butter masala,Indian (North),North Indian,both,1,judgement,veg
+Kadai paneer,Indian (North),North Indian,both,2,judgement,veg
+Shahi paneer,Indian (North),North Indian,both,3,judgement,veg
+Matar paneer,Indian (North),North Indian,both,2,judgement,veg
+Paneer tikka,Indian (North),North Indian,both,2,https://deliveroo.ae/en/menu/dubai/difc/curry-box-business-bay,veg
+Paneer bhurji,Indian (North),North Indian,both,3,judgement,veg
+Rajma chawal,Indian (North),North Indian,lunch,2,https://deliveroo.ae/en/menu/Dubai/umm-suqeim-2/bikanervala-jumeirah,veg; vegan-adaptable
+Chole (chana masala) with rice or bhature,Indian (North),North Indian,both,1,judgement,veg; vegan-adaptable
+Chole kulche,Indian (North),North Indian,lunch,3,https://deliveroo.ae/en/menu/Dubai/umm-suqeim-2/bikanervala-jumeirah,veg
+Aloo gobi,Indian (North),North Indian,both,2,judgement,vegan
+Aloo matar,Indian (North),North Indian,both,2,judgement,vegan
+Jeera aloo (dry potato),Indian (North),North Indian,both,2,judgement,vegan
+Bhindi masala,Indian (North),North Indian,both,2,judgement,vegan
+Baingan bharta,Indian (North),North Indian,both,3,judgement,vegan
+Mixed vegetable curry,Indian (North),North Indian,both,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,veg; vegan-adaptable
+Malai kofta,Indian (North),North Indian,dinner,3,judgement,veg
+Kadhi pakora,Indian (North),North Indian,lunch,3,judgement,veg
+Khichdi,Indian (North),North Indian,both,2,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,veg; vegan-adaptable
+Vegetable pulao,Indian (North),North Indian,both,2,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,veg; vegan-adaptable
+North Indian thali (veg or non-veg),Indian (North),North Indian,lunch,2,https://deliveroo.ae/en/menu/dubai/difc/curry-box-business-bay,
+Mutton rogan josh,Indian (North),North Indian,dinner,2,judgement,nonveg
+Kadai chicken,Indian (North),North Indian,both,2,judgement,nonveg
+Egg curry,Indian (North),North Indian,both,2,judgement,egg
+Keema matar,Indian (North),North Indian,both,2,judgement,nonveg
+Chicken tikka,Indian (North),North Indian,both,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg; high-protein
+Tandoori chicken,Indian (North),North Indian,both,1,judgement,nonveg; high-protein
+Paneer / chicken kathi roll,Indian (North),North Indian,both,2,judgement,
+Lucknowi (Awadhi) biryani,Indian (North),North Indian,both,3,judgement,nonveg
+Vegetable biryani,Indian (North),North Indian,both,2,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,veg
+Litti chokha,Indian (North),North Indian,both,3,https://www.khaleejtimes.com/uae/dh3-for-a-meal-meet-dubai-expat-who-serves-workers-at-his-indian-restaurant-that-feels-like-home?amp=1,veg; vegan-adaptable
+Dal chawal / daal bhaat plate,Indian (North),North Indian,both,1,https://www.khaleejtimes.com/uae/dh3-for-a-meal-meet-dubai-expat-who-serves-workers-at-his-indian-restaurant-that-feels-like-home?amp=1,veg; vegan-adaptable
+Pav bhaji,Indian (North),North Indian,dinner,2,judgement,veg
+Gujarati thali,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",lunch,3,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,veg
+Dal baati churma,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",lunch,3,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,veg
+Undhiyu,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",both,4,judgement,vegan
+Gujarati kadhi with rice,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",both,4,judgement,veg
+Sev tameta nu shaak,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",both,4,judgement,veg
+Goan fish curry rice,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",lunch,3,judgement,nonveg
+Chicken vindaloo,Indian (West),"Gujarati, Rajasthani, Maharashtrian, Goan",dinner,3,judgement,nonveg
+"Jain thali (no onion, garlic or root vegetables)",Jain-adapted Indian,Jain and no-onion-garlic diners,lunch,4,judgement,jain
+Jain dal with rice,Jain-adapted Indian,Jain and no-onion-garlic diners,both,4,judgement,jain
+Jain paneer butter masala,Jain-adapted Indian,Jain and no-onion-garlic diners,both,4,judgement,jain
+Jain pav bhaji (raw banana),Jain-adapted Indian,Jain and no-onion-garlic diners,dinner,4,judgement,jain
+Hyderabadi dum biryani (chicken / mutton),Indian (Hyderabadi),Hyderabadi / Telugu,both,1,judgement,nonveg
+Chicken 65,Indian (Hyderabadi),Hyderabadi / Telugu,both,2,judgement,nonveg
+Gongura chicken or mutton,Indian (Hyderabadi),Hyderabadi / Telugu,both,3,judgement,nonveg
+"Malabar / Thalassery biryani (chicken, mutton, fish)",Indian (Kerala),Malayali,both,1,https://www.khaleejtimes.com/uae/where-to-find-the-best-kerala-curry-in-dubai?amp=1,nonveg
+Kerala fish curry (red / chatti),Indian (Kerala),Malayali,both,1,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kerala fish mango curry,Indian (Kerala),Malayali,both,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Fish molee,Indian (Kerala),Malayali,dinner,3,judgement,nonveg
+"Fish fry (kingfish, sardine, mackerel)",Indian (Kerala),Malayali,both,2,judgement,nonveg
+Meen pollichathu,Indian (Kerala),Malayali,dinner,3,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Beef ularthiyathu (Kerala beef fry),Indian (Kerala),Malayali,both,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kerala beef curry,Indian (Kerala),Malayali,both,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kerala roast coconut chicken (varutharachathu),Indian (Kerala),Malayali,both,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kerala chicken / mutton stew,Indian (Kerala),Malayali,both,3,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Pothi choru / chatti choru (packed rice meal),Indian (Kerala),Malayali,lunch,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kerala meals / sadya (rice with veg curries),Indian (Kerala),Malayali,lunch,2,https://www.khaleejtimes.com/uae/where-to-find-the-best-kerala-curry-in-dubai?amp=1,veg
+Prawn mango curry / prawn roast,Indian (Kerala),Malayali,both,3,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,nonveg
+Kappa with fish curry,Indian (Kerala),Malayali,both,3,judgement,nonveg
+Kuzhimanthi (Kerala-style mandi),Indian (Kerala),Malayali,dinner,3,judgement,nonveg
+Moru curry (yoghurt curry),Indian (Kerala),Malayali,lunch,3,judgement,veg
+Avial,Indian (Kerala),Malayali,lunch,3,judgement,veg
+Thoran (coconut stir-fried vegetables),Indian (Kerala),Malayali,side,2,judgement,vegan
+Sambar rice / sambar with rice,Indian (South),"Tamil, Kannadiga, Telugu",lunch,2,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,veg; vegan-adaptable
+South Indian meals (veg thali),Indian (South),"Tamil, Kannadiga, Telugu",lunch,2,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,veg
+Curd rice,Indian (South),"Tamil, Kannadiga, Telugu",both,2,judgement,veg
+Lemon rice,Indian (South),"Tamil, Kannadiga, Telugu",lunch,3,judgement,vegan
+Rasam,Indian (South),"Tamil, Kannadiga, Telugu",side,2,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,vegan
+Poriyal / kootu,Indian (South),"Tamil, Kannadiga, Telugu",side,3,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,veg; vegan-adaptable
+Masala dosa (as dinner),Indian (South),"Tamil, Kannadiga, Telugu",dinner,2,judgement,veg
+Chettinad chicken curry,Indian (South),"Tamil, Kannadiga, Telugu",both,2,judgement,nonveg
+Dindigul / Ambur biryani,Indian (South),"Tamil, Kannadiga, Telugu",both,3,judgement,nonveg
+Parotta with salna,Indian (South),"Tamil, Kannadiga, Telugu",dinner,3,judgement,nonveg
+Nihari,Pakistani,Pakistani,both,2,https://www.talabat.com/uae/ravi-restaurant,nonveg
+Chicken karahi,Pakistani,Pakistani,both,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Mutton karahi,Pakistani,Pakistani,dinner,2,judgement,nonveg
+Haleem,Pakistani,Pakistani,both,2,https://www.talabat.com/uae/ravi-restaurant,nonveg
+Karachi / Sindhi biryani (chicken / mutton),Pakistani,Pakistani,both,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Yakhni pulao (chicken / beef / mutton),Pakistani,Pakistani,both,2,judgement,nonveg
+Chicken korma,Pakistani,Pakistani,both,2,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Daal mash,Pakistani,Pakistani,both,2,judgement,veg
+Daal gosht,Pakistani,Pakistani,both,3,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+"Daal chawal (Pakistani, with achar)",Pakistani,Pakistani,lunch,2,judgement,vegan-adaptable
+Aloo gosht,Pakistani,Pakistani,both,2,judgement,nonveg
+Aloo keema,Pakistani,Pakistani,both,2,judgement,nonveg
+Chapli kebab,Pakistani,Pakistani,both,2,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Seekh kebab (mutton / beef / chicken),Pakistani,Pakistani,both,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg; high-protein
+Shami kebab,Pakistani,Pakistani,side,3,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Bihari kebab,Pakistani,Pakistani,dinner,3,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Chicken malai boti,Pakistani,Pakistani,dinner,2,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Mutton paya,Pakistani,Pakistani,both,3,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Murgh chana,Pakistani,Pakistani,both,3,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,nonveg
+Palak gosht,Pakistani,Pakistani,both,3,judgement,nonveg
+Chicken handi,Pakistani,Pakistani,dinner,3,judgement,nonveg
+Saag,Pakistani,Pakistani,both,3,judgement,veg
+Rui (rohu) fish curry with rice,Bangladeshi,Bangladeshi,both,2,judgement,nonveg
+Ilish curry (hilsa),Bangladeshi,Bangladeshi,both,3,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,nonveg
+Beef bhuna,Bangladeshi,Bangladeshi,both,2,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,nonveg
+Kacchi biryani,Bangladeshi,Bangladeshi,both,2,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,nonveg
+Beef / mutton tehari,Bangladeshi,Bangladeshi,lunch,2,judgement,nonveg
+"Bhorta (mashed potato, aubergine, dried fish) with rice",Bangladeshi,Bangladeshi,both,2,judgement,
+Bangladeshi chicken curry (jhol),Bangladeshi,Bangladeshi,both,2,judgement,nonveg
+Patla dal,Bangladeshi,Bangladeshi,side,2,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,vegan
+Shutki (dried fish) curry,Bangladeshi,Bangladeshi,both,3,judgement,nonveg
+Bhuna khichuri,Bangladeshi,Bangladeshi,lunch,3,judgement,nonveg
+Mustard prawns (shorshe chingri),Bangladeshi,Bangladeshi,both,4,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,nonveg
+Kottu roti,Sri Lankan,Sri Lankan,dinner,3,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,nonveg
+Sri Lankan rice and curry,Sri Lankan,Sri Lankan,lunch,3,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,
+Lamprais,Sri Lankan,Sri Lankan,lunch,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,nonveg
+Devilled chicken / prawns,Sri Lankan,Sri Lankan,dinner,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,nonveg
+Fish ambul thiyal,Sri Lankan,Sri Lankan,both,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,nonveg
+String hoppers with curry,Sri Lankan,Sri Lankan,dinner,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,
+Parippu (Sri Lankan dhal),Sri Lankan,Sri Lankan,side,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,vegan
+Pol sambol,Sri Lankan,Sri Lankan,side,4,https://wheretoeatdubai.pages.dev/blog/sri-lankan-food-dubai,
+Momo (chicken / veg / buff),Nepali,Nepali,both,2,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,
+Dal bhat set,Nepali,Nepali,both,2,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,
+Thukpa,Nepali,Nepali,dinner,3,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,
+Nepali chowmein,Nepali,Nepali,both,3,judgement,
+Sekuwa,Nepali,Nepali,dinner,4,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,nonveg; high-protein
+Gundruk,Nepali,Nepali,side,4,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,vegan
+Kabuli pulao,Afghan,Afghan and Pashtun,both,2,https://www.khaleejtimes.com/citytimes/in-the-city/uaes-hidden-gems-inside-the-home-of-afghan-food-delights-in-dubai,nonveg
+Mantu,Afghan,Afghan and Pashtun,dinner,4,https://www.khaleejtimes.com/citytimes/in-the-city/uaes-hidden-gems-inside-the-home-of-afghan-food-delights-in-dubai,nonveg
+Bolani,Afghan,Afghan and Pashtun,side,4,https://www.khaleejtimes.com/citytimes/in-the-city/uaes-hidden-gems-inside-the-home-of-afghan-food-delights-in-dubai,vegan-adaptable
+Banjan (borani banjan),Afghan,Afghan and Pashtun,side,4,https://www.khaleejtimes.com/citytimes/in-the-city/uaes-hidden-gems-inside-the-home-of-afghan-food-delights-in-dubai,veg
+Shinwari / namkeen gosht karahi,Afghan,Afghan and Pashtun,dinner,3,judgement,nonveg
+Afghan lamb tikka kebab,Afghan,Afghan and Pashtun,dinner,3,judgement,nonveg; high-protein
+Machboos (chicken / meat / fish),Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,1,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Harees,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",both,3,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Thareed,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",both,3,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Saloona (chicken / meat / fish),Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,2,judgement,nonveg
+Ouzi (lamb on rice),Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,2,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Kabsa,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,2,judgement,nonveg
+Jesheed (shark),Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,4,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Fish tahta,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,4,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,nonveg
+Grilled hammour / sheri with rice,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",both,2,judgement,nonveg
+Madrouba,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",both,4,judgement,nonveg
+Omani shuwa,Emirati / Gulf,"Emirati, Saudi, Omani, Kuwaiti",lunch,4,judgement,nonveg
+Mandi (chicken / lamb),Yemeni,Yemeni; eaten across communities,both,1,https://www.bayut.com/mybayut/mandi-restaurants-dubai,nonveg
+Madhbi / madfoon,Yemeni,Yemeni; eaten across communities,both,2,https://www.bayut.com/mybayut/mandi-restaurants-dubai,nonveg
+Haneeth,Yemeni,Yemeni; eaten across communities,lunch,3,https://www.bayut.com/mybayut/mandi-restaurants-dubai,nonveg
+Zurbian,Yemeni,Yemeni; eaten across communities,lunch,4,judgement,nonveg
+Fahsa / saltah,Yemeni,Yemeni; eaten across communities,both,4,judgement,nonveg
+Mulawah bread,Yemeni,Yemeni; eaten across communities,side,4,judgement,veg
+Masgouf,Iraqi,Iraqi,dinner,4,https://gulfnews.com/going-out/dubai-6-amazing-iraqi-dishes-and-where-to-order-them-1.1584347166162,nonveg
+Iraqi kebab,Iraqi,Iraqi,both,4,https://gulfnews.com/going-out/dubai-6-amazing-iraqi-dishes-and-where-to-order-them-1.1584347166162,nonveg; high-protein
+Tashreeb,Iraqi,Iraqi,lunch,4,https://gulfnews.com/going-out/dubai-6-amazing-iraqi-dishes-and-where-to-order-them-1.1584347166162,nonveg
+Dolma (Iraqi),Iraqi,Iraqi,both,4,https://gulfnews.com/going-out/dubai-6-amazing-iraqi-dishes-and-where-to-order-them-1.1584347166162,nonveg
+Quzi (Iraqi lamb on rice),Iraqi,Iraqi,lunch,4,judgement,nonveg
+Parda plau,Iraqi,Iraqi,lunch,4,https://gulfnews.com/going-out/dubai-6-amazing-iraqi-dishes-and-where-to-order-them-1.1584347166162,nonveg
+Chicken shawarma sandwich / plate,Levantine,"Lebanese, Syrian; eaten across communities",both,1,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg
+Beef shawarma,Levantine,"Lebanese, Syrian; eaten across communities",both,1,judgement,nonveg
+Shish tawook,Levantine,"Lebanese, Syrian; eaten across communities",both,1,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg; high-protein
+Mixed grill (Arabic),Levantine,"Lebanese, Syrian; eaten across communities",both,1,https://www.saveur.com/four-corners-arabia-in-dubai/,nonveg; high-protein
+Kofta / kafta kebab,Levantine,"Lebanese, Syrian; eaten across communities",both,1,judgement,nonveg
+Lamb shish / tikka kebab,Levantine,"Lebanese, Syrian; eaten across communities",both,2,judgement,nonveg; high-protein
+Arabic charcoal / broasted chicken with toum,Levantine,"Lebanese, Syrian; eaten across communities",both,1,judgement,nonveg
+Falafel sandwich / plate,Levantine,"Lebanese, Syrian; eaten across communities",both,1,https://www.saveur.com/four-corners-arabia-in-dubai/,vegan
+Hummus,Levantine,"Lebanese, Syrian; eaten across communities",side,1,https://www.saveur.com/four-corners-arabia-in-dubai/,vegan
+Moutabal / baba ghanoush,Levantine,"Lebanese, Syrian; eaten across communities",side,2,https://www.saveur.com/four-corners-arabia-in-dubai/,veg
+Tabbouleh,Levantine,"Lebanese, Syrian; eaten across communities",side,2,judgement,vegan
+Fattoush,Levantine,"Lebanese, Syrian; eaten across communities",side,1,https://www.saveur.com/four-corners-arabia-in-dubai/,vegan
+Lentil soup (Arabic),Levantine,"Lebanese, Syrian; eaten across communities",side,1,judgement,vegan-adaptable
+Fried kibbeh,Levantine,"Lebanese, Syrian; eaten across communities",side,2,https://www.saveur.com/four-corners-arabia-in-dubai/,nonveg
+Shish barak,Levantine,"Lebanese, Syrian; eaten across communities",lunch,3,https://deliveroo.ae/en/menu/Dubai/dubai-business-bay/rayanas-cuisine,nonveg
+Mloukhiye with chicken and rice (Levantine),Levantine,"Lebanese, Syrian; eaten across communities",lunch,2,https://deliveroo.ae/en/menu/Dubai/dubai-business-bay/rayanas-cuisine,nonveg
+Kafta bil banadoura (kafta in tomato),Levantine,"Lebanese, Syrian; eaten across communities",lunch,3,https://deliveroo.ae/en/menu/Dubai/dubai-business-bay/rayanas-cuisine,nonveg
+Mujaddara,Levantine,"Lebanese, Syrian; eaten across communities",lunch,3,https://deliveroo.ae/en/menu/Dubai/dubai-business-bay/rayanas-cuisine,vegan
+Bamia with rice (okra stew),Levantine,"Lebanese, Syrian; eaten across communities",lunch,2,judgement,nonveg
+Fasolia with rice (white / green beans),Levantine,"Lebanese, Syrian; eaten across communities",lunch,2,judgement,
+Stuffed vine leaves / warak enab,Levantine,"Lebanese, Syrian; eaten across communities",side,2,judgement,
+Stuffed courgettes (kousa mahshi),Levantine,"Lebanese, Syrian; eaten across communities",lunch,3,judgement,nonveg
+Fatteh (chickpea / chicken),Levantine,"Lebanese, Syrian; eaten across communities",both,3,judgement,
+Kibbeh labanieh,Levantine,"Lebanese, Syrian; eaten across communities",lunch,4,judgement,nonveg
+Freekeh with chicken or lamb,Levantine,"Lebanese, Syrian; eaten across communities",lunch,3,judgement,nonveg
+Cheese or zaatar manakish (as a light meal),Levantine,"Lebanese, Syrian; eaten across communities",both,2,judgement,veg
+Batata harra,Levantine,"Lebanese, Syrian; eaten across communities",side,3,judgement,vegan
+"Halloumi, grilled",Levantine,"Lebanese, Syrian; eaten across communities",side,2,judgement,veg
+Mansaf,Jordanian / Palestinian,"Jordanian, Palestinian",lunch,3,https://www.saveur.com/four-corners-arabia-in-dubai/,nonveg
+Musakhan,Jordanian / Palestinian,"Jordanian, Palestinian",both,3,https://www.saveur.com/four-corners-arabia-in-dubai/,nonveg
+Maqluba,Jordanian / Palestinian,"Jordanian, Palestinian",lunch,3,https://www.bayut.com/mybayut/iraqi-restaurants-dubai,nonveg
+Sayadieh,Jordanian / Palestinian,"Jordanian, Palestinian",lunch,4,judgement,nonveg
+Koshari,Egyptian,Egyptian,both,2,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,vegan
+Egyptian molokhia with chicken / rabbit,Egyptian,Egyptian,lunch,3,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,nonveg
+Mahshi (mixed / cabbage),Egyptian,Egyptian,lunch,3,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,
+Hawawshi,Egyptian,Egyptian,dinner,3,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,nonveg
+Egyptian fattah,Egyptian,Egyptian,lunch,3,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,nonveg
+Macarona bechamel,Egyptian,Egyptian,lunch,3,judgement,nonveg
+Kebab halla,Egyptian,Egyptian,lunch,4,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,nonveg
+Hamam mahshi (stuffed pigeon),Egyptian,Egyptian,dinner,4,judgement,nonveg
+Feteer meshaltet,Egyptian,Egyptian,dinner,4,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,veg
+Alexandrian liver sandwich (kebda),Egyptian,Egyptian,dinner,4,judgement,nonveg
+"Tagine (chicken with lemon, lamb with prune)",Moroccan,Moroccan,both,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Couscous (meat / vegetable),Moroccan,Moroccan,lunch,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,
+Pastilla,Moroccan,Moroccan,both,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Tanjia,Moroccan,Moroccan,dinner,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Harira,Moroccan,Moroccan,side,4,judgement,
+Brik,Tunisian / Algerian,"Tunisian, Algerian",side,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,
+Lablabi,Tunisian / Algerian,"Tunisian, Algerian",both,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,vegan-adaptable
+Tunisian couscous,Tunisian / Algerian,"Tunisian, Algerian",lunch,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Merguez,Tunisian / Algerian,"Tunisian, Algerian",both,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Chakhchoukha,Tunisian / Algerian,"Tunisian, Algerian",lunch,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Rechta,Tunisian / Algerian,"Tunisian, Algerian",lunch,4,https://wheretoeatdubai.pages.dev/blog/north-african-food-dubai,nonveg
+Mullah with kisra or asida,Sudanese,Sudanese,lunch,4,https://sandytimes.ae/articles/586/sudanese-eats-and-restaurants-you-shouldnt-miss,nonveg
+Agashe,Sudanese,Sudanese,dinner,4,https://sandytimes.ae/articles/586/sudanese-eats-and-restaurants-you-shouldnt-miss,nonveg; high-protein
+Shaiyah,Sudanese,Sudanese,lunch,4,https://sandytimes.ae/articles/586/sudanese-eats-and-restaurants-you-shouldnt-miss,nonveg
+Gurasa with stew,Sudanese,Sudanese,lunch,4,https://sandytimes.ae/articles/586/sudanese-eats-and-restaurants-you-shouldnt-miss,nonveg
+Ful medames (as dinner),Sudanese,Sudanese,dinner,3,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,vegan
+Doro wat with injera,Ethiopian / Eritrean,"Ethiopian, Eritrean",both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Tibs,Ethiopian / Eritrean,"Ethiopian, Eritrean",both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Kitfo,Ethiopian / Eritrean,"Ethiopian, Eritrean",dinner,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Shiro,Ethiopian / Eritrean,"Ethiopian, Eritrean",both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,vegan-adaptable
+Misir wot,Ethiopian / Eritrean,"Ethiopian, Eritrean",both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,vegan
+Zigni,Ethiopian / Eritrean,"Ethiopian, Eritrean",both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Bariis iskukaris with meat,Somali,Somali,lunch,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Suqaar,Somali,Somali,both,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,nonveg
+Jollof rice with chicken,Nigerian / Ghanaian,"Nigerian, Ghanaian",both,3,judgement,nonveg
+Egusi soup with fufu / pounded yam,Nigerian / Ghanaian,"Nigerian, Ghanaian",both,4,judgement,nonveg
+Efo riro,Nigerian / Ghanaian,"Nigerian, Ghanaian",both,4,judgement,nonveg
+Pepper soup,Nigerian / Ghanaian,"Nigerian, Ghanaian",dinner,4,judgement,nonveg
+Suya,Nigerian / Ghanaian,"Nigerian, Ghanaian",dinner,4,judgement,nonveg; high-protein
+Waakye,Nigerian / Ghanaian,"Nigerian, Ghanaian",lunch,4,judgement,
+Banku with tilapia,Nigerian / Ghanaian,"Nigerian, Ghanaian",both,4,judgement,nonveg
+Nyama choma,Kenyan / Ugandan,"Kenyan, Ugandan",dinner,4,https://wheretoeatdubai.pages.dev/blog/kenyan-food-dubai.html,nonveg; high-protein
+Ugali with sukuma wiki,Kenyan / Ugandan,"Kenyan, Ugandan",both,4,https://wheretoeatdubai.pages.dev/blog/kenyan-food-dubai.html,vegan-adaptable
+East African pilau,Kenyan / Ugandan,"Kenyan, Ugandan",lunch,4,https://wheretoeatdubai.pages.dev/blog/kenyan-food-dubai.html,nonveg
+Githeri,Kenyan / Ugandan,"Kenyan, Ugandan",lunch,4,https://wheretoeatdubai.pages.dev/blog/kenyan-food-dubai.html,vegan-adaptable
+Matooke with stew,Kenyan / Ugandan,"Kenyan, Ugandan",lunch,4,https://www.thenationalnews.com/uae/dubai-restaurant-brings-taste-of-africa-to-the-uae-1.438540,
+Whole fried tilapia,Kenyan / Ugandan,"Kenyan, Ugandan",both,4,https://wheretoeatdubai.pages.dev/blog/kenyan-food-dubai.html,nonveg
+Bobotie,South African,South African,dinner,4,judgement,nonveg
+Boerewors roll (beef),South African,South African,both,4,judgement,nonveg
+Bunny chow,South African,South African,lunch,4,judgement,
+Braai steak / ribs (beef),South African,South African,dinner,4,judgement,nonveg; high-protein
+Chelo kebab koobideh,Iranian,Iranian,both,2,https://tbreak.com/food/best-iranian-restaurants-in-dubai/,nonveg
+Joojeh kebab with rice,Iranian,Iranian,both,2,https://tbreak.com/food/best-iranian-restaurants-in-dubai/,nonveg; high-protein
+Ghormeh sabzi,Iranian,Iranian,both,3,https://tbreak.com/food/best-iranian-restaurants-in-dubai/,nonveg
+Gheymeh,Iranian,Iranian,both,3,https://deliveroo.ae/menu/Dubai/jumeirah-1/the-sib-restaurant,nonveg
+Zereshk polo ba morgh,Iranian,Iranian,both,3,https://tbreak.com/food/best-iranian-restaurants-in-dubai/,nonveg
+Fesenjan,Iranian,Iranian,dinner,4,judgement,nonveg
+Kashk-e bademjan,Iranian,Iranian,side,4,judgement,veg
+Ash reshteh,Iranian,Iranian,side,4,judgement,veg
+Iskender kebab,Turkish,Turkish; wider Arab and Western,both,3,https://deliveroo.ae/en/menu/Dubai/jumeirah-1/turkish-village-restaurant-cafe-jumeirah,nonveg
+Adana kebab,Turkish,Turkish; wider Arab and Western,both,3,https://deliveroo.ae/en/menu/Dubai/jumeirah-1/turkish-village-restaurant-cafe-jumeirah,nonveg
+Turkish doner wrap / plate,Turkish,Turkish; wider Arab and Western,both,2,judgement,nonveg
+Lahmacun,Turkish,Turkish; wider Arab and Western,both,3,https://deliveroo.ae/en/menu/Dubai/jumeirah-1/turkish-village-restaurant-cafe-jumeirah,nonveg
+Pide (cheese / meat),Turkish,Turkish; wider Arab and Western,both,3,https://deliveroo.ae/en/menu/dubai/ibn-battuta/the-qasab-turkish-cuisine-ibn-batuta,
+Manti (Turkish),Turkish,Turkish; wider Arab and Western,dinner,4,judgement,nonveg
+Menemen (as light supper),Turkish,Turkish; wider Arab and Western,dinner,4,judgement,egg
+Chicken adobo,Filipino,Filipino,both,1,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Sinigang (beef / prawn / bangus),Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Kare-kare (beef),Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Beef or chicken sisig,Filipino,Filipino,dinner,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Pancit (canton / bihon / palabok),Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Bulalo / nilagang baka,Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Chicken inasal,Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg; high-protein
+Filipino fried chicken with rice,Filipino,Filipino,both,1,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Lumpiang shanghai,Filipino,Filipino,side,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Pinakbet,Filipino,Filipino,both,3,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Beef caldereta,Filipino,Filipino,both,2,judgement,nonveg
+Beef mechado / menudo-style stew (beef),Filipino,Filipino,both,3,judgement,nonveg
+Bistek tagalog,Filipino,Filipino,both,3,judgement,nonveg
+Chicken tinola,Filipino,Filipino,both,3,judgement,nonveg
+Ginataang (coconut) vegetables or fish,Filipino,Filipino,both,3,judgement,
+Fried bangus / tilapia with rice,Filipino,Filipino,both,2,judgement,nonveg
+Tapsilog (all-day silog),Filipino,Filipino,both,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,nonveg
+Ginisang monggo,Filipino,Filipino,both,3,judgement,
+Filipino spaghetti,Filipino,Filipino,both,3,judgement,nonveg; kids
+Tortang talong,Filipino,Filipino,both,3,judgement,egg
+Chicken fried rice (veg / egg options),Indo-Chinese,"South Asian, wide",both,1,judgement,
+Hakka / chow mein noodles,Indo-Chinese,"South Asian, wide",both,1,judgement,
+Chicken manchurian,Indo-Chinese,"South Asian, wide",both,2,judgement,nonveg
+Gobi / veg manchurian,Indo-Chinese,"South Asian, wide",both,2,judgement,veg
+Chilli chicken,Indo-Chinese,"South Asian, wide",both,2,judgement,nonveg
+Chilli paneer,Indo-Chinese,"South Asian, wide",both,3,judgement,veg
+Schezwan fried rice,Indo-Chinese,"South Asian, wide",both,2,judgement,
+Hot and sour soup,Indo-Chinese,"South Asian, wide",side,2,judgement,
+Sweet corn chicken soup,Indo-Chinese,"South Asian, wide",side,2,judgement,nonveg
+Dim sum / dumplings,Chinese,Chinese (regional); wider,both,2,judgement,
+Sweet and sour chicken,Chinese,Chinese (regional); wider,both,2,judgement,nonveg
+Kung pao chicken,Chinese,Chinese (regional); wider,both,2,judgement,nonveg
+Orange chicken,Chinese,Chinese (regional); wider,both,3,https://deliveroo.ae/menu/dubai/marina/panda-wok-marina,nonveg
+Beef with broccoli / black pepper beef,Chinese,Chinese (regional); wider,both,2,judgement,nonveg; high-protein
+Mapo tofu (beef),Chinese,Chinese (regional); wider,both,4,judgement,nonveg
+Peking / roast duck,Chinese,Chinese (regional); wider,dinner,4,judgement,nonveg
+Lanzhou beef noodles,Chinese,Chinese (regional); wider,both,3,judgement,nonveg
+Hot pot,Chinese,Chinese (regional); wider,dinner,4,judgement,
+Cumin lamb / Xinjiang lamb skewers,Chinese,Chinese (regional); wider,dinner,4,judgement,nonveg
+Stir-fried greens with garlic,Chinese,Chinese (regional); wider,side,3,judgement,vegan
+Tomato egg stir-fry,Chinese,Chinese (regional); wider,both,4,judgement,egg
+Spring rolls,Chinese,Chinese (regional); wider,side,1,judgement,
+Pad thai,Thai,Thai; wider,both,2,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,
+Thai green curry,Thai,Thai; wider,both,2,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,
+Thai red curry,Thai,Thai; wider,both,3,judgement,
+Massaman curry,Thai,Thai; wider,both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,
+Tom yum soup,Thai,Thai; wider,side,2,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Basil chicken / beef with rice (pad krapow),Thai,Thai; wider,both,3,judgement,nonveg
+Som tam,Thai,Thai; wider,side,4,judgement,
+Pad see ew,Thai,Thai; wider,both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,
+Sushi rolls / platter,Japanese,Japanese; wider,both,2,judgement,
+Salmon sashimi / nigiri,Japanese,Japanese; wider,dinner,3,judgement,nonveg
+Ramen (chicken / beef broth),Japanese,Japanese; wider,both,3,judgement,nonveg
+Chicken katsu curry,Japanese,Japanese; wider,both,3,https://deliveroo.ae/menu/dubai/the-palm/wagamama-palm?day=today,nonveg
+Teriyaki chicken / salmon with rice,Japanese,Japanese; wider,both,2,https://gulfnews.com/amp/story/general%2Fwe-test-diet-deliveries-in-dubai-1.1026381,nonveg
+Yakisoba / udon,Japanese,Japanese; wider,both,3,judgement,
+Poke bowl,Japanese,Japanese; wider,lunch,3,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,healthy
+Prawn tempura,Japanese,Japanese; wider,side,3,judgement,nonveg
+Miso soup,Japanese,Japanese; wider,side,3,judgement,
+Bibimbap,Korean,Korean; wider,both,3,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,
+Beef bulgogi,Korean,Korean; wider,both,3,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,nonveg
+Korean fried chicken,Korean,Korean; wider,dinner,3,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,nonveg
+Kimchi jjigae (no pork),Korean,Korean; wider,both,4,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,
+Japchae,Korean,Korean; wider,both,4,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,
+Tteokbokki,Korean,Korean; wider,both,4,judgement,
+Sundubu jjigae,Korean,Korean; wider,both,4,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,
+Gimbap,Korean,Korean; wider,lunch,4,judgement,
+Nasi goreng,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,3,https://bayut.com/mybayut/top-indonesian-restaurants-in-dubai,nonveg
+Beef rendang,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://bayut.com/mybayut/top-indonesian-restaurants-in-dubai,nonveg
+Chicken satay,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",side,3,https://bayut.com/mybayut/top-indonesian-restaurants-in-dubai,nonveg
+Nasi lemak,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Laksa,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Char kway teow (no pork),Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Gado-gado,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",lunch,4,https://bayut.com/mybayut/top-indonesian-restaurants-in-dubai,veg
+Soto ayam,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://bayut.com/mybayut/top-indonesian-restaurants-in-dubai,nonveg
+Hainanese chicken rice,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Ayam penyet / ayam goreng,Indonesian / Malaysian,"Indonesian, Malaysian, Singaporean",both,4,judgement,nonveg
+Pho (beef / chicken),Vietnamese,Vietnamese; wider,both,3,https://www.khaleejtimes.com/lifestyle/food/must-try-vietnamese-restaurants-in-dubai?amp=1,nonveg
+Banh mi,Vietnamese,Vietnamese; wider,lunch,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,
+Bun noodle bowl,Vietnamese,Vietnamese; wider,lunch,4,https://www.khaleejtimes.com/lifestyle/food/must-try-vietnamese-restaurants-in-dubai?amp=1,
+Summer rolls,Vietnamese,Vietnamese; wider,side,4,https://www.khaleejtimes.com/lifestyle/food/must-try-vietnamese-restaurants-in-dubai?amp=1,
+Bun bo Hue (beef),Vietnamese,Vietnamese; wider,both,4,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,nonveg
+Mohinga,Burmese,Burmese,both,4,judgement,nonveg
+Tea leaf salad,Burmese,Burmese,side,4,judgement,
+Plov,Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",lunch,3,https://deliveroo.ae/en/menu/dubai/marina-west/uzbek-city-restaurant,nonveg
+Lagman,Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",both,4,https://deliveroo.ae/en/menu/Dubai/the-palm/grand-zor-restaurant,nonveg
+Manti (Uzbek),Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",both,4,https://deliveroo.ae/en/menu/dubai/marina-west/uzbek-city-restaurant,nonveg
+Samsa,Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",side,4,https://deliveroo.ae/en/menu/Dubai/the-palm/grand-zor-restaurant,nonveg
+Shashlik,Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",dinner,3,judgement,nonveg; high-protein
+Beshbarmak,Uzbek / Kazakh / Central Asian,"Uzbek, Kazakh, Kyrgyz, Tajik",dinner,4,judgement,nonveg
+Borscht,Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,3,https://www.khaleejtimes.com/uae/russian-food-hearty-simple-and-filling?amp=1,nonveg
+Pelmeni (beef / chicken),Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,4,https://www.khaleejtimes.com/uae/russian-food-hearty-simple-and-filling?amp=1,nonveg
+Vareniki,Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,4,https://opentable.com/r/babushka-modern-grandmas-cuisine-dubai,veg
+Beef stroganoff,Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,4,https://www.khaleejtimes.com/uae/russian-food-hearty-simple-and-filling?amp=1,nonveg
+Olivier salad,Russian / Ukrainian,"Russian, Ukrainian, Belarusian",side,4,https://www.khaleejtimes.com/uae/russian-food-hearty-simple-and-filling?amp=1,
+Chicken Kyiv,Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,4,judgement,nonveg
+Syrniki or blini (as light supper),Russian / Ukrainian,"Russian, Ukrainian, Belarusian",both,4,https://www.khaleejtimes.com/uae/russian-food-hearty-simple-and-filling?amp=1,veg
+Khachapuri,Georgian / Armenian,"Georgian, Armenian",both,4,judgement,veg
+Khinkali,Georgian / Armenian,"Georgian, Armenian",dinner,4,judgement,nonveg
+Beef burger / cheeseburger,Fast food / American,All communities,both,1,https://gulfnews.com/business/retail/from-47-million-burgers-to-dh4600-grocery-baskets-what-people-ordered-online-in-the-uae-in-2025-1.500386456,nonveg
+Fried / crispy chicken burger,Fast food / American,All communities,both,1,judgement,nonveg
+Fried chicken pieces (bucket / broast),Fast food / American,All communities,both,1,judgement,nonveg
+Chicken wings,Fast food / American,All communities,dinner,1,judgement,nonveg
+Chicken nuggets / tenders,Fast food / American,All communities,both,1,judgement,nonveg; kids
+Hot dog (beef / chicken),Fast food / American,All communities,both,3,judgement,nonveg; kids
+Club sandwich (halal),Fast food / American,All communities,lunch,2,judgement,nonveg
+Philly cheesesteak,Fast food / American,All communities,both,3,judgement,nonveg
+Smoked beef brisket,Fast food / American,All communities,dinner,3,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg
+Mac and cheese,Fast food / American,All communities,both,2,judgement,veg; kids
+"Beef ribs, BBQ",Fast food / American,All communities,dinner,3,judgement,nonveg
+Loaded fries,Fast food / American,All communities,side,2,judgement,
+Tuna sandwich,Fast food / American,All communities,lunch,2,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg
+Peri-peri grilled chicken,Fast food / American,All communities,both,2,judgement,nonveg; high-protein
+Veggie / plant-based burger,Fast food / American,All communities,both,3,judgement,veg
+Margherita / cheese pizza,Italian,Italian; all communities,both,1,https://gulfnews.com/business/retail/from-47-million-burgers-to-dh4600-grocery-baskets-what-people-ordered-online-in-the-uae-in-2025-1.500386456,veg; kids
+Pepperoni pizza (beef),Italian,Italian; all communities,both,1,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg
+Chicken (BBQ / tikka) pizza,Italian,Italian; all communities,both,1,judgement,nonveg
+Vegetable pizza,Italian,Italian; all communities,both,2,judgement,veg
+Spaghetti bolognese (beef),Italian,Italian; all communities,both,1,judgement,nonveg; kids
+Alfredo / creamy chicken pasta,Italian,Italian; all communities,both,1,judgement,nonveg
+Penne arrabbiata,Italian,Italian; all communities,both,2,judgement,vegan
+Pesto pasta,Italian,Italian; all communities,both,3,judgement,veg
+Lasagne (beef),Italian,Italian; all communities,both,2,judgement,nonveg
+Mushroom risotto,Italian,Italian; all communities,dinner,3,judgement,veg
+Chicken parmigiana,Italian,Italian; all communities,dinner,3,judgement,nonveg
+Caprese / burrata salad,Italian,Italian; all communities,side,3,judgement,veg
+Fish and chips,British,"British, Irish, Australian",both,2,judgement,nonveg
+Roast beef / chicken dinner,British,"British, Irish, Australian",lunch,3,judgement,nonveg
+Shepherd's / cottage pie,British,"British, Irish, Australian",dinner,3,judgement,nonveg
+Meat pie (Australian / British),British,"British, Irish, Australian",both,4,judgement,nonveg
+Chicken schnitzel / parmi (Australian),British,"British, Irish, Australian",dinner,4,judgement,nonveg
+Jacket potato,British,"British, Irish, Australian",lunch,4,judgement,veg
+Beef bangers and mash,British,"British, Irish, Australian",dinner,4,judgement,nonveg
+Steak frites,French,French,dinner,3,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,nonveg; high-protein
+French onion soup,French,French,side,4,judgement,
+Boeuf bourguignon (no wine),French,French,dinner,4,judgement,nonveg
+Quiche,French,French,lunch,4,judgement,
+Salade nicoise,French,French,lunch,4,judgement,nonveg
+Schnitzel (veal / chicken),German / Austrian,"German, Austrian",both,4,judgement,nonveg
+Beef / chicken sausage with sauerkraut,German / Austrian,"German, Austrian",both,4,judgement,nonveg
+Currywurst (beef),German / Austrian,"German, Austrian",both,4,judgement,nonveg
+Kaesespaetzle,German / Austrian,"German, Austrian",dinner,4,judgement,veg
+Seafood / chicken paella,Spanish / Portuguese,"Spanish, Portuguese",both,4,judgement,nonveg
+Tortilla espanola,Spanish / Portuguese,"Spanish, Portuguese",side,4,judgement,egg
+Gambas al ajillo,Spanish / Portuguese,"Spanish, Portuguese",side,4,judgement,nonveg
+Patatas bravas,Spanish / Portuguese,"Spanish, Portuguese",side,4,judgement,veg
+Chicken / lamb souvlaki,Greek,Greek,both,3,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,nonveg; high-protein
+Gyros,Greek,Greek,both,3,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,nonveg
+Moussaka (Greek),Greek,Greek,both,4,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,nonveg
+Greek salad,Greek,Greek,side,2,judgement,veg
+Cevapi (beef),Balkan / Polish,"Serbian, Bosnian, Polish, Romanian",both,4,judgement,nonveg
+Pierogi,Balkan / Polish,"Serbian, Bosnian, Polish, Romanian",both,4,judgement,veg
+Tacos (chicken / beef),Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",both,2,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,nonveg
+Burrito / burrito bowl,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",both,2,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,
+Quesadilla,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",both,3,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,
+Nachos,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",side,3,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,veg
+Fajitas,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",dinner,3,judgement,nonveg
+Ceviche,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",dinner,4,https://whatson.ae/2025/10/eat-your-way-around-the-world-at-these-restaurants-in-dubai/,nonveg
+Lomo saltado,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",dinner,4,judgement,nonveg
+Feijoada (beef),Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",lunch,4,judgement,nonveg
+Churrasco / picanha,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",dinner,4,judgement,nonveg; high-protein
+Arepas,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",both,4,judgement,
+Beef empanadas,Mexican / Latin American,"Mexican, Brazilian, Peruvian, Colombian, Argentine",side,4,judgement,nonveg
+Grilled chicken breast with rice / sweet potato and vegetables,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,1,judgement,nonveg; high-protein; gluten-free-adaptable; diabetic-adaptable
+Grilled salmon with vegetables,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,2,https://gulfnews.com/amp/story/general%2Fwe-test-diet-deliveries-in-dubai-1.1026381,nonveg; high-protein; gluten-free-adaptable; diabetic-adaptable
+Grilled steak with vegetables,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",dinner,2,judgement,nonveg; high-protein; gluten-free-adaptable; diabetic-adaptable
+Chicken Caesar salad,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",lunch,1,judgement,nonveg; high-protein
+Quinoa and kale salad,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",lunch,3,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,veg; vegan-adaptable; gluten-free-adaptable
+Vegan grain / Buddha bowl,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",lunch,3,judgement,vegan
+Tofu stir-fry,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,3,judgement,vegan; high-protein
+"Chickpea and vegetable curry, light",Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,3,judgement,vegan; gluten-free-adaptable; diabetic-adaptable
+Turkey / chicken wrap,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",lunch,2,judgement,nonveg; high-protein
+Zucchini-noodle or cauliflower-rice bowl,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,4,judgement,keto; gluten-free-adaptable; diabetic-adaptable
+Egg-white / vegetable omelette plate,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,3,judgement,egg; high-protein; diabetic-adaptable
+Chicken and vegetable soup,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,2,judgement,nonveg; diabetic-adaptable
+Millet (jowar / ragi) roti with vegetables,Healthy / diet,"Fitness, weight-loss, diabetic, gluten-free, vegan diners",both,4,judgement,vegan; gluten-free-adaptable; diabetic-adaptable
+Plain pasta with tomato sauce or butter,Children,Families,both,2,judgement,veg; kids
+Fish fingers with chips,Children,Families,both,3,judgement,nonveg; kids
+Grilled cheese sandwich,Children,Families,both,2,judgement,veg; kids
+"Rice, dal, one vegetable and chicken or fish curry (packed meal)",Low-cost worker meals,South Asian labour and service workers,both,1,judgement,nonveg; low-cost
+"Rice, dal and vegetable (packed veg meal)",Low-cost worker meals,South Asian labour and service workers,both,1,judgement,vegan-adaptable; low-cost
+Roti (3-4) with dal or sabzi (packed),Low-cost worker meals,South Asian labour and service workers,dinner,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,vegan-adaptable; low-cost
+Steamed white / basmati rice,"Breads, rice and sides",Across communities,side,1,judgement,vegan
+Matta (Kerala red) rice,"Breads, rice and sides",Across communities,side,2,judgement,vegan
+Jeera / ghee rice,"Breads, rice and sides",Across communities,side,2,judgement,veg
+Biryani rice only (kuska),"Breads, rice and sides",Across communities,side,3,judgement,
+Vermicelli rice (Arabic),"Breads, rice and sides",Across communities,side,1,https://deliveroo.ae/en/menu/Dubai/dubai-business-bay/rayanas-cuisine,veg
+Saffron rice (chelo),"Breads, rice and sides",Across communities,side,3,judgement,veg
+Garlic rice (sinangag),"Breads, rice and sides",Across communities,side,2,judgement,vegan
+Egg fried rice,"Breads, rice and sides",Across communities,side,1,judgement,egg
+Roti / chapati,"Breads, rice and sides",Across communities,side,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,vegan
+Tandoori roti,"Breads, rice and sides",Across communities,side,1,judgement,vegan
+Naan (plain / butter / garlic),"Breads, rice and sides",Across communities,side,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,veg
+Paratha,"Breads, rice and sides",Across communities,side,1,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,veg
+Kerala porotta,"Breads, rice and sides",Across communities,side,1,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,veg
+Appam,"Breads, rice and sides",Across communities,side,2,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,vegan
+Pathiri,"Breads, rice and sides",Across communities,side,3,https://curlytales.com/middle-east/food/best-restaurants-in-dubai-serving-the-true-taste-of-kerala/amp/,vegan
+Arabic bread (khubz),"Breads, rice and sides",Across communities,side,1,judgement,vegan
+Afghan / Iranian bread,"Breads, rice and sides",Across communities,side,2,judgement,vegan
+Regag,"Breads, rice and sides",Across communities,side,3,judgement,veg
+Injera,"Breads, rice and sides",Across communities,side,4,https://wheretoeatdubai.pages.dev/blog/east-african-food-dubai,vegan
+Raita,"Breads, rice and sides",Across communities,side,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,veg
+Pickle (achar),"Breads, rice and sides",Across communities,side,2,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,vegan
+Papad,"Breads, rice and sides",Across communities,side,2,https://www.khaleejtimes.com/uae/5-under-dh30-indian-thalis-you-must-try-in-dubai?amp=1,vegan
+Garden salad (kachumber / Arabic),"Breads, rice and sides",Across communities,side,1,https://gulfnews.com/uae/homely-food-away-from-home-the-tiffin-culture-in-the-uae-1.1580642937166,vegan
+Coleslaw,"Breads, rice and sides",Across communities,side,2,judgement,veg
+French fries,"Breads, rice and sides",Across communities,side,1,judgement,vegan
+Mashed potato,"Breads, rice and sides",Across communities,side,2,judgement,veg
+Garlic bread,"Breads, rice and sides",Across communities,side,2,judgement,veg
+Samosa,"Breads, rice and sides",Across communities,side,1,https://deliveroo.ae/en/menu/dubai/difc/curry-box-business-bay,veg
+Pakora / bhajia,"Breads, rice and sides",Across communities,side,2,judgement,vegan
+Plain yoghurt / laban,"Breads, rice and sides",Across communities,side,1,https://gulfnews.com/business/retail/from-47-million-burgers-to-dh4600-grocery-baskets-what-people-ordered-online-in-the-uae-in-2025-1.500386456,veg
+Kimchi,"Breads, rice and sides",Across communities,side,4,https://curlytales.com/korean-restaurants-in-dubai-that-you-must-visit,
+Grilled / steamed vegetables,"Breads, rice and sides",Across communities,side,2,judgement,vegan
+Edamame,"Breads, rice and sides",Across communities,side,3,judgement,vegan
+Gulab jamun,Desserts,Across communities,dessert,1,https://deliveroo.ae/en/menu/dubai/difc/curry-box-business-bay,veg
+Kheer / payasam,Desserts,Across communities,dessert,1,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,veg
+Gajar halwa,Desserts,Across communities,dessert,3,judgement,veg
+Rasmalai / rasgulla,Desserts,Across communities,dessert,2,https://wheretoeatdubai.pages.dev/blog/bengali-food-dubai,veg
+Jalebi,Desserts,Across communities,dessert,2,https://www.khaleejtimes.com/top-10-pakistani-restaurants-to-try,veg
+Kulfi,Desserts,Across communities,dessert,2,judgement,veg
+Kunafa,Desserts,Across communities,dessert,1,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,veg
+Baklava,Desserts,Across communities,dessert,2,judgement,veg
+Umm ali,Desserts,Across communities,dessert,2,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,veg
+Basbousa,Desserts,Across communities,dessert,3,https://wheretoeatdubai.pages.dev/blog/egyptian-food-dubai,veg
+Luqaimat,Desserts,Across communities,dessert,2,https://www.thenationalnews.com/lifestyle/food/a-guide-to-emirati-cuisine-the-history-the-classic-dishes-and-the-restaurants-to-try-1.1120337,veg
+Rice pudding (Arabic) / muhallabia,Desserts,Across communities,dessert,3,judgement,veg
+Halo-halo,Desserts,Across communities,dessert,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,veg
+Leche flan,Desserts,Across communities,dessert,2,https://wheretoeatdubai.pages.dev/blog/filipino-food-dubai-guide,egg
+Cheesecake,Desserts,Across communities,dessert,1,judgement,veg
+Chocolate cake / brownie,Desserts,Across communities,dessert,1,judgement,veg
+Tiramisu (alcohol-free),Desserts,Across communities,dessert,2,judgement,veg
+Banana pudding,Desserts,Across communities,dessert,3,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025?amp=1,veg
+Ice cream,Desserts,Across communities,dessert,1,judgement,veg
+Fruit salad,Desserts,Across communities,dessert,1,judgement,vegan
+Mango sticky rice,Desserts,Across communities,dessert,3,https://wheretoeatdubai.pages.dev/blog/southeast-asian-food-dubai-guide,vegan

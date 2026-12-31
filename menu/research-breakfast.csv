@@ -1,0 +1,169 @@
+dish,cuisine,community,tier,also_lunch_dinner,evidence,diet
+"Dosa (plain, masala, ghee roast)",South Indian,Indian; Sri Lankan,1,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,vegan
+Idli with sambar and chutney,South Indian,Indian; Sri Lankan,1,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,vegan
+Medu vada (incl. sambar vada),South Indian,South Indian,2,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,vegan
+Upma,South Indian,Indian,2,no,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,veg
+Ven pongal,South Indian,Tamil,3,no,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,veg
+Uttapam,South Indian,South Indian,2,yes,judgement,vegan
+Poori with potato bhaji,Indian,Indian; Bangladeshi,1,yes,judgement,vegan
+Puttu with kadala curry,Kerala,Keralite; Sri Lankan,2,yes,https://wheretoeatdubai.pages.dev/blog/sri-lankan-breakfast-dubai,vegan
+"Appam / hoppers (plain, egg)",Kerala,Keralite; Sri Lankan,2,yes,https://wheretoeatdubai.pages.dev/blog/sri-lankan-breakfast-dubai,
+Idiyappam / string hoppers,Kerala,Keralite; Sri Lankan,2,yes,https://wheretoeatdubai.pages.dev/blog/sri-lankan-breakfast-dubai,
+Kerala porotta with curry,Kerala,Keralite; cross-community,1,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,
+Egg roast (Kerala egg curry),Kerala,Keralite,2,yes,judgement,egg
+Kerala banana fritter (pazham pori),Kerala,Keralite; cafeteria customers,3,no,judgement,veg
+"Stuffed paratha (aloo, gobi, paneer, mooli)",North Indian / Pakistani,Indian; Pakistani,1,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,veg
+Plain paratha with fried egg or omelette,South Asian,Indian; Pakistani; Bangladeshi; Nepali,1,yes,judgement,egg
+Chole bhature,North Indian,North Indian,2,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,veg
+Masala omelette with bread or pav,Indian,Indian; cross-community,1,yes,judgement,egg
+Egg bhurji with pav,Indian,Indian,2,yes,judgement,egg
+Keema with pav or paratha,Indian / Pakistani,Indian; Pakistani,3,yes,judgement,nonveg
+Poha,Maharashtrian / Gujarati,Indian,2,no,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,vegan
+Vada pav,Maharashtrian,Indian,2,yes,https://www.thenational.ae/lifestyle/food/you-can-get-your-vada-pav-fix-at-o-pao-in-dubai-1.894736,vegan
+Misal pav,Maharashtrian,Maharashtrian,3,yes,https://bayut.com/mybayut/top-restaurants-bur-dubai,vegan
+Dhokla,Gujarati,Gujarati,3,yes,https://bayut.com/mybayut/best-restaurants-karama,veg; jain
+Thepla,Gujarati,Gujarati,3,yes,judgement,veg; jain on request
+Sabudana khichdi,Maharashtrian / Gujarati,Western Indian; fasting days,3,no,judgement,veg
+Kachori / samosa,Indian,Indian; Pakistani; cross-community,2,yes,judgement,
+Besan chilla,North Indian,Indian vegetarians,3,no,judgement,vegan; high-protein
+Halwa puri with chana,Pakistani,Pakistani,2,no,https://www.propertyfinder.ae/blog/karachi-darbar-restaurant-dubai/,veg
+Chana masala / Lahori chana with naan or paratha,Pakistani,Pakistani; Bangladeshi; Indian,1,yes,https://bayut.com/mybayut/best-pakistani-restaurants-dubai,
+Nihari with naan,Pakistani,Pakistani; Bangladeshi,2,yes,https://bayut.com/mybayut/best-pakistani-restaurants-dubai,nonveg
+Paya with naan,Pakistani,Pakistani,3,yes,https://bayut.com/mybayut/best-pakistani-restaurants-dubai,nonveg
+Haleem / halim,Pakistani / Iranian,Pakistani; Indian; Iranian,3,yes,https://www.khaleejtimes.com/uae/flavours-of-pakistan-in-dubai,nonveg
+Paratha with mixed vegetable bhaji,Bangladeshi,Bangladeshi,2,yes,judgement,veg
+Paratha or roti with dal,Bangladeshi / South Asian,Low-income workers; Bangladeshi; Pakistani; Indian; Nepali,1,yes,judgement,veg; low-cost
+Bhuna khichuri (with egg),Bangladeshi,Bangladeshi,3,yes,judgement,egg
+Omelette or egg paratha roll,Dubai cafeteria,Cross-community,1,yes,https://www.lonelyplanet.com/articles/where-to-eat-drink-dubai,egg
+"Chips Oman paratha (egg, cheese)",Dubai cafeteria,Emirati; cross-community youth,2,yes,https://tbreak.com/best-breakfast-in-dubai/,egg
+Egg and cheese sandwich / breakfast sandwich,Dubai cafeteria / Western,Cross-community,1,yes,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025,egg
+Tapsilog,Filipino,Filipino,2,yes,https://dubaivibesmagazine.ae/?p=7536,nonveg
+Longsilog,Filipino,Filipino,2,yes,https://dubaivibesmagazine.ae/?p=7536,nonveg
+Tocilog (chicken or beef),Filipino,Filipino,2,yes,https://dubaivibesmagazine.ae/?p=7536,nonveg
+Daing na bangus / bangsilog,Filipino,Filipino,3,yes,judgement,nonveg
+Tortang talong,Filipino,Filipino,3,yes,judgement,egg
+Corned beef with egg and rice,Filipino,Filipino,2,yes,judgement,nonveg
+Pandesal,Filipino,Filipino,2,no,judgement,veg
+Arroz caldo / lugaw,Filipino,Filipino,3,yes,judgement,
+Champorado,Filipino,Filipino,3,no,judgement,veg
+"Pancit (canton, bihon)",Filipino,Filipino,3,yes,judgement,
+Balaleet,Emirati,Emirati,2,no,https://www.thenationalnews.com/lifestyle/bikers-cafe-offers-a-high-powered-start-to-the-day-1.328770,egg
+Chebab,Emirati,Emirati,2,no,https://www.thenationalnews.com/lifestyle/bikers-cafe-offers-a-high-powered-start-to-the-day-1.328770,veg
+Khameer,Emirati,Emirati,2,no,https://www.lonelyplanet.com/articles/where-to-eat-drink-dubai,veg
+Regag with egg and cheese,Emirati,Emirati,2,yes,judgement,egg
+Dango (spiced chickpeas),Emirati,Emirati,3,no,https://www.lonelyplanet.com/articles/where-to-eat-drink-dubai,vegan
+Bajella (spiced broad beans),Emirati,Emirati,3,no,https://www.lonelyplanet.com/articles/where-to-eat-drink-dubai,vegan
+Eggs with tomato (beid wa tomat / Iranian omlet),Emirati / Iranian,Emirati; Iranian; Arab,2,no,https://visitdubai.com/fi/restaurants/al-khayma-heritage-restaurant,egg
+Luqaimat,Emirati,Emirati,3,yes,judgement,veg
+Foul medames,Levantine / Egyptian,Egyptian; Levantine; Sudanese; Yemeni; Gulf,1,yes,https://curlytales.com/indulge-in-an-arabic-breakfast-spread-for-aed25-at-tannoureen-bakery-restaurant-in-dubai,vegan
+Falafel / taameya (plate or sandwich),Levantine / Egyptian,Arab; cross-community,1,yes,https://curlytales.com/indulge-in-an-arabic-breakfast-spread-for-aed25-at-tannoureen-bakery-restaurant-in-dubai,vegan
+Hummus with bread,Levantine,Arab; cross-community,1,yes,https://curlytales.com/indulge-in-an-arabic-breakfast-spread-for-aed25-at-tannoureen-bakery-restaurant-in-dubai,vegan
+"Manakish (zaatar, cheese, labneh)",Levantine,Arab; cross-community,1,yes,https://curlytales.com/indulge-in-an-arabic-breakfast-spread-for-aed25-at-tannoureen-bakery-restaurant-in-dubai,veg
+Manakish with meat (lahm bi ajeen),Levantine,Arab; cross-community,2,yes,judgement,nonveg
+Spinach or cheese fatayer,Levantine,Arab; cross-community,2,yes,judgement,veg
+Labneh plate,Levantine,Arab,2,no,judgement,veg
+"Halloumi (grilled, plate or sandwich)",Levantine,Arab; Western,2,yes,judgement,veg
+Fatteh (chickpea and yoghurt),Levantine,Syrian; Lebanese; Palestinian; Jordanian,2,yes,judgement,veg
+Eggs with sujuk or basturma,Levantine / Armenian,Lebanese; Syrian; Egyptian; Turkish,3,no,https://www.bayut.com/mybayut/best-breakfast-places-dubai,nonveg
+Kunafa in kaak,Levantine,Lebanese; Palestinian,3,yes,judgement,veg
+Galayet bandora,Jordanian / Palestinian,Jordanian; Palestinian,4,yes,judgement,vegan
+Shakshuka,North African / Levantine,Cross-community,1,yes,https://whatson.ae/2023/07/best-places-for-breakfast-in-dubai-2/,egg
+Feteer meshaltet,Egyptian,Egyptian,3,yes,judgement,veg
+Koshari,Egyptian,Egyptian,3,yes,judgement,vegan
+Egyptian liver sandwich (kebda),Egyptian,Egyptian; Sudanese,3,yes,judgement,nonveg
+Barbari or sangak bread with feta and herbs,Iranian,Iranian,3,no,judgement,veg
+Kaleh pacheh,Iranian,Iranian; Iraqi (pacha),4,no,judgement,nonveg
+Adasi (lentil stew),Iranian,Iranian,4,yes,judgement,vegan
+Fried or scrambled eggs with toast,Western,Cross-community,1,no,judgement,egg
+"Omelette (cheese, vegetable, Spanish)",Western,Cross-community,1,no,judgement,egg
+Eggs Benedict / Royale,Western,Western; cafe customers,2,no,https://whatson.ae/2023/07/best-places-for-breakfast-in-dubai-2/,
+Avocado toast,Western,Western; cafe customers,2,yes,https://whatson.ae/2023/07/best-places-for-breakfast-in-dubai-2/,veg
+Pancakes,Western / American,Cross-community; children,1,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,veg
+Waffles,Western / Belgian,Cross-community; children,2,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,veg
+French toast,Western,Western; cafe customers,2,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,veg
+"Full English breakfast (halal, beef or turkey)",British,British; Western,2,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,nonveg
+Beans on toast,British,British,4,no,judgement,vegan
+"Croissant (plain, cheese, zaatar, chocolate)",French,Cross-community,1,no,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025,veg
+Bagel with cream cheese or salmon,American,Western; cafe customers,3,yes,judgement,
+Muffin / sweet pastry,Western,Cross-community,2,no,judgement,veg
+Breakfast burrito,American / Mexican,North American; cafe customers,3,yes,judgement,
+Acai bowl,Brazilian / health cafe,Western; health-minded,2,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,vegan
+Oatmeal / porridge (incl. overnight oats),Western,Cross-community; health-minded,2,no,judgement,veg; diabetic-friendly if unsweetened
+Granola with yoghurt and fruit,Western,Western; health-minded,2,no,judgement,veg
+Breakfast cereal with milk,Western,Cross-community; children,1,no,judgement,veg
+Fresh fruit plate,International,Cross-community,2,no,judgement,vegan; gluten-free
+Chia pudding,Health cafe,Health-minded,3,no,judgement,vegan; gluten-free
+Egg-white omelette with vegetables,Health cafe,Gym-goers; diabetic-friendly need,3,no,judgement,egg; high-protein; gluten-free; diabetic-friendly
+Protein pancakes,Health cafe,Gym-goers,3,no,judgement,high-protein
+Tofu scramble,Health cafe,Vegans,4,no,https://whatson.ae/2014/03/best-vegetarian-restaurants-in-dubai/,vegan; high-protein
+Gluten-free coconut waffles,Health cafe,Gluten-free need,4,no,https://whatson.ae/2014/03/best-vegetarian-restaurants-in-dubai/,gluten-free
+Ragi idli or ragi dosa,South Indian,Indian; diabetic-friendly need,4,no,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,vegan
+"Moong dal chilla (no onion, garlic, potato)",Gujarati / Rajasthani,Jain,4,no,judgement,vegan; jain; high-protein
+Khakhra,Gujarati,Jain; Gujarati,4,no,judgement,veg; jain
+Pol roti with sambol,Sri Lankan,Sri Lankan,4,yes,https://wheretoeatdubai.pages.dev/blog/sri-lankan-breakfast-dubai,
+Kiribath with lunu miris,Sri Lankan,Sri Lankan,4,no,https://wheretoeatdubai.pages.dev/blog/sri-lankan-breakfast-dubai,
+Sel roti,Nepali,Nepali,4,no,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,veg
+Momo,Nepali,Nepali; cross-community,4,yes,https://wheretoeatdubai.pages.dev/blog/nepalese-food-dubai,
+Chiura (beaten rice) with chickpeas or potato,Nepali,Nepali,4,yes,judgement,vegan
+Bolani,Afghan,Afghan,4,yes,https://www.khaleejtimes.com/entertainment/uaes-hidden-gems-inside-the-home-of-afghan-food-delights-in-dubai,vegan
+Afghan naan with eggs,Afghan,Afghan; Pashtun,4,no,judgement,egg
+Malawah with honey or egg,Yemeni,Yemeni,4,no,judgement,
+Fahsa,Yemeni,Yemeni,4,yes,judgement,nonveg
+Kahi with geymar,Iraqi,Iraqi,4,no,judgement,veg
+"Bagila bil dihin (beans, bread, egg)",Iraqi,Iraqi,4,no,judgement,egg
+Msemen,Moroccan / Algerian,Moroccan; Algerian,4,no,judgement,veg
+Baghrir,Moroccan / Algerian,Moroccan; Algerian,4,no,judgement,veg
+Bissara,Moroccan,Moroccan,4,yes,judgement,vegan
+Lablabi,Tunisian,Tunisian,4,yes,judgement,
+Menemen,Turkish,Turkish,4,no,https://whatson.ae/2023/07/best-places-for-breakfast-in-dubai-2/,egg
+Simit with cheese,Turkish,Turkish,4,no,https://visitdubai.com/en/articles/dubais-best-breakfast-spots,veg
+Borek,Turkish / Balkan,Turkish; Balkan,4,yes,judgement,
+Cilbir (Turkish eggs),Turkish,Turkish; cafe customers,4,no,https://www.factmagazines.com/uae/dubai/the-best-breakfasts-in-dubai-for-croissants-crepes-and-coffee/,egg
+Firfir (injera),Ethiopian / Eritrean,Ethiopian; Eritrean,4,yes,judgement,
+Chechebsa,Ethiopian,Ethiopian,4,no,judgement,veg
+Akara with pap,Nigerian,Nigerian; Ghanaian (koose),4,no,https://deliveroo.ae/en/menu/Dubai/al-quoz-3/afromamas-kitchen,vegan
+Yam with egg sauce,Nigerian / Ghanaian,Nigerian; Ghanaian,4,yes,https://deliveroo.ae/en/menu/Dubai/al-quoz-3/afromamas-kitchen,egg
+Waakye,Ghanaian,Ghanaian,4,yes,judgement,
+Rolex (chapati egg roll),Ugandan,Ugandan; Kenyan,4,yes,https://wheretoeatdubai.pages.dev/blog/best-ugandan-restaurants-dubai.html,egg
+Mandazi,East African,Kenyan; Ugandan; Tanzanian,4,no,https://wheretoeatdubai.pages.dev/blog/best-ugandan-restaurants-dubai.html,veg
+Pap / maize porridge,Southern African,South African; Zimbabwean,4,yes,judgement,vegan
+Syrniki,Russian / Ukrainian,Russian; Ukrainian; Belarusian,4,no,judgement,veg
+Blini (sweet or savoury),Russian / Ukrainian,Russian; Ukrainian,4,yes,judgement,
+Kasha (buckwheat or semolina porridge),Russian / Ukrainian,Russian; Ukrainian; Kazakh,4,no,judgement,veg
+Samsa,Uzbek,Uzbek; Kazakh; Kyrgyz; Tajik,4,yes,judgement,nonveg
+Baursak,Kazakh / Kyrgyz,Kazakh; Kyrgyz,4,no,judgement,veg
+"Congee (chicken, fish, century egg)",Chinese,Chinese,4,yes,judgement,
+Youtiao with soy milk,Chinese,Chinese,4,no,judgement,vegan
+Baozi / dim sum (halal),Chinese,Chinese,4,yes,judgement,
+Jianbing,Chinese,Chinese,4,no,judgement,egg
+Gyeran toast (Korean egg toast),Korean,Korean,4,no,judgement,egg
+Kimbap,Korean,Korean,4,yes,judgement,
+"Japanese set (grilled fish, rice, miso soup)",Japanese,Japanese,4,yes,judgement,nonveg
+Tamagoyaki / tamago sando,Japanese,Japanese; cafe customers,4,yes,judgement,egg
+Nasi lemak,Malaysian,Malaysian; Singaporean,4,yes,judgement,nonveg
+Roti canai,Malaysian,Malaysian,4,yes,judgement,
+Bubur ayam,Indonesian,Indonesian,4,no,judgement,nonveg
+Nasi goreng,Indonesian,Indonesian,4,yes,judgement,
+Jok / khao tom (rice porridge),Thai,Thai,4,no,judgement,nonveg
+Pho,Vietnamese,Vietnamese,4,yes,judgement,nonveg
+Banh mi (halal),Vietnamese,Vietnamese; cafe customers,4,yes,judgement,
+Baguette with butter and jam (tartine),French,French,4,no,judgement,veg
+Cornetto,Italian,Italian,4,no,judgement,veg
+"German bread, cheese and egg plate",German,German; Austrian; Swiss,4,no,judgement,
+Bircher muesli,Swiss / German,German; Swiss; hotel and cafe customers,4,no,judgement,veg
+Chilaquiles / huevos rancheros,Mexican,Mexican; North American,4,no,judgement,
+Arepa,Venezuelan / Colombian,Venezuelan; Colombian,4,yes,judgement,gluten-free
+Pao de queijo,Brazilian,Brazilian,4,no,judgement,veg; gluten-free
+Vegemite toast,Australian,Australian,4,no,judgement,vegan
+Banana bread,Australian / cafe,Australian; cafe customers,3,no,judgement,veg
+Karak chai,Drink,Cross-community,drink,yes,https://www.lonelyplanet.com/articles/where-to-eat-drink-dubai,veg
+Black or milk tea (incl. masala chai),Drink,Cross-community,drink,yes,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,
+South Indian filter coffee,Drink,South Indian,drink,no,https://curlytales.com/best-indian-breakfast-spots-in-dubai-for-your-poha-paratha-filter-coffee-fix/,veg
+"Espresso coffees (latte, cappuccino, americano)",Drink,Cross-community,drink,yes,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025,veg
+Arabic coffee (gahwa),Drink,Emirati; Gulf,drink,yes,judgement,vegan
+Turkish coffee,Drink,Levantine; Egyptian; Turkish,drink,yes,judgement,vegan
+Instant 3-in-1 coffee,Drink,Filipino; workers,drink,no,judgement,veg
+"Fresh juice (orange, mixed)",Drink,Cross-community,drink,yes,judgement,vegan
+Smoothie / protein shake,Drink,Health-minded,drink,yes,https://www.khaleejtimes.com/lifestyle/food/from-16-million-burgers-to-coffees-what-uae-residents-ordered-in-2025,
+Lassi / laban,Drink,South Asian; Arab,drink,yes,judgement,veg
+Hot chocolate / flavoured milk,Drink,Children,drink,no,judgement,veg
