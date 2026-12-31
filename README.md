@@ -49,6 +49,9 @@ With 6 people the 40-cell kitchen drops to 82.6%. With no people and 99% success
 ## Treat with care
 Every input is an assumption, not a measurement: step times, speeds, error rates and all costs ($120,000 per cell, $8/hour wages, $10 ingredients per dish). Costs exclude delivery. Overnight soaking and marinating are assumed done, including for dishes that restart. The model leaves out ingredient variation, sourcing failures and robots getting in each other's way.
 
+## 255 dishes at scale
+`scale/index.html` is the current design: one kitchen for the 255 most eaten dishes in Dubai, with a 3D floor, every station drawn, and costs in AED. See [SCALE.md](SCALE.md) for results, assumptions and the review log.
+
 ## Next questions
 1. Should arms be shared between cells instead of fixed at two per cell?
 2. Which steps should robots take over first?
