@@ -1,0 +1,26 @@
+{
+  "id": "yellow-dal", "name": "Yellow dal", "from": "India", "portions": 4,
+  "note": "An example of the format. Amounts and temperatures are plausible, not tested. Replace them with the real cook's own.",
+  "ingredients": [
+    { "id": "toor", "name": "Toor dal", "grams": 200, "spec": "split, skinned, unpolished, under 6 months old" },
+    { "id": "water", "name": "Water", "grams": 900, "spec": "filtered, room temperature" },
+    { "id": "turmeric", "name": "Turmeric powder", "grams": 2, "spec": "ground within 3 months" },
+    { "id": "salt", "name": "Salt", "grams": 9, "spec": "fine, not iodised" },
+    { "id": "onion", "name": "Red onion", "grams": 150, "spec": "firm, 60 to 80 g each" },
+    { "id": "garlic", "name": "Garlic", "grams": 12, "spec": "whole cloves, no green shoot" },
+    { "id": "ghee", "name": "Ghee", "grams": 35, "spec": "cow's milk, cultured" },
+    { "id": "cumin", "name": "Cumin seed", "grams": 4, "spec": "whole" },
+    { "id": "chilli", "name": "Dried red chilli", "grams": 2, "spec": "Byadgi, whole, stem removed" },
+    { "id": "lemon", "name": "Lemon juice", "grams": 12, "spec": "pressed the same hour" },
+    { "id": "coriander", "name": "Coriander leaf", "grams": 8, "spec": "leaves and fine stems, dry" }
+  ],
+  "steps": [
+    { "id": "wash", "label": "Wash the dal", "do": "wash", "add": ["toor"], "how": "Rub gently between the palms, change the water 4 times", "until": { "minutes": 4, "sense": "camera", "target": "water clear enough to see the grains" }, "hold": 20 },
+    { "id": "cook", "label": "Pressure-cook the dal", "do": "pressure", "add": ["water", "turmeric"], "temp": 118, "how": "Lid on, do not stir, let the pressure fall by itself", "until": { "minutes": 22, "range": [20, 25], "sense": "pressure and time", "target": "12 min at 0.9 bar, then 0 bar" }, "hold": 40, "after": ["wash"] },
+    { "id": "slice", "label": "Slice onion and garlic", "do": "slice", "add": ["onion", "garlic"], "result": "onion 2 mm half-moons along the grain, garlic 1 mm", "until": { "minutes": 5 }, "hold": 15, "after": [] },
+    { "id": "brown", "label": "Brown the onion slowly", "do": "fry", "add": ["ghee"], "temp": 145, "how": "Fold every 20 s for 10 min, then every 10 s. Scrape the edge each time", "until": { "minutes": 18, "range": [15, 23], "sense": "camera", "target": "even deep gold, no black edges" }, "hold": 5 },
+    { "id": "temper", "label": "Sizzle the cumin and chilli", "do": "temper", "add": ["cumin", "chilli"], "temp": 175, "how": "Drop into the ghee beside the onion, swirl once", "until": { "minutes": 2, "range": [1.2, 2.5], "sense": "sound and camera", "target": "crackling slows, cumin one shade darker" }, "hold": 3 },
+    { "id": "simmer", "label": "Join and simmer", "do": "simmer", "add": ["salt"], "temp": 94, "how": "Pour the dal over the tempering, stir 5 slow turns, leave uncovered", "until": { "minutes": 10, "range": [8, 14], "sense": "torque on the spoon", "target": "coats the spoon, runs off in a ribbon" }, "hold": 20, "after": ["cook", "temper"] },
+    { "id": "finish", "label": "Lemon and coriander", "do": "dress", "add": ["lemon", "coriander"], "how": "Heat off for 1 min first, tear the coriander by hand size, fold twice", "until": { "minutes": 2 }, "hold": 25 }
+  ]
+}

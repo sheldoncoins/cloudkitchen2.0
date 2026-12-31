@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Programmable cloud kitchen</title>
+<meta name="claude:search" content="A simulator of a cloud kitchen that runs 500 or more recipe programs on shared stations, with online orders all day, carts, packing and delivery riders. Watch a floor plan with dishes moving between stations, follow one dish, resize the kitchen, see on-time rate and cost, and check a detailed recipe program for missing instructions. Deep beetroot and turmeric colours. Also: kitchen planner, factory simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a12);--ink:light-dark(#2b0b18,#f8e9ee);--soft:light-dark(#6f4a57,#cfaab7);--line:light-dark(#e6d3da,#4a2434);--field:light-dark(#faf3f5,#2a121d);--bar:light-dark(#a32a59,#d9628f);--beet:#6d1237;--deep:#4d0b26;--pale:#f7dbe4;--sun:#ffc52e;--rose:#e07fa2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}small,.s{font-size:14px;color:var(--soft)}
+.band{padding:clamp(24px,3.4vw,48px) max(16px,calc((100vw - 1240px)/2))}
+.top{background:var(--beet);color:#fff;--soft:var(--pale);--line:#9a3f63;--field:var(--deep);--ink:#fff;color-scheme:dark}
+.split{display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr)}
+.head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.head>div:first-child{flex:1 1 420px}.head p{margin-top:8px;color:var(--pale)}
+.figs{display:flex;gap:28px}.figs b{display:block;font:700 34px/1 Gabarito,sans-serif}.figs span{font-size:14px;color:var(--pale)}
+#floor{display:block;width:100%;background:var(--deep);border-radius:10px;cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:14px}.tools i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;border:1.5px solid #c98aa2}
+.day{position:relative;height:84px;border-bottom:1px solid #c98aa2;margin-top:8px}
+.day div{position:absolute;bottom:0;width:calc(2.94% - 2px);display:flex;flex-direction:column;gap:2px}.day div i{display:block;background:var(--rose)}.day div i:first-child{border-radius:4px 4px 0 0}.day div i.m{background:var(--sun)}
+.day input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;appearance:none;cursor:ew-resize}
+.day input::-webkit-slider-runnable-track{height:84px}.day input::-webkit-slider-thumb{appearance:none;width:4px;height:84px;background:#fff;border-radius:2px}
+.day input::-moz-range-track{height:84px}.day input::-moz-range-thumb{width:4px;height:84px;background:#fff;border:0;border-radius:2px}
+.hrs{position:relative;height:22px;font-size:13px;color:var(--pale)}.hrs span{position:absolute;transform:translateX(-50%)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.clock{font:700 28px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums;width:78px}
+button,select,input[type=text],input[type=number]{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);padding:8px 12px;width:100%}
+button{width:auto;font-weight:600;cursor:pointer;padding:8px 16px}button:hover{border-color:currentColor}button.go{background:var(--sun);color:#2b0b18;border-color:var(--sun)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.top button[aria-pressed=true]{color:var(--beet)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.set label{display:grid;grid-template-columns:1fr auto;font-size:15px;column-gap:10px;align-items:center;margin-bottom:4px}.set output{font-weight:600;font-variant-numeric:tabular-nums}
+.set input[type=range]{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--sun)}.set select{grid-column:1/-1;margin:4px 0 10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+.cell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}.cell canvas{width:200px;height:190px}.cell ul{margin:8px 0 0;padding:0;list-style:none}.cell li{margin-bottom:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.bars{margin:14px 0 0;display:grid;gap:8px}.bars>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}.bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.alt{background:var(--field)}.alt button:not(.go),.alt input[type],.alt select{background:var(--bg)}
+.kept{display:grid;gap:18px;margin-top:20px}.kept>div{display:grid;gap:4px 24px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:14px}
+.kept .bars{margin:0}
+.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.menu label{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.menu input{width:18px;height:18px;accent-color:var(--bar)}.menu button{min-height:32px;padding:2px 8px;font-size:14px}
+.step{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0;border-top:1px solid var(--line)}.step .wide{grid-column:1/-1}.step label,.nm label{font-size:14px;color:var(--soft)}
+.nm{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0;max-width:640px}
+#msg{font-weight:600;min-height:24px;margin-top:12px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.kept>div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:center}.step{grid-template-columns:3fr 90px 1.7fr 1.1fr 1.5fr 1.7fr auto;align-items:end}.step .wide{grid-column:auto}}
+@media(min-width:1000px){.play{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:480px){.cell{grid-template-columns:minmax(0,1fr)}.bars>div{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.4em;gap:8px}.figs{gap:22px}}
+
+.follow{display:grid;gap:0;margin-top:12px}.follow div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em) 7.4em;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.follow .now{color:var(--sun);font-weight:600}.follow .no{opacity:.65}.follow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:440px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:12px;resize:vertical;white-space:pre;overflow:auto}
+ol,.plain{margin:14px 0 0;padding-left:1.3em}ol li,.plain li{margin-bottom:12px}.err li{margin-bottom:6px}
+.skills{display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}.skills b{display:block}
+</style></head><body>
+<section class="band top">
+ <div class="head"><div><h1 id="find">One kitchen, any recipe</h1><p id="sub"></p></div><div class="figs" id="figs"></div></div>
+ <div class="split play"><div>
+  <canvas id="floor" role="img" aria-label="Floor plan with every station, cart and dish at the chosen time"></canvas>
+  <div class="tools"><span><i style="background:#ffc52e;border:0"></i> robot arm working</span><span><i style="background:#fff;border:0"></i> person working</span><span><i style="background:#e07fa2;border:0"></i> cooking unattended</span><span><i style="background:#7fd0e8;border:0;border-radius:2px"></i> on a cart</span></div>
+  <div class="row"><span class="clock" id="clock"></span><button class="go" id="play">Play</button><div class="row" id="rates" role="group" aria-label="Playback speed"></div><span class="s" id="sofar"></span></div>
+  <div class="day" id="day"><input type="range" id="t" min="420" max="1440" step="1" aria-label="Time of day"></div><div class="hrs" id="hrs"></div>
+  <div class="row s"><span id="bin"></span><span class="key"><i style="background:var(--rose)"></i>orders on time<i style="background:var(--sun)"></i>missed</span></div>
+  <h3 id="fname" style="margin-top:22px"></h3><p class="s" id="fsub"></p><div class="follow" id="follow"></div>
+  <div class="row" style="margin-top:12px"><button id="next" type="button">Follow another dish</button></div>
+ </div>
+ <form class="set" id="set"><h3 style="margin-bottom:12px">Change the kitchen</h3><div id="main"></div><details><summary>More assumptions</summary><div id="extra"></div></details><div class="row" style="margin-top:12px"><button type="button" id="reset">Reset</button></div><p class="s" style="margin-top:12px">The kitchen resizes itself for each setting: it works out how many stations, arms, people, carts and riders the busiest hour needs, then adds the spare you choose.</p></form></div>
+</section>
+<section class="band split two">
+ <div><h2 id="ctitle">Where the money goes</h2><p class="s">Per dish of four portions, delivered.</p><div class="bars" id="cost"></div></div>
+ <div><h2>How soon it can be at the door</h2><p class="s">Recipes that need no overnight step, ordered fresh and cooked as written.</p><div class="bars" id="door"></div><p style="margin-top:14px" id="night"></p></div>
+</section>
+<section class="band alt split two">
+ <div><h2>What to put in it</h2><p class="s" id="eqs"></p><div class="bars" id="eq"></div></div>
+ <div><h2>Nobody programs 500 recipes from scratch</h2><p id="sk"></p><div class="skills" id="skills"></div></div>
+</section>
+<section class="band"><h2>Check a recipe program</h2><p>A program names the exact ingredient, amount, temperature, movement, and the sign that ends each step. Anything a machine would have to guess is refused. Try deleting a temperature. The yellow dal is an example of the format, with plausible amounts nobody has tested.</p>
+ <div class="split two" style="margin-top:18px"><div><label for="prog" class="s">Recipe program</label><textarea id="prog" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button id="orig" type="button">Restore the example</button></div></div><div><h3 id="verdict"></h3><div id="read"></div></div></div></section>
+<section class="band alt"><h2>Read these numbers with care</h2><ul class="plain"><li>The test recipes are made up: 22 dish patterns, varied to make as many as you choose. They test how the kitchen copes with variety. They are not food.</li><li>Prices, step times, robot speed and error rates are assumptions. $10 of ingredients and $1.50 of packaging a dish are fixed.</li><li>Robots that do all these skills to a home cook's standard do not exist off the shelf. The success rate per movement is the assumption to test first.</li><li>Left out: stock and waste across hundreds of ingredients, tax, marketing, order platform fees, payment fees and profit. Overnight steps are assumed done.</li><li>On time means at the door from 15 minutes before to 10 minutes after the promised time.</li></ul></section>
+<script type="application/json" id="dal">{
+  "id": "yellow-dal", "name": "Yellow dal", "from": "India", "portions": 4,
+  "note": "An example of the format. Amounts and temperatures are plausible, not tested. Replace them with the real cook's own.",
+  "ingredients": [
+    { "id": "toor", "name": "Toor dal", "grams": 200, "spec": "split, skinned, unpolished, under 6 months old" },
+    { "id": "water", "name": "Water", "grams": 900, "spec": "filtered, room temperature" },
+    { "id": "turmeric", "name": "Turmeric powder", "grams": 2, "spec": "ground within 3 months" },
+    { "id": "salt", "name": "Salt", "grams": 9, "spec": "fine, not iodised" },
+    { "id": "onion", "name": "Red onion", "grams": 150, "spec": "firm, 60 to 80 g each" },
+    { "id": "garlic", "name": "Garlic", "grams": 12, "spec": "whole cloves, no green shoot" },
+    { "id": "ghee", "name": "Ghee", "grams": 35, "spec": "cow's milk, cultured" },
+    { "id": "cumin", "name": "Cumin seed", "grams": 4, "spec": "whole" },
+    { "id": "chilli", "name": "Dried red chilli", "grams": 2, "spec": "Byadgi, whole, stem removed" },
+    { "id": "lemon", "name": "Lemon juice", "grams": 12, "spec": "pressed the same hour" },
+    { "id": "coriander", "name": "Coriander leaf", "grams": 8, "spec": "leaves and fine stems, dry" }
+  ],
+  "steps": [
+    { "id": "wash", "label": "Wash the dal", "do": "wash", "add": ["toor"], "how": "Rub gently between the palms, change the water 4 times", "until": { "minutes": 4, "sense": "camera", "target": "water clear enough to see the grains" }, "hold": 20 },
+    { "id": "cook", "label": "Pressure-cook the dal", "do": "pressure", "add": ["water", "turmeric"], "temp": 118, "how": "Lid on, do not stir, let the pressure fall by itself", "until": { "minutes": 22, "range": [20, 25], "sense": "pressure and time", "target": "12 min at 0.9 bar, then 0 bar" }, "hold": 40, "after": ["wash"] },
+    { "id": "slice", "label": "Slice onion and garlic", "do": "slice", "add": ["onion", "garlic"], "result": "onion 2 mm half-moons along the grain, garlic 1 mm", "until": { "minutes": 5 }, "hold": 15, "after": [] },
+    { "id": "brown", "label": "Brown the onion slowly", "do": "fry", "add": ["ghee"], "temp": 145, "how": "Fold every 20 s for 10 min, then every 10 s. Scrape the edge each time", "until": { "minutes": 18, "range": [15, 23], "sense": "camera", "target": "even deep gold, no black edges" }, "hold": 5 },
+    { "id": "temper", "label": "Sizzle the cumin and chilli", "do": "temper", "add": ["cumin", "chilli"], "temp": 175, "how": "Drop into the ghee beside the onion, swirl once", "until": { "minutes": 2, "range": [1.2, 2.5], "sense": "sound and camera", "target": "crackling slows, cumin one shade darker" }, "hold": 3 },
+    { "id": "simmer", "label": "Join and simmer", "do": "simmer", "add": ["salt"], "temp": 94, "how": "Pour the dal over the tempering, stir 5 slow turns, leave uncovered", "until": { "minutes": 10, "range": [8, 14], "sense": "torque on the spoon", "target": "coats the spoon, runs off in a ribbon" }, "hold": 20, "after": ["cook", "temper"] },
+    { "id": "finish", "label": "Lemon and coriander", "do": "dress", "add": ["lemon", "coriander"], "how": "Heat off for 1 min first, tear the coriander by hand size, fold twice", "until": { "minutes": 2 }, "hold": 25 }
+  ]
+}
+</script>
+<script src="factory.js"></script>
+<script>
+{
+const F=window.Factory,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),DAYS=8,KEY='programmable-kitchen-1',D={...F.DEFAULTS,menu:500};
+const hm=t=>{t=Math.round(t);return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(((t%60)+60)%60).padStart(2,'0')},pct=(a,b)=>b?a/b*100:0;
+const bars=l=>l.map(([n,v,m,s])=>`<div><span>${esc(n)}</span><i style="width:${Math.max(.6,Math.min(100,v/m*100))}%"></i><b>${s}</b></div>`).join('');
+const C=[['menu','Recipes on the menu',[12,50,100,250,500,1000]],['dishes','Dishes a day',50,1000,50],['spare','Spare machines',0,4,.5],['peopleSpare','Spare people',0,4,.5],['speed','Robot speed against a human',30,150,5,'%'],['rel','Robot success per movement',[99,99.5,99.9,99.99],'%'],['help','People do packing and',[['h','the hard steps'],['m','hard and medium steps'],['none','nothing else']]],
+ ['buffer','Safety margin in the promise, min',0,45,5],['asap','Customers who want it now',0,100,10,'%'],['range','Average ride one way, min',8,40,1],['arm','Cost of an arm, $ thousand',10,150,5],['cart','Cost of a cart, $ thousand',2,60,1],['wage','Wage, $ an hour',2,40,1],['autoStir','Hobs that stir by themselves',[['','no'],['1','yes']]]];
+let S={p:{...D},t:1155,pick:null,prog:null},A,X,R,playing=false,rate=3,G,pickN=0;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:S.p,prog:S.prog}))}catch(e){}};window.claude?.hot?.snapshot(()=>S);
+
+function sim(){
+ const p={...S.p,autoStir:!!S.p.autoStir};R=F.menu(p.menu);A=F.run(p,R,DAYS);X=A.first;const K=A.K,arms=Object.values(K.arms).reduce((a,b)=>a+b,0),st=Object.values(K.stations).reduce((a,b)=>a+b,0);
+ X.d={};X.orders.forEach(o=>o.dishes.forEach(d=>X.d[d.i]=d));X.by={};X.log.forEach(l=>(X.by[l.d]=X.by[l.d]||[]).push(l));
+ $('find').textContent=`${p.menu} recipes, one kitchen: ${pct(A.onTime,A.orders).toFixed(0)}% of orders arrive on time`;
+ $('sub').textContent=`${p.dishes} dishes a day at $${A.total.toFixed(0)} each, delivered, or $${(A.total/4).toFixed(2)} a portion. ${st} stations, ${arms} robot arms, ${K.people} people at a time, ${K.carts} carts and ${K.riders} riders on about ${A.area.toLocaleString('en')} m².`;
+ $('figs').innerHTML=[[pct(A.good,A.orders).toFixed(0)+'%','orders on time and exactly right'],[pct(A.held,A.n).toFixed(1)+'%','dishes where a step waited too long']].map(([b,s])=>`<div style="max-width:150px"><b>${b}</b><span>${s}</span></div>`).join('');
+ const c=Object.entries(A.cost).sort((a,b)=>b[1]-a[1]);$('cost').innerHTML=bars(c.map(([n,v])=>[n,v,c[0][1],'$'+v.toFixed(2)]));$('ctitle').textContent=`Where the $${A.total.toFixed(0)} goes`;
+ const day=R.filter(r=>!r.night),w=day.map(r=>F.compile(r,p).length0+p.buffer+p.range+2),B=[[0,60,'Within 1 hour'],[60,90,'1 to 1½ hours'],[90,120,'1½ to 2 hours'],[120,180,'2 to 3 hours'],[180,1e9,'Over 3 hours']].map(([a,b,n])=>[n,w.filter(x=>x>a&&x<=b).length]),mb=Math.max(...B.map(b=>b[1]));
+ $('door').innerHTML=bars(B.map(([n,v])=>[n,v,mb,v+(v===1?' recipe':'')]));$('night').textContent=`${R.length-day.length} more recipes need an overnight step such as marinating or fermenting, so they must be ordered the day before.`;
+ const q=Object.entries(K.stations).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);$('eqs').textContent=`${st} stations sized for ${p.dishes} dishes a day.`;$('eq').innerHTML=bars(q.map(([k,v])=>[F.STATIONS[k][0],v,q[0][1],v]));
+ X.bins=[];for(let b=0;b<34;b++){const t=420+b*30,o=X.orders.filter(o=>o.promise>=t&&o.promise<t+30);X.bins.push({t,n:o.length,m:o.filter(o=>!o.on).length})}
+ const mx=Math.max(1,...X.bins.map(b=>b.n));$('day').querySelectorAll('div').forEach(e=>e.remove());$('day').insertAdjacentHTML('afterbegin',X.bins.map((b,i)=>b.n?`<div style="left:${i/34*100}%">${b.m?`<i class="m" style="height:${b.m/mx*72}px"></i>`:''}${b.n-b.m?`<i style="height:${(b.n-b.m)/mx*72}px"></i>`:''}</div>`:'').join(''));
+ choose();store();paint();
+}
+function choose(){const L=X.log.filter(l=>l.t0<=S.t&&l.t1>S.t&&l.s>=0),ids=[...new Set(L.map(l=>l.d))].filter(i=>{const v=X.by[i];return v.length>6&&v[0].t0<S.t-15});const f=ids.length?ids:[...new Set(L.map(l=>l.d))];S.pick=f.length?f[pickN++%f.length]:X.log.length?X.log[0].d:null}
+
+const fit=(c,w,h)=>{const r=Math.min(3,devicePixelRatio||1);if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return g};
+const SHORT={store:'store',bench:'bench',mortar:'mortar',grinder:'grind',roller:'roll',hob:'hob',griddle:'griddle',steamer:'steam',fryer:'fry',oven:'oven',wok:'wok',stone:'stone',tandoor:'tandoor',grill:'grill',pack:'pack'};
+function paint(){
+ if(!X)return;const t=S.t,c=$('floor'),W=c.clientWidth;if(!W)return;const L=X.lay,turn=W<520,LW=turn?L.h:L.w,LH=turn?L.w:L.h,u=(W-16)/LW,top=turn?6:26,H=LH*u+top+(turn?8:6);c.style.height=H+'px';const g=fit(c,W,H),P=(x,y)=>turn?[8+y*u,top+x*u]:[8+x*u,top+y*u],sz=1.75*u;G={P,sz};
+ const acts=X.log.filter(l=>l.t0<=t&&l.t1>t),at={};acts.forEach(l=>at[l.s]=l);
+ for(const z in L.zones){const Z=L.zones[z],[x,y]=P(Z.x,.4),w=turn?(L.h-.6)*u:Z.w*u,h=turn?Z.w*u:(L.h-.6)*u;g.fillStyle='#5f0f31';g.beginPath();g.roundRect(x-3,y-3,w+6,h+6,6);g.fill();if(!turn){g.fillStyle='#f7dbe4';g.font='600 14px Figtree,sans-serif';g.textAlign='left';g.fillText(F.ZONES[z],x,y-9,Math.max(w,40))}}
+ g.textAlign='center';g.textBaseline='middle';
+ L.list.forEach(s=>{const[x,y]=P(s.x,s.y),a=at[s.i];g.fillStyle=a?(a.who==='arm'?'#ffc52e':a.who==='person'?'#fff':'#e07fa2'):'#8b3a5c';g.beginPath();g.roundRect(x-sz/2,y-sz/2,sz,sz,sz*.18);g.fill();if(sz>=34){g.fillStyle=a?'#2b0b18':'#f7dbe4';g.font='500 13px Figtree,sans-serif';g.fillText(SHORT[s.s],x,y+1,sz-4)}});
+ const mine=X.by[S.pick]||[],path=[];let prev=null;mine.filter(l=>l.s>=0&&l.t0<=t).forEach(l=>{if(l.s!==prev)path.push(l.s);prev=l.s});
+ if(mine.length){g.strokeStyle='#fff';g.lineWidth=2;g.lineJoin='round';X.trips.filter(q=>q.d===S.pick&&q.t0<=t).forEach(q=>{const a=L.list[q.a],b=L.list[q.b],m=P(b.x,a.y),A0=P(a.x,a.y),B0=P(b.x,b.y);g.globalAlpha=.55;g.beginPath();g.moveTo(...A0);g.lineTo(...m);g.lineTo(...B0);g.stroke();g.globalAlpha=1});
+  acts.filter(l=>l.d===S.pick&&l.s>=0).forEach(l=>{const s=L.list[l.s],[x,y]=P(s.x,s.y);g.lineWidth=3;g.strokeStyle='#fff';g.beginPath();g.roundRect(x-sz/2-4,y-sz/2-4,sz+8,sz+8,sz*.25);g.stroke()})}
+ X.trips.filter(q=>q.t0<=t&&q.t1>t).forEach(q=>{const a=L.list[q.a],b=L.list[q.b],f=(t-q.t0)/(q.t1-q.t0),dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y),m=f*(dx+dy),x=m<dx?a.x+(b.x-a.x)*(dx?m/dx:0):b.x,y=m<dx?a.y:a.y+(b.y-a.y)*(dy?(m-dx)/dy:0),[px,py]=P(x,y),r=Math.max(4,.38*u);g.fillStyle='#7fd0e8';g.strokeStyle=q.d===S.pick?'#fff':'#4d0b26';g.lineWidth=2;g.beginPath();g.roundRect(px-r,py-r,2*r,2*r,2);g.fill();g.stroke()});
+ g.textBaseline='alphabetic';$('clock').textContent=hm(t);$('t').value=t;$('t').setAttribute('aria-valuetext',hm(t));
+ const inK=new Set(acts.map(l=>l.d)).size,out=X.orders.filter(o=>o.out!==null&&o.out<=t&&o.door>t).length,dn=X.orders.filter(o=>o.door!==null&&o.door<=t).length;$('sofar').textContent=`${inK} dishes being made, ${out} orders on the road, ${dn} of ${X.orders.length} delivered.`;showBin(t);
+ const d=X.d[S.pick];if(d){const o=d.o,rec=R[d.m],st=F.compile(rec,{...S.p,autoStir:!!S.p.autoStir}),v=mine.filter(l=>l.g===d.gen);$('fname').textContent='Following: '+rec.name;
+  $('fsub').textContent=`${o.asap?'Ordered at '+hm(o.placed):'Booked ahead'}, promised at the door by ${hm(o.promise)}. ${o.dishes.length>1?'Part of an order of '+o.dishes.length+' dishes that leave together. ':''}${o.door!==null&&o.door<=t?'Delivered at '+hm(o.door)+'.':o.out!==null&&o.out<=t?'On the road.':''}`;
+  const h=st.map((s,i)=>{const l=v.filter(l=>l.n===i).pop(),k=!l||l.t0>t?'no':l.t1>t?'now':'';return `<div class="${k}"><span>${esc(s.label)}</span><span>${s.place?F.STATIONS[s.place][0]:'Holding rack'}</span><span>${k==='no'?'to come':k==='now'?'until '+hm(l.t1):'done '+hm(l.t1)}</span></div>`}).join('');if($('follow').innerHTML!==h)$('follow').innerHTML=h}
+}
+const showBin=t=>{const b=X.bins[Math.min(33,Math.max(0,Math.floor((t-420)/30)))];$('bin').textContent=`${hm(b.t)} to ${hm(b.t+30)}: ${b.n} orders promised, ${b.m} missed.`};
+$('floor').onclick=e=>{const r=$('floor').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=X.lay.list.find(s=>{const[a,b]=G.P(s.x,s.y);return Math.abs(a-x)<G.sz*.62&&Math.abs(b-y)<G.sz*.62}),l=s&&X.log.find(l=>l.s===s.i&&l.t0<=S.t&&l.t1>S.t);if(l){S.pick=l.d;paint()}};
+$('next').onclick=()=>{choose();paint()};
+$('t').oninput=e=>{S.t=+e.target.value;paint()};$('day').onpointermove=e=>{const r=$('day').getBoundingClientRect();if(X&&!playing)showBin(420+(e.clientX-r.left)/r.width*1020)};$('day').onpointerleave=()=>X&&showBin(S.t);
+$('hrs').innerHTML=[9,12,15,18,21].map(h=>`<span style="left:${(h*60-420)/10.2}%">${hm(h*60)}</span>`).join('');
+let last=0;function tick(n){if(!playing)return;S.t=Math.min(1440,S.t+(n-last)/1000*rate);last=n;if(S.t>=1440)setPlay(false);paint();if(playing)requestAnimationFrame(tick)}
+function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play';if(v){if(S.t>=1440)S.t=420;last=performance.now();requestAnimationFrame(tick)}}
+$('play').onclick=()=>setPlay(!playing);const rates=()=>$('rates').innerHTML=[[1,'Slow'],[3,'Normal'],[20,'Fast']].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===rate}">${n}</button>`).join('');$('rates').onclick=e=>{const v=e.target.dataset.v;if(v){rate=+v;rates()}};
+
+const show=c=>typeof c[2]==='number'?S.p[c[0]]+(c[5]||''):'';
+function controls(){const f=c=>`<label for="p-${c[0]}">${c[1]}<output id="o-${c[0]}">${show(c)}</output>`+(typeof c[2]==='number'?`<input type="range" id="p-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${S.p[c[0]]}">`:`<select id="p-${c[0]}">${c[2].map(o=>{const[v,n]=Array.isArray(o)?o:[o,o+(c[3]||'')];return `<option value="${v}"${String(v)===String(S.p[c[0]]||'')?' selected':''}>${n}</option>`}).join('')}</select>`)+'</label>';$('main').innerHTML=C.slice(0,7).map(f).join('');$('extra').innerHTML=C.slice(7).map(f).join('')}
+let timer;$('set').oninput=e=>{const c=C.find(c=>'p-'+c[0]===e.target.id);if(!c)return;S.p[c[0]]=c[0]==='help'||c[0]==='autoStir'?e.target.value:+e.target.value;$('o-'+c[0]).textContent=show(c);clearTimeout(timer);timer=setTimeout(sim,150)};$('set').onsubmit=e=>e.preventDefault();$('reset').onclick=()=>{S.p={...D};controls();sim()};
+
+const NAME={pick:'pick and weigh',pack:'check and pack',stonebake:'bake on stone',deepfry:'deep-fry',tandoor:'bake in tandoor',pressure:'pressure-cook',griddle:'spread and griddle',toss:'toss in a wok',layer:'layer a pot'},ops=Object.entries(F.OPS),nm=k=>NAME[k]||k;
+$('sk').textContent=`Every recipe here is built from the same ${ops.length} skills. The hard engineering is teaching each skill once. After that, a new recipe is a new program, not a new machine.`;
+$('skills').innerHTML=[['Easy for a robot','e'],['Medium','m'],['Hard, done by people at first','h'],['Always people','p']].map(([n,k])=>`<div><b>${n}</b><span class="s">${ops.filter(o=>o[1][2]===k).map(o=>nm(o[0])).join(', ')}</span></div>`).join('');
+
+function checkProg(){let q,h='';try{q=JSON.parse(S.prog)}catch(e){$('verdict').textContent='This is not readable yet';$('read').innerHTML=`<p>${esc(e.message)}</p>`;return}
+ let r;try{r=F.load(q)}catch(e){$('verdict').textContent='The layout of this program is not right';$('read').innerHTML='<p>It needs a list of ingredients and a list of steps, like the example.</p>';return}
+ if(r.errors.length){$('verdict').textContent=`Refused: ${r.errors.length} thing${r.errors.length>1?'s':''} the kitchen would have to guess`;$('read').innerHTML='<ul class="plain err">'+r.errors.map(e=>`<li>${esc(e)}</li>`).join('')+'</ul>';return}
+ const p={...S.p,autoStir:!!S.p.autoStir},ing=Object.fromEntries(q.ingredients.map(i=>[i.id,i]));$('verdict').textContent=`${q.name} can run: ${Math.round(F.compile(r.recipe,p).length0)} minutes from picking to packed`;
+ $('read').innerHTML='<ol>'+q.steps.map(s=>{const o=F.OPS[s.do],u=s.until;return `<li><b>${esc(s.label||s.id)}</b><br><span class="s">${[o[0]?F.STATIONS[o[0]][0]:'Holding rack',s.add&&s.add.map(a=>`${ing[a].grams} g ${ing[a].name.toLowerCase()}`).join(', '),s.temp&&s.temp+' °C',s.how,s.result,u.target&&'Ends when: '+u.target,u.range?`${u.range[0]} to ${u.range[1]} min`:u.minutes+' min',`Can wait ${s.hold} min`].filter(Boolean).map(esc).join('. ')}.</span></li>`}).join('')+'</ol>'}
+$('prog').oninput=e=>{S.prog=e.target.value;checkProg();store()};$('orig').onclick=()=>{S.prog=$('dal').textContent.trim();$('prog').value=S.prog;checkProg();store()};
+
+function start(d){let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}for(const q of[o,d||{}])S={...S,...q,p:{...S.p,...(q.p||{})}};S.pick=null;S.prog=S.prog||$('dal').textContent.trim();$('prog').value=S.prog;controls();rates();sim();checkProg();const ro=new ResizeObserver(()=>paint());ro.observe($('floor').parentElement);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setPlay(true)}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start({});
+}
+</script></body></html>
