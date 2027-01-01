@@ -1,58 +1,78 @@
-# Any-recipe robot kitchen simulator
+# Programmable cloud kitchen, Dubai
 
-There are two models here:
+**Version 1.0**
 
-- **Programmable kitchen** (`kitchen.html`, `factory.js`): the current direction. 500+ recipe programs on shared stations with real positions, live online orders, carts, packing by people, and riders. The kitchen sizes itself for the load. `view3d.js` draws the simulated day in 3D with three.js, with a flat map as fallback.
-- **Cell kitchen** (`index.html`, `engine.js`): the first model. 12 recipes, each cooked inside one self-contained cell. Described below.
+A simulation of one robot-assisted kitchen in Al Quoz that cooks the 255 most widely eaten dishes in Dubai, 20,000 meals a day, at the lowest price we can find. It follows every order from ingredients to the door, draws the working kitchen in 3D, and prices each meal in AED.
 
-## Programmable kitchen
-- **Recipe program:** see `recipes/yellow-dal.json`. It gives exact ingredients in grams, temperature, movement, the sensed sign that ends each step, the shortest and longest time, and how long the result may wait. `Factory.load` refuses anything a machine would have to guess.
-- **Skills:** every recipe is built from the 37 skills in `OPS`. A new recipe is a new program, not a new machine.
-- **Promise time:** a dish is promised no sooner than it can honestly be cooked as written. Recipes with overnight steps must be ordered the day before.
-- **Test menu:** `Factory.menu(n)` makes up n recipes from 22 dish patterns. They test load and variety. They are not food.
-- **Checks:** `node factory.test.js` verifies that nothing is double-booked, no step is skipped or out of order, and no dish is lost track of.
-- **Money:** in AED, for Al Quoz, Dubai. Sources are in `COSTS.md`. Assumptions, expert corrections and results are in `ASSUMPTIONS.md`.
-- **Left out:** see `ASSUMPTIONS.md`.
+It is a design study. No such kitchen has been built, and the robot assumptions are deliberately optimistic for the next one to two years.
 
-# Cell kitchen
+## Open it
 
-A kitchen that cooks **any recipe, exactly as written**: no fixed menu, no substitutions, no skipped or merged steps. The emotional core of the product is delivering your mother's food when she isn't there.
+Open `scale/index.html` in a browser. There is nothing to install. The 3D view and fonts load from the internet; without the 3D library you get a flat map.
 
-This repo simulates that kitchen under realistic limits, to find a design that is fast and cheap without changing the recipes.
+Things to try:
 
-## Design rules
-- A machine may replace a hand only when the result can't be told apart.
-- Heat and resting times are fixed. Savings come only from around the recipe: running dishes in parallel, fetching, washing.
-- Any step can be done by a robot or a person, so automation can grow over time.
+- Watch one portion, or a 45-minute order, from cooking to delivery
+- See the night cleaning
+- Break a machine or cut the power and see how many meals are late
+- Turn, open and pull apart each of the 30 stations and carriers
+- Change meals a day, robots or cooks, wages, rent and how many orders are booked ahead
 
-## Status
-- [x] `engine.js`: one-day simulation, no dependencies, runs in Node or a browser
-- [x] `test.js`: scenario runs, plus a check that no arm, hob, oven, tool or person is double-booked
-- [x] `index.html`: kitchen floor, playback of a day, controls, side-by-side comparison
-- [x] Form for adding your own recipe, including steps that run in parallel (`Kitchen.parse` reads the same format as text)
+## Results in version 1.0
 
-Open `index.html` in a browser to use it, or run `node test.js` for the scenarios and checks. The page keeps your settings and recipes in that browser only.
+Base case: 20,000 meals a day, 70% to shared pickup points, 12% ordered for now.
 
-## What it models
-12 test recipes from 8 countries; cells with two arms, four hobs and an oven; shared tools such as woks and tandoors; arm speed; mistakes per movement; spoiled dishes that restart; breakdowns; cleaning; lunch and dinner peaks. Customers order the day before for a chosen time. "On time" means ready from 30 minutes before to 10 minutes after that time.
+| | |
+|---|---|
+| Cost to make and deliver a meal | AED 19.6 |
+| Price at a shared pickup point | AED 22 |
+| Price at home, booked ahead | AED 28 |
+| Price at home in about 45 minutes | AED 35 |
+| Meals on time | 98% |
+| 45-minute orders that arrive within 45 minutes | 78%, typical time 39 minutes |
+| Cost to build | AED 157 million |
+| Robot arms | 144 |
+| People employed in the kitchen | 188, besides drivers, riders and office staff |
 
-## First results
-150 four-portion dishes a day, robots at 60% of human speed, 99.9% success per movement, 8 people doing the hard steps:
+Other cases, including cooks in place of robots, are in [SCALE.md](SCALE.md).
 
-| Kitchen | On time | Cost per dish |
-|---|---|---|
-| 40 cells, up to 2 dishes each | 88.6% | $54 |
-| 60 cells, 1 dish each | 91.7% | $71 |
+## How it works
 
-With 6 people the 40-cell kitchen drops to 82.6%. With no people and 99% success per movement, only 47% of dishes are on time.
+1. Each dish is split into parts, such as a sauce, rice, bread or grill.
+2. Orders that share a part share a small batch, within safe holding times.
+3. Arms, machines and people are booked step by step, so nothing does two jobs at once.
+4. Portions are put together, packed and sent by van or bike.
+5. The model finds a small set of machines that still serves the busiest hours on time.
+
+Raw meat and fish, cooked food and vegetarian food have separate lines.
+
+## Run the checks
+
+You need Node.js. There are no packages to install.
+
+```bash
+node scale/scale.test.js
+```
+
+The results on the page are worked out in advance. To redo them, run `precompute.js` inside `scale/` for each case and then `node precompute.js merge`. All cases together take about 20 minutes on four cores. [SCALE.md](SCALE.md) lists the files.
+
+## What is in the repo
+
+| Path | What it is |
+|---|---|
+| `scale/` | The version 1.0 kitchen: model, page, 3D stations, results and checks |
+| `menu/` | The dish list for Dubai |
+| [SCALE.md](SCALE.md) | Results, assumptions, files, review log and limits |
+| [COSTS.md](COSTS.md), [ASSUMPTIONS.md](ASSUMPTIONS.md) | Cost sources and assumptions from the earlier 500-recipe kitchen |
+| [EARLIER.md](EARLIER.md) | The two earlier models, `index.html` and `kitchen.html`, which still run |
 
 ## Treat with care
-Every input is an assumption, not a measurement: step times, speeds, error rates and all costs ($120,000 per cell, $8/hour wages, $10 ingredients per dish). Costs exclude delivery. Overnight soaking and marinating are assumed done, including for dishes that restart. The model leaves out ingredient variation, sourcing failures and robots getting in each other's way.
 
-## 255 dishes at scale
-`scale/index.html` is the current design: one kitchen for the 255 most eaten dishes in Dubai, with a 3D floor, every station drawn, and costs in AED. See [SCALE.md](SCALE.md) for results, assumptions and the review log.
+- Robot speed, the 42 crew members on site, cleaning times, repair costs and the order forecast are judgement, not measurement.
+- Recipes are working drafts. They need a cook's trial and food safety approval before anyone eats them.
+- Prices assume people order directly. A delivery app's commission is not included.
+- Expert reviews were done by AI reviewers playing those roles, not by licensed professionals. The latest changes (45-minute lane, cleaning and breakdowns) have had tests but no fresh review.
 
-## Next questions
-1. Should arms be shared between cells instead of fixed at two per cell?
-2. Which steps should robots take over first?
-3. What do real step timings look like? Time a cook making three of these recipes.
+## Versions
+
+- **1.0**, January 2027: 255 dishes, 30 station designs, 45-minute lane, night cleaning, servicing and breakdowns.
