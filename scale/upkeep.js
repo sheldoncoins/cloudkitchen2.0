@@ -1,0 +1,52 @@
+/* Cleaning, servicing and repairs. CARE: what each unit needs. plan(): fits tonight's cleaning and servicing into the hours when each machine is really idle
+   and finds the smallest crew that gets it all done. Minutes and prices are judgement until suppliers quote. */
+(function (root) {
+  /* hand = minutes of handwork a night for one unit, a seventh of the weekly jobs included; self = minutes the machine then washes itself;
+     every = days between services; fix = technician minutes for a service; part = share of the price spent on parts in a year */
+  const CARE = {
+    store: { hand: 12, self: 0, night: 'Empty the feeders, wash the scales, wipe the racks', every: 60, fix: 45, wears: 'Scale cells, feeder belts, door seals', stop: 'The next weigher takes the work' },
+    cutter: { hand: 15, self: 0, night: 'Take out discs and tub, foam, rinse, sanitise', every: 30, fix: 40, wears: 'Blades every week, drive belt, lid switch', stop: 'The second cutter works longer' },
+    mixer: { hand: 12, self: 0, night: 'Swap bowls and tools, foam the heads', every: 60, fix: 45, wears: 'Gear oil, head seals, lift screw', stop: 'The other mixer of the same kind takes over' },
+    bench: { hand: 6, self: 0, night: 'Scrape, wash, sanitise, dry', every: 90, fix: 30, wears: 'Cameras, cutting boards', stop: 'Work moves to the next bench' },
+    kettle: { hand: 12, self: 10, night: 'Wash cradles and coils, hood filters to the washer', every: 30, fix: 60, wears: 'Stirrer blades and seals, heating coils, temperature probes', stop: 'Six pots fewer. The other banks start earlier' },
+    tilt: { hand: 10, self: 15, night: 'Boil out, scrape, rinse', every: 30, fix: 45, wears: 'Scraper edges, tilt motor', stop: 'The same food is split over ordinary pots' },
+    rice: { hand: 8, self: 0, night: 'Empty the starch trap, wash the vents', every: 60, fix: 40, wears: 'Lid seal, water valve', stop: 'The other rice machines cook more often' },
+    oven: { hand: 5, self: 60, night: 'Empty the grease drawer, then the oven washes itself', every: 30, fix: 60, wears: 'Door seal, fan, core probe, scale in the steam maker', stop: 'The other ovens take its trays' },
+    steamer: { hand: 8, self: 10, night: 'Drain, wipe the stacks, descale once a week', every: 30, fix: 40, wears: 'Scale on the heater, lid seals', stop: 'The other steamer takes over' },
+    chill: { hand: 5, self: 15, night: 'Wipe the shelves, ultraviolet cycle', every: 60, fix: 60, wears: 'Fans, door seal, refrigerant', stop: 'Tubs move to the other chillers' },
+    flat: { hand: 20, self: 0, night: 'Scrape belt and press, empty crumb trays', every: 21, fix: 60, wears: 'Belt, press film, heaters', stop: 'The other bread lines run fuller' },
+    griddle: { hand: 12, self: 0, night: 'Degrease, polish the plates', every: 45, fix: 40, wears: 'Plate coating, heaters, lift motor', stop: 'The next griddle takes the work' },
+    fryer: { hand: 16, self: 15, night: 'Filter the oil, wipe out, boil out once a week', every: 30, fix: 45, wears: 'Oil pump, high-limit switch, baskets', stop: 'The other fryers run fuller' },
+    wok: { hand: 10, self: 8, night: 'Wash the sauce pumps and tubes, season the drum', every: 30, fix: 50, wears: 'Drum bearings, pump tubes every month', stop: 'The next wok takes the work' },
+    grill: { hand: 18, self: 0, night: 'Soak grates and fat trays, brush the heaters', every: 21, fix: 50, wears: 'Heaters, skewer drives', stop: 'The other grills take over' },
+    deck: { hand: 8, self: 30, night: 'Brush the stones, burn off once a week', every: 60, fix: 40, wears: 'Stones, door springs, heaters', stop: 'The other stone ovens take the pizzas' },
+    hold: { hand: 10, self: 10, night: 'Take out and wash 21 drawers, wipe the cabinet', every: 60, fix: 40, wears: 'Drawer runners, seals, fans', stop: 'Tubs move to the next cabinet' },
+    plate: { hand: 14, self: 0, night: 'Empty the wells, swap the tools, sanitise', every: 30, fix: 60, wears: 'Scales, dosing nozzles, camera', stop: 'The other cells run fuller' },
+    pack: { hand: 12, self: 0, night: 'Clean the seal plates, wash the belt', every: 30, fix: 45, wears: 'Seal plates, label printer, belt', stop: 'The other lines run fuller' },
+    sink: { hand: 15, self: 10, night: 'Drain, clear the filters, foam the tunnel', every: 30, fix: 60, wears: 'Pumps, curtains, spray arms', stop: 'The other washers run fuller' },
+    cart: { hand: 4, self: 0, night: 'Wash bay, clean the scanner', every: 60, fix: 30, wears: 'Wheels, battery, scanner', stop: 'Another cart takes the trip' },
+    track: { hand: 28, self: 0, night: 'Wipe the rollers and net, one section taken down each night', every: 30, fix: 60, wears: 'Belts, rollers, sensors', stop: 'The other lines and the carts carry the tubs' },
+    arm: { hand: 3, self: 0, night: 'Foam and rinse the sleeve, sanitise the tools', every: 120, fix: 90, wears: 'Joint seals, cables, sleeve every 3 months', stop: 'The other arms in the room share its work' },
+    scrub: { hand: 8, self: 0, night: 'Empty and rinse the tank, change the brush', every: 90, fix: 40, wears: 'Brushes, squeegee, battery', stop: 'Cleaners mop by hand' } };
+  const NIGHT = 1440, FROM = 1230, SHIFT = 510, TO = FROM + SHIFT, WALK = 1.5, SHARE = { bold: .4, likely: .15, people: 0 };
+  const FLOOR = .03, SCRUB = 15; // minutes of edging by hand for a square metre; square metres a minute by one scrubbing machine
+
+  function plan(S, p, R, K, lay, arms) {
+    const U = lay.units, busy = U.map(() => []), share = SHARE[p.robots] ?? 0, day = 200; R.log.forEach(l => { const s = lay.list[l.s]; if (!s) return; for (const d of [0, NIGHT]) if (l.t1 + d > FROM - 60 && l.t0 + d < TO + 60) busy[s.unit].push([l.t0 + d, l.t1 + d + S.STATIONS[l.st][4]]); });
+    const free = busy.map(b => { b.sort((x, y) => x[0] - y[0]); const g = []; let t = FROM - 60; b.forEach(([a, e]) => { if (a - t > 2) g.push([t, a]); t = Math.max(t, e); }); if (TO + 60 - t > 2) g.push([t, TO + 60]); return g; });
+    const room = Object.fromEntries(lay.rooms.map(r => [r.id, r])), raw = id => room[id] && room[id].cls === 'raw', clean = [], fix = [];
+    U.forEach((u, i) => { const c = CARE[u.u]; if (!c) return; if (u.st === 'hold') free[i] = [[FROM + 60 + (i % 6) * 20, TO]]; const own = c.hand * share; clean.push({ unit: i, x: u.x + u.face * 1.1, y: u.y, raw: raw(u.room), name: c.night, arm: own, hand: c.hand - own, self: c.self, gaps: free[i] }); if ((i * 7 + day) % c.every === 0) fix.push({ unit: i, x: u.x + u.face * 1.3, y: u.y, name: 'Planned service', arm: 0, hand: c.fix, self: 0, gaps: free[i] }); });
+    // robot arms are washed by hand once the machines in the room are done; carts and the track in the quiet hours after midnight
+    const at = id => room[id] ? [room[id].x + room[id].w / 2, room[id].y + room[id].h / 2] : [lay.w / 2, 1.2], any = [[NIGHT - 30, TO]], spread = (n, each, c, f) => { for (let i = 0; i < n; i += each) { const q = f(i), m = Math.min(each, n - i); clean.push({ unit: -1, x: q[0], y: q[1], raw: false, name: c.night, arm: 0, hand: m * c.hand, self: 0, gaps: any }); } };
+    spread(arms, 6, CARE.arm, i => { const u = U[(i * 3) % U.length]; return [u.x + u.face * 1.1, u.y]; }); spread(K.carts, 5, CARE.cart, () => at('wash')); spread(K.track, 1, CARE.track, i => { const c = U.filter(u => u.st === 'plate'), u = c[i % c.length] || U[0]; return [u.x, u.y + 1]; });
+    lay.rooms.forEach(r => { const n = Math.ceil(r.w * r.h * FLOOR / 15); for (let i = 0; i < n; i++) clean.push({ unit: -1, x: r.x + r.w * (i + .5) / n, y: r.y + r.h - .6, raw: r.cls === 'raw', name: 'Edges, drains and walls', arm: 0, hand: r.w * r.h * FLOOR / n, self: 0, gaps: any }); });
+    const fits = (k, t) => { const len = k.arm + k.hand + k.self; for (const [a, b] of k.gaps) { const s = Math.max(a, t - k.arm); if (s + len <= b && s + k.arm + k.hand <= TO) return s; } return -1; }, latest = k => { const len = k.arm + k.hand + k.self; let m = -1; k.gaps.forEach(([a, b]) => { if (b - a >= len) m = Math.max(m, b - len); }); return m; };
+    // The one with the earliest start goes first, and among those the one whose idle time ends first
+    function crew(list, n, who) { const out = [], C = Array.from({ length: n }, (_, i) => ({ i, t: FROM, x: 0, y: 0 })), left = list.map(k => ({ ...k, last: latest(k) })); while (left.length && C.length) { const c = C.reduce((a, b) => b.t < a.t ? b : a); let b = -1, bs = 1e9, st = 0; left.forEach((k, i) => { const s = fits(k, c.t); if (s < 0) return; const v = Math.max(0, s + k.arm - c.t) * 2 + (k.last - s) * .25 + Math.hypot(k.x - c.x, k.y - c.y) * .15; if (v < bs) { bs = v; b = i; st = s; } }); if (b < 0) { C.splice(C.indexOf(c), 1); continue; } const k = left.splice(b, 1)[0], h = st + k.arm; if (k.arm) out.push({ ...k, t0: st, t1: h, who: 'arm', n: c.i }); out.push({ ...k, t0: h, t1: h + k.hand, who, n: c.i }); if (k.self) out.push({ ...k, t0: h + k.hand, t1: h + k.hand + k.self, who: 'self', n: c.i }); c.t = h + k.hand + WALK; c.x = k.x; c.y = k.y; } return { out, left: left.length }; }
+    function least(list, who) { if (!list.length) return { n: 0, out: [], left: 0 }; const min = list.reduce((a, k) => a + k.hand + WALK, 0); let n = Math.max(1, Math.ceil(min / (SHIFT - 30))), q, best; for (let i = 0; i < 40; i++, n++) { q = crew(list, n, who); if (!best || q.left < best.left) best = { n, ...q }; if (!q.left) break; if (n > 3 * Math.ceil(min / (SHIFT - 30)) + 6) break; } return best; }
+    // technicians: two on every shift at full size, enough hours for planned work and as much again for faults
+    const yearly = U.reduce((a, u) => a + (CARE[u.u] ? 360 / CARE[u.u].every * CARE[u.u].fix : 0), 0) + arms * 3 * 90 + K.carts * 6 * 30 + K.track * 12 * 60, techs = Math.max(1, Math.ceil(yearly * 2 / 60 / (360 * 24 * .6))), T = crew(fix, techs, 'tech'); T.out.forEach(k => { const c = clean.find(c => c.unit === k.unit); if (c) c.gaps = c.gaps.flatMap(([a, b]) => b <= k.t0 || a >= k.t1 ? [[a, b]] : [[a, k.t0], [k.t1, b]].filter(g => g[1] - g[0] > 2)); });
+    const A = least(clean.filter(k => k.raw), 'cleaner'), B = least(clean.filter(k => !k.raw), 'cleaner'), scrubbers = Math.max(1, Math.ceil(lay.floor / SCRUB / 300)); B.out.forEach(k => k.n += A.n);
+    return { tasks: [...A.out, ...B.out, ...T.out], cleaners: A.n + B.n, rawCleaners: A.n, techs, left: A.left + B.left, hands: clean.reduce((a, k) => a + k.hand, 0) / 60, yearly: yearly / 60, scrubbers, from: FROM, to: TO, services: fix.length }; }
+  root.Upkeep = { CARE, plan, FROM, TO };
+})(globalThis);

@@ -4,22 +4,27 @@ Open `scale/index.html` to see the kitchen. Everything on the page comes from `s
 
 ## The result
 
-| Kitchen | Cost to make | Price, shared point | Price, home | On time | To build |
-|---|---|---|---|---|---|
-| **20,000 meals a day, 70% to shared points, very optimistic robots** | **AED 18.1** | **AED 20.9** | **AED 26.6** | 99.3% | AED 142 million |
-| Same, cautious robots | 21.2 | 25.7 | 31.6 | 96.3% | 188 million |
-| Same, cooks and no robots | 19.9 | 23.2 | 28.9 | 99.0% | 115 million |
-| All to shared points | 17.0 | 21.2 | none | 99.2% | 154 million |
-| All to homes | 20.7 | none | 25.7 | 99.7% | 120 million |
-| Orders spread evenly over the day | 16.9 | 19.0 | 25.4 | 99.7% | 122 million |
-| Only the 85 most eaten dishes | 16.7 | 19.1 | 24.8 | 99.3% | 120 million |
-| 40,000 meals a day | 15.7 | 18.0 | 23.8 | 99.0% | 216 million |
-| 40,000, all shared, spread evenly (best case) | 12.5 | 15.6 | none | 99.4% | 177 million |
-| 10,000 / 5,000 / 2,500 meals a day | 24.0 / 32.5 / 47.9 | 28.2 / 39.1 / 58.5 | 33.4 / 43.6 / 61.6 | 99.5% or more | 116 / 86 / 69 million |
+| Kitchen | Cost to make | Price, shared point | Price, home, booked | Price, home in 45 min | On time | To build |
+|---|---|---|---|---|---|---|
+| **20,000 meals a day, 70% shared, 12% ordered for now, very optimistic robots** | **AED 19.6** | **22.3** | **28.2** | **35.2** | 97.9% | AED 157 million |
+| Everything booked ahead, no fast lane | 18.1 | 20.9 | 26.6 | none | 99.3% | 141 million |
+| No home order booked ahead | 21.1 | 23.5 | none | 36.3 | 96.4% | 169 million |
+| Cautious robots | 22.5 | 27.0 | 33.1 | 40.4 | 94.7% | 198 million |
+| Cooks and no robots | 21.5 | 25.1 | 31.0 | 38.2 | 96.7% | 125 million |
+| All to shared points | 17.1 | 21.6 | none | none | 98.4% | 155 million |
+| All to homes | 25.8 | none | 31.1 | 37.9 | 95.5% | 181 million |
+| 40,000 meals a day | 17.1 | 19.2 | 25.1 | 32.1 | 97.6% | 243 million |
+| 40,000, all shared, spread evenly (best case) | 12.6 | 15.9 | none | none | 98.2% | 179 million |
 
-The full-size kitchen but only part of the meals sold: AED 21.2 at 75%, 27.6 at 50%, 37.1 at a third.
+Prices include VAT, card fee, adverts, refunds and 8% profit. The main kitchen has 144 robot arms, 42 people at a time, 14 night cleaners, 2 technicians and about 4,200 m².
 
-Prices include VAT, card fee, adverts, refunds and 8% profit. The main kitchen has 133 robot arms, 42 people at a time and about 4,000 m².
+### The 45-minute lane
+
+An order that is not booked exists only from the moment it is placed. Breads, fried food, grills, wok, steamed and boiled parts are cooked for it then. Curries, rice, roasts and salads come from stock cooked to a forecast, with a margin that is thrown away if unsold. A stocked part runs out 1 time in 100 and is cooked fresh. One bike goes straight to one home, at AED 18 an order. Typical time is 39 minutes, 78% arrive within 45, nine in ten within 49. Al Quoz and Barsha reach 95% within 45 minutes, Marina 61%.
+
+### Cleaning, service and breakdowns
+
+`scale/upkeep.js` holds the care plan of each station and fits every cleaning job into the hours when that machine is really idle, then finds the smallest crew. Raw meat and fish rooms have their own cleaners. Machines used to be charged at 33% of their price a year for wear, interest and repairs together; now 26% is wear and interest, and cleaning, technicians and parts are counted one by one. No machine stands alone. Standby power, spare cooling and a second control computer cost AED 2.1 million. Any machine can be broken at any time on the page. One machine lost from 11:30 to the end of the day leaves 95.6% of meals on time in the worst case (a meat griddle). Half an hour without power at noon leaves 82%.
 
 These are estimates. No supplier has quoted, no recipe has been cooked, and the reviewers were AI agents, not licensed engineers or inspectors.
 
@@ -45,9 +50,10 @@ The day is first run with nothing ever queueing, to see how many machines would 
 |---|---|
 | `scale/kitchen.js` | The model: stations, methods, orders, planning, simulation, sizing, building layout, money |
 | `scale/dishes.js`, `parts.js`, `steps.js`, `info.js` | Recipes, ingredient prices, preparation steps, popularity |
-| `scale/units1.js`, `units2.js`, `units3.js` | 3D models of 29 stations, carriers and vehicles, in millimetres, with their working steps |
+| `scale/units1.js`, `units2.js`, `units3.js` | 3D models of 30 stations, carriers and vehicles, in millimetres, with their working steps |
 | `scale/unitview.js`, `floor3d.js`, `gallery.js`, `page.js` | Drawing and page |
 | `scale/specs.js` | Services, settings, cleaning and faults for each station, made from `reviews/stations.json` |
+| `scale/upkeep.js` | Cleaning, servicing and repair plan, and the night schedule |
 | `scale/precompute.js`, `runs/`, `results.js` | Carefully sized scenarios (`node precompute.js base`, then `sold`, then `merge`) |
 | `scale/scale.test.js` | Consistency checks (`node scale.test.js`) |
 | `scale/reviews/` | What the reviewers handed in |
@@ -91,6 +97,11 @@ Each round asked the same five questions.
 - **What did it do to the cost?** AED 17.1 became AED 18.1. The auditor's own range is AED 18.5 to 21, so treat 18.1 as the hopeful end.
 - **Seen and not changed:** arms have no travel time between machines; portioning cells change dish about 69 times an hour, which nobody has proven, and twice the time would add about AED 0.6; the reserve is 10%, where the auditor suggested 12%; the 3D floor still needs a mouse or touch to pick one machine, apart from Enter for the one in the centre.
 
+### Round 4: the owner's questions
+
+- **Cleaning and maintenance?** Only minutes between batches had been counted. Night cleaning, technicians, spare parts, backups and standby power were added. They barely moved the cost, because repairs had been inside the yearly machine charge.
+- **Instant orders?** The model had no order time for them, and about 80 minutes was a hand estimate. A real fast lane was added. It raises the average cost by AED 1.5 a meal. These changes were tested but not seen by a fresh reviewer.
+
 ### Would more expert review help?
 
 Yes, but from people. Three rounds of AI review found fewer cost errors each time. What is left cannot be settled by reading: it needs quotes, a kitchen engineer, a food inspector and cooks.
@@ -103,6 +114,7 @@ See "What to measure next" on the page. In short: how full the kitchen will run,
 
 - Recipes are unproven. Popularity of dishes is ranked judgement, not sales data.
 - Heat is not simulated; time is used in its place.
-- Machines do not break down for hours, and nothing runs out of stock.
+- One machine at a time breaks down. Raw ingredients never run out.
+- The forecast for 45-minute orders is better than a real one would be.
 - Nuts, sesame, gluten, egg and shellfish share machines after cleaning.
 - The layout is a concept. It has not been checked for fire exits, drains, structure or hoods by an engineer.
